@@ -1,0 +1,45 @@
+{
+  "config": {
+    "trigger_a": 0.5,
+    "release_a": 0.15,
+    "persistence_windows": 3,
+    "warmup_windows": 5,
+    "lockout_windows": 2,
+    "baseline_alpha": 0.05
+  },
+  "window_count": 350,
+  "event_count": 2,
+  "events": [
+    {
+      "type": "ON",
+      "first_changed_window_end_s": 2.02,
+      "confirmed_timestamp_s": 2.06,
+      "before_rms": 0.020121534652412235,
+      "after_rms": 4.498333333333334,
+      "delta_rms": 4.478211798680921
+    },
+    {
+      "type": "OFF",
+      "first_changed_window_end_s": 5.0200000000000005,
+      "confirmed_timestamp_s": 5.0600000000000005,
+      "before_rms": 4.500127299375977,
+      "after_rms": 0.018333333333333333,
+      "delta_rms": -4.481793966042644
+    }
+  ],
+  "pending_candidate_windows": 0,
+  "appliance_classification": "not performed",
+  "source": "SYNTHETIC RMS SIGNAL",
+  "expected_events": [
+    {
+      "type": "ON",
+      "first_changed_window_end_s": 2.02
+    },
+    {
+      "type": "OFF",
+      "first_changed_window_end_s": 5.02
+    }
+  ],
+  "synthetic_check_passed": true,
+  "limitation": "A software demonstration; not evidence of hardware or real-world detector performance."
+}

@@ -1,0 +1,5 @@
+* text=auto
+# Dataset checksums must survive Windows/Linux checkout unchanged.
+*.csv -text
+# Preserve the supplied project brief byte-for-byte too.
+NILM_ESP32_Codex_Starter/README_CODEX.md -text

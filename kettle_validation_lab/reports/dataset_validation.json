@@ -1,0 +1,106 @@
+{
+  "dataset": "nilm_kettle_100_events.csv",
+  "status": "pass_with_review_flags",
+  "errors": [],
+  "review_candidates": [
+    {
+      "global_event": 6,
+      "session": 1,
+      "quality_status": "needs_review",
+      "reasons": [
+        "Current change below 80% of this session's median magnitude.",
+        "Crest factor above provisional review threshold 3.",
+        "THD fraction above provisional review threshold 0.1."
+      ]
+    },
+    {
+      "global_event": 22,
+      "session": 2,
+      "quality_status": "needs_review",
+      "reasons": [
+        "Current change below 80% of this session's median magnitude."
+      ]
+    },
+    {
+      "global_event": 26,
+      "session": 2,
+      "quality_status": "needs_review",
+      "reasons": [
+        "Current change below 80% of this session's median magnitude.",
+        "Near-zero OFF event: before_rms below provisional 0.1 A threshold.",
+        "THD fraction above provisional review threshold 0.1."
+      ]
+    },
+    {
+      "global_event": 36,
+      "session": 2,
+      "quality_status": "needs_review",
+      "reasons": [
+        "Current change below 80% of this session's median magnitude.",
+        "Near-zero OFF event: before_rms below provisional 0.1 A threshold.",
+        "THD fraction above provisional review threshold 0.1."
+      ]
+    }
+  ],
+  "summary": {
+    "rows": 100,
+    "columns": 19,
+    "sessions": {
+      "1": 20,
+      "2": 20,
+      "3": 20,
+      "4": 20,
+      "5": 20
+    },
+    "directions": {
+      "ON": 50,
+      "OFF": 50
+    },
+    "appliances": [
+      "kettle"
+    ]
+  },
+  "limitations": [
+    "Event summaries cannot measure detector recall, duplicates, latency or false alarms.",
+    "Current units and feature definitions require firmware/calibration confirmation.",
+    "No raw waveforms: clipping and sample timing cannot be checked.",
+    "Kettle-only data cannot validate appliance classification."
+  ],
+  "sha256": "6af2b857b1ed763a018a52bd51be68c9656c4207a295f630874e00792bf60cee",
+  "expected_sha256": "6af2b857b1ed763a018a52bd51be68c9656c4207a295f630874e00792bf60cee",
+  "magnitude_screening_only": [
+    {
+      "threshold_a": 0.1,
+      "at_or_above": 98,
+      "below_threshold_ids": [
+        26,
+        36
+      ]
+    },
+    {
+      "threshold_a": 0.25,
+      "at_or_above": 98,
+      "below_threshold_ids": [
+        26,
+        36
+      ]
+    },
+    {
+      "threshold_a": 0.5,
+      "at_or_above": 98,
+      "below_threshold_ids": [
+        26,
+        36
+      ]
+    },
+    {
+      "threshold_a": 1.0,
+      "at_or_above": 97,
+      "below_threshold_ids": [
+        6,
+        26,
+        36
+      ]
+    }
+  ]
+}

@@ -1,0 +1,44 @@
+test_bad_streams (test_detection.CaptureTests.test_bad_streams) ... ok
+test_end_to_end_sample_detection (test_detection.CaptureTests.test_end_to_end_sample_detection) ... ok
+test_partial_sample_window (test_detection.CaptureTests.test_partial_sample_window) ... ok
+test_reject_event_summary (test_detection.CaptureTests.test_reject_event_summary) ... ok
+test_rms_input (test_detection.CaptureTests.test_rms_input) ... ok
+test_sample_timing_gap (test_detection.CaptureTests.test_sample_timing_gap) ... ok
+test_sine_rms (test_detection.CaptureTests.test_sine_rms) ... ok
+test_bad_configuration (test_detection.DetectionTests.test_bad_configuration) ... ok
+test_brief_spike_rejected (test_detection.DetectionTests.test_brief_spike_rejected) ... ok
+test_interrupted_persistence (test_detection.DetectionTests.test_interrupted_persistence) ... ok
+test_invalid_rms_and_time (test_detection.DetectionTests.test_invalid_rms_and_time) ... ok
+test_lockout_then_persistent_transition (test_detection.DetectionTests.test_lockout_then_persistent_transition) ... ok
+test_on_off_no_duplicates (test_detection.DetectionTests.test_on_off_no_duplicates) ... ok
+test_opposite_directions_do_not_accumulate (test_detection.DetectionTests.test_opposite_directions_do_not_accumulate) ... ok
+test_short_capture (test_detection.DetectionTests.test_short_capture) ... ok
+test_stable_background_noise (test_detection.DetectionTests.test_stable_background_noise) ... ok
+test_starts_with_load_on (test_detection.DetectionTests.test_starts_with_load_on) ... ok
+test_appliance (test_validation.ValidationTests.test_appliance) ... ok
+test_checksum (test_validation.ValidationTests.test_checksum) ... ok
+test_counts (test_validation.ValidationTests.test_counts) ... ok
+test_delta (test_validation.ValidationTests.test_delta) ... ok
+test_derived_values (test_validation.ValidationTests.test_derived_values) ... ok
+test_direction (test_validation.ValidationTests.test_direction) ... ok
+test_duplicate_global_id (test_validation.ValidationTests.test_duplicate_global_id) ... ok
+test_duplicate_session_event (test_validation.ValidationTests.test_duplicate_session_event) ... ok
+test_headers (test_validation.ValidationTests.test_headers) ... ok
+test_huge_finite_harmonics_fail_without_crashing (test_validation.ValidationTests.test_huge_finite_harmonics_fail_without_crashing) ... ok
+test_id_coverage (test_validation.ValidationTests.test_id_coverage) ... ok
+test_integer_ids (test_validation.ValidationTests.test_integer_ids) ... ok
+test_invalid_numbers (test_validation.ValidationTests.test_invalid_numbers) ... ok
+test_missing_file (test_validation.ValidationTests.test_missing_file) ... ok
+test_negative_features (test_validation.ValidationTests.test_negative_features) ... ok
+test_null (test_validation.ValidationTests.test_null) ... ok
+test_off_startup (test_validation.ValidationTests.test_off_startup) ... ok
+test_original_and_immutability (test_validation.ValidationTests.test_original_and_immutability) ... ok
+test_raw_and_input_output_protection (test_validation.ValidationTests.test_raw_and_input_output_protection) ... ok
+test_row_width (test_validation.ValidationTests.test_row_width) ... ok
+test_session_mapping (test_validation.ValidationTests.test_session_mapping) ... ok
+test_wrong_event_type (test_validation.ValidationTests.test_wrong_event_type) ... ok
+
+----------------------------------------------------------------------
+Ran 39 tests in 0.545s
+
+OK
