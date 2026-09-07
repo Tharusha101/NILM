@@ -1,4 +1,4 @@
-# ESP32 NILM student project
+# ESP32 NILM project
 
 We are building a system that measures aggregate current, detects ON/OFF
 changes, and eventually identifies appliances locally on an ESP32.
