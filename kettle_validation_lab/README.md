@@ -1,5 +1,10 @@
 # Isolated kettle validation lab
 
+An additional offline experiment compares the local summaries with downloaded
+WHITED kettle waveforms: [public comparison](public_comparison/README.md) and
+[preliminary results](public_comparison/reports/REPORT.md). It has its own
+optional dependencies and does not change this lab's detector or validation.
+
 This folder is a disposable, standalone Python prototype. It has no imports,
 configuration hooks or dependencies on the final NILM implementation. The
 original `../NILM_ESP32_Codex_Starter/` package is untouched. Nothing is flashed

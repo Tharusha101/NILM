@@ -1,0 +1,20 @@
+{
+  "suites": [
+    {
+      "suite": "existing_lab",
+      "exit_code": 0,
+      "tests": 39
+    },
+    {
+      "suite": "public_comparison",
+      "exit_code": 0,
+      "tests": 8
+    }
+  ],
+  "raw_files_unchanged": true,
+  "local_raw_sha256": "6af2b857b1ed763a018a52bd51be68c9656c4207a295f630874e00792bf60cee",
+  "public_recordings_analyzed": 89,
+  "public_quality_flagged_recordings": 0,
+  "extraction_failures": [],
+  "note": "Software checks only; hardware calibration and feature parity remain unverified."
+}

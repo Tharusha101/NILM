@@ -1,0 +1,540 @@
+{
+  "dataset": "WHITED mirror kettle subset",
+  "mirror_revision": "4dd655880a58f74443fb2ecb0e7b60fe3d54b882",
+  "files": [
+    {
+      "file": "Kettle_1800W_r1_MK2_20151009173102.flac",
+      "size": 240516,
+      "sha256": "e8f3eb6dbd79fb04dd16d5d94a1453b3209ec51c50f2bb4083b112d25fd16162",
+      "source_url": "https://huggingface.co/datasets/maduschek/WHITED/resolve/4dd655880a58f74443fb2ecb0e7b60fe3d54b882/Kettle_1800W_r1_MK2_20151009173102.flac"
+    },
+    {
+      "file": "Kettle_1800W_r1_MK2_20151009173122.flac",
+      "size": 240020,
+      "sha256": "05b41387c5008e28174e569dbb39617dbc3a1476f9ff1330184c16bcf1834731",
+      "source_url": "https://huggingface.co/datasets/maduschek/WHITED/resolve/4dd655880a58f74443fb2ecb0e7b60fe3d54b882/Kettle_1800W_r1_MK2_20151009173122.flac"
+    },
+    {
+      "file": "Kettle_1800W_r1_MK2_20151009173208.flac",
+      "size": 240193,
+      "sha256": "29bcc50455a51928024911ad14ddb9bf63825497df70794e79de340e9e3a80e0",
+      "source_url": "https://huggingface.co/datasets/maduschek/WHITED/resolve/4dd655880a58f74443fb2ecb0e7b60fe3d54b882/Kettle_1800W_r1_MK2_20151009173208.flac"
+    },
+    {
+      "file": "Kettle_1800W_r1_MK2_20151009173217.flac",
+      "size": 240362,
+      "sha256": "dd8ce630487da57475c1fa5ae4bf3d945e1b25bac86ac9ec5b809257963e00ee",
+      "source_url": "https://huggingface.co/datasets/maduschek/WHITED/resolve/4dd655880a58f74443fb2ecb0e7b60fe3d54b882/Kettle_1800W_r1_MK2_20151009173217.flac"
+    },
+    {
+      "file": "Kettle_1800W_r1_MK2_20151009173253.flac",
+      "size": 240283,
+      "sha256": "f0849ed8633e1136c23c4c9f8c9a78ab051b9ac7ddb1ffb931661b0a1195e8c4",
+      "source_url": "https://huggingface.co/datasets/maduschek/WHITED/resolve/4dd655880a58f74443fb2ecb0e7b60fe3d54b882/Kettle_1800W_r1_MK2_20151009173253.flac"
+    },
+    {
+      "file": "Kettle_1800W_r1_MK2_20151009173301.flac",
+      "size": 240070,
+      "sha256": "d42b629bce4cf56f09963be122d5c4abd0bab6aa00fdab8fd20a95b60b693acc",
+      "source_url": "https://huggingface.co/datasets/maduschek/WHITED/resolve/4dd655880a58f74443fb2ecb0e7b60fe3d54b882/Kettle_1800W_r1_MK2_20151009173301.flac"
+    },
+    {
+      "file": "Kettle_1800W_r1_MK2_20151009173308.flac",
+      "size": 240416,
+      "sha256": "8adfb77f21ab2811c055e713bd1c8bb5e189953679afe11860eb145412a2f152",
+      "source_url": "https://huggingface.co/datasets/maduschek/WHITED/resolve/4dd655880a58f74443fb2ecb0e7b60fe3d54b882/Kettle_1800W_r1_MK2_20151009173308.flac"
+    },
+    {
+      "file": "Kettle_1800W_r1_MK2_20151009173826.flac",
+      "size": 240494,
+      "sha256": "1e20c79fe048966a890762f3717a690fe8c4b198f95e68574bd8056eb9b5c2e0",
+      "source_url": "https://huggingface.co/datasets/maduschek/WHITED/resolve/4dd655880a58f74443fb2ecb0e7b60fe3d54b882/Kettle_1800W_r1_MK2_20151009173826.flac"
+    },
+    {
+      "file": "Kettle_1800W_r1_MK2_20151009173837.flac",
+      "size": 240753,
+      "sha256": "be18dcf867ff581c39141ab27b47a4a8f23bba4288052fbf8a5b9502e187d613",
+      "source_url": "https://huggingface.co/datasets/maduschek/WHITED/resolve/4dd655880a58f74443fb2ecb0e7b60fe3d54b882/Kettle_1800W_r1_MK2_20151009173837.flac"
+    },
+    {
+      "file": "Kettle_1800W_r1_MK2_20151009173849.flac",
+      "size": 240740,
+      "sha256": "c74adfb14391e5544f52233fc8f8a34868d45aa851ad5a9aeff89bdcd2215d98",
+      "source_url": "https://huggingface.co/datasets/maduschek/WHITED/resolve/4dd655880a58f74443fb2ecb0e7b60fe3d54b882/Kettle_1800W_r1_MK2_20151009173849.flac"
+    },
+    {
+      "file": "Kettle_2000W_r2_MK2_20151012112409.flac",
+      "size": 236490,
+      "sha256": "649d1550ba55e4e4e149314adb7cf2e2daa369f36f86ffa2627a78de1c7c5fd3",
+      "source_url": "https://huggingface.co/datasets/maduschek/WHITED/resolve/4dd655880a58f74443fb2ecb0e7b60fe3d54b882/Kettle_2000W_r2_MK2_20151012112409.flac"
+    },
+    {
+      "file": "Kettle_2000W_r2_MK2_20151012112419.flac",
+      "size": 237333,
+      "sha256": "fb5c3c9eb17a3609cd13823427b8c5e249fb517cd309ae70ca0614ae82dd9773",
+      "source_url": "https://huggingface.co/datasets/maduschek/WHITED/resolve/4dd655880a58f74443fb2ecb0e7b60fe3d54b882/Kettle_2000W_r2_MK2_20151012112419.flac"
+    },
+    {
+      "file": "Kettle_2000W_r2_MK2_20151012112428.flac",
+      "size": 237393,
+      "sha256": "a8a4c46b4cdcb587e229979c83f47e1ea6740afffed1d18f1ccc89d455d11c70",
+      "source_url": "https://huggingface.co/datasets/maduschek/WHITED/resolve/4dd655880a58f74443fb2ecb0e7b60fe3d54b882/Kettle_2000W_r2_MK2_20151012112428.flac"
+    },
+    {
+      "file": "Kettle_2000W_r2_MK2_20151012112438.flac",
+      "size": 237187,
+      "sha256": "d7baa11edb473087e6c22b09f67afd79ba13c5917aa8d20281bcbd8e16860fb5",
+      "source_url": "https://huggingface.co/datasets/maduschek/WHITED/resolve/4dd655880a58f74443fb2ecb0e7b60fe3d54b882/Kettle_2000W_r2_MK2_20151012112438.flac"
+    },
+    {
+      "file": "Kettle_2000W_r2_MK2_20151012112448.flac",
+      "size": 237280,
+      "sha256": "417871520fb3f331cdc011f1439fb6494c4a0cb3f39aad8919436dda17229887",
+      "source_url": "https://huggingface.co/datasets/maduschek/WHITED/resolve/4dd655880a58f74443fb2ecb0e7b60fe3d54b882/Kettle_2000W_r2_MK2_20151012112448.flac"
+    },
+    {
+      "file": "Kettle_2000W_r2_MK2_20151012112459.flac",
+      "size": 237160,
+      "sha256": "f4270d68c38c8594b4968001f255ef00012ca66f46e7cce4c4ffdb9e21f441e9",
+      "source_url": "https://huggingface.co/datasets/maduschek/WHITED/resolve/4dd655880a58f74443fb2ecb0e7b60fe3d54b882/Kettle_2000W_r2_MK2_20151012112459.flac"
+    },
+    {
+      "file": "Kettle_2000W_r2_MK2_20151012112511.flac",
+      "size": 237473,
+      "sha256": "b2990a9f9f446435c3e2523c8b5aa00d4354ce26741862270b12967275fa7ee3",
+      "source_url": "https://huggingface.co/datasets/maduschek/WHITED/resolve/4dd655880a58f74443fb2ecb0e7b60fe3d54b882/Kettle_2000W_r2_MK2_20151012112511.flac"
+    },
+    {
+      "file": "Kettle_2000W_r2_MK2_20151012112523.flac",
+      "size": 237214,
+      "sha256": "f289bf3f72bac193bc534041d7cfaef27b037b50106c5e431e770273e23f838e",
+      "source_url": "https://huggingface.co/datasets/maduschek/WHITED/resolve/4dd655880a58f74443fb2ecb0e7b60fe3d54b882/Kettle_2000W_r2_MK2_20151012112523.flac"
+    },
+    {
+      "file": "Kettle_2000W_r2_MK2_20151012112534.flac",
+      "size": 236796,
+      "sha256": "c511d11cb4d3d0726f3e16d3438222c48d6eb5258a5464b330566a6058cbf9c4",
+      "source_url": "https://huggingface.co/datasets/maduschek/WHITED/resolve/4dd655880a58f74443fb2ecb0e7b60fe3d54b882/Kettle_2000W_r2_MK2_20151012112534.flac"
+    },
+    {
+      "file": "Kettle_2000W_r2_MK2_20151012112603.flac",
+      "size": 237431,
+      "sha256": "80537841541cdf9cb654392c56f173cb8083dc05d64668bfbd76987d1903649f",
+      "source_url": "https://huggingface.co/datasets/maduschek/WHITED/resolve/4dd655880a58f74443fb2ecb0e7b60fe3d54b882/Kettle_2000W_r2_MK2_20151012112603.flac"
+    },
+    {
+      "file": "Kettle_AlaskaWK2209N_r3_MK2_20151122120437.flac",
+      "size": 225074,
+      "sha256": "9584dbe882cf82054ffdb97cae553e5d7c54bdb6c66f6e8f52498cf9b9915ef4",
+      "source_url": "https://huggingface.co/datasets/maduschek/WHITED/resolve/4dd655880a58f74443fb2ecb0e7b60fe3d54b882/Kettle_AlaskaWK2209N_r3_MK2_20151122120437.flac"
+    },
+    {
+      "file": "Kettle_AlaskaWK2209N_r3_MK2_20151122120449.flac",
+      "size": 224956,
+      "sha256": "c2ea0c0388aa6d56c898a94cdf581668b31d3b01aee8896cd9b878ec78f05910",
+      "source_url": "https://huggingface.co/datasets/maduschek/WHITED/resolve/4dd655880a58f74443fb2ecb0e7b60fe3d54b882/Kettle_AlaskaWK2209N_r3_MK2_20151122120449.flac"
+    },
+    {
+      "file": "Kettle_AlaskaWK2209N_r3_MK2_20151122120457.flac",
+      "size": 225218,
+      "sha256": "ab29682fe57192ed5f6e0090c115d040aba4b70e11c17878332fca719e78a151",
+      "source_url": "https://huggingface.co/datasets/maduschek/WHITED/resolve/4dd655880a58f74443fb2ecb0e7b60fe3d54b882/Kettle_AlaskaWK2209N_r3_MK2_20151122120457.flac"
+    },
+    {
+      "file": "Kettle_AlaskaWK2209N_r3_MK2_20151122120505.flac",
+      "size": 224534,
+      "sha256": "52c02c55b4e923092e41a5cbe0c1b9287b35229701548a674c9d685fb554b9a6",
+      "source_url": "https://huggingface.co/datasets/maduschek/WHITED/resolve/4dd655880a58f74443fb2ecb0e7b60fe3d54b882/Kettle_AlaskaWK2209N_r3_MK2_20151122120505.flac"
+    },
+    {
+      "file": "Kettle_AlaskaWK2209N_r3_MK2_20151122120513.flac",
+      "size": 224714,
+      "sha256": "905593d17b02bd3947c7b9806273f762897bf07eb10f219cfaab43e0d53fe6dd",
+      "source_url": "https://huggingface.co/datasets/maduschek/WHITED/resolve/4dd655880a58f74443fb2ecb0e7b60fe3d54b882/Kettle_AlaskaWK2209N_r3_MK2_20151122120513.flac"
+    },
+    {
+      "file": "Kettle_AlaskaWK2209N_r3_MK2_20151122120522.flac",
+      "size": 225357,
+      "sha256": "6854b717d47627dec59bc55b038c25fe71a488ad64a357aa2fc3b8db1c2150ea",
+      "source_url": "https://huggingface.co/datasets/maduschek/WHITED/resolve/4dd655880a58f74443fb2ecb0e7b60fe3d54b882/Kettle_AlaskaWK2209N_r3_MK2_20151122120522.flac"
+    },
+    {
+      "file": "Kettle_AlaskaWK2209N_r3_MK2_20151122120532.flac",
+      "size": 224574,
+      "sha256": "81afef121593e0996334ca6afd2d63fc80d947335001bb66db85deccf322b559",
+      "source_url": "https://huggingface.co/datasets/maduschek/WHITED/resolve/4dd655880a58f74443fb2ecb0e7b60fe3d54b882/Kettle_AlaskaWK2209N_r3_MK2_20151122120532.flac"
+    },
+    {
+      "file": "Kettle_AlaskaWK2209N_r3_MK2_20151122120541.flac",
+      "size": 223871,
+      "sha256": "0c9165f6ed377eca7909f099e13d279fae75a70f465bb90e4f542fcffc256574",
+      "source_url": "https://huggingface.co/datasets/maduschek/WHITED/resolve/4dd655880a58f74443fb2ecb0e7b60fe3d54b882/Kettle_AlaskaWK2209N_r3_MK2_20151122120541.flac"
+    },
+    {
+      "file": "Kettle_AlaskaWK2209N_r3_MK2_20151122120549.flac",
+      "size": 223870,
+      "sha256": "95d525e1b3f92452b3b469b251403d5de2e063c73f50c1f08e979d2978b14bd7",
+      "source_url": "https://huggingface.co/datasets/maduschek/WHITED/resolve/4dd655880a58f74443fb2ecb0e7b60fe3d54b882/Kettle_AlaskaWK2209N_r3_MK2_20151122120549.flac"
+    },
+    {
+      "file": "Kettle_AlaskaWK2209N_r3_MK2_20151122120558.flac",
+      "size": 224348,
+      "sha256": "ae66b7af179fdd09b0e6599dcc5c8c6e3eac476f61773b051779273521da5b66",
+      "source_url": "https://huggingface.co/datasets/maduschek/WHITED/resolve/4dd655880a58f74443fb2ecb0e7b60fe3d54b882/Kettle_AlaskaWK2209N_r3_MK2_20151122120558.flac"
+    },
+    {
+      "file": "Kettle_Clatronic_r3_MK2_20151017001448.flac",
+      "size": 280694,
+      "sha256": "ea4381b7649ae3c7450f2849b0d79e31405ce1dbf89b46b67846cab99a69b7d3",
+      "source_url": "https://huggingface.co/datasets/maduschek/WHITED/resolve/4dd655880a58f74443fb2ecb0e7b60fe3d54b882/Kettle_Clatronic_r3_MK2_20151017001448.flac"
+    },
+    {
+      "file": "Kettle_Clatronic_r3_MK2_20151017001538.flac",
+      "size": 280088,
+      "sha256": "cd87aaa9bfd7c3405976067c8fb25525511e734202c52c961294f94b40014572",
+      "source_url": "https://huggingface.co/datasets/maduschek/WHITED/resolve/4dd655880a58f74443fb2ecb0e7b60fe3d54b882/Kettle_Clatronic_r3_MK2_20151017001538.flac"
+    },
+    {
+      "file": "Kettle_Clatronic_r3_MK2_20151017001548.flac",
+      "size": 280221,
+      "sha256": "0cd321581224ee3a703edb4b05684316240cb5929f91b232a9f7c216d9c211ef",
+      "source_url": "https://huggingface.co/datasets/maduschek/WHITED/resolve/4dd655880a58f74443fb2ecb0e7b60fe3d54b882/Kettle_Clatronic_r3_MK2_20151017001548.flac"
+    },
+    {
+      "file": "Kettle_Clatronic_r3_MK2_20151017001604.flac",
+      "size": 280104,
+      "sha256": "6da2ea2bd475308e975d8c1e9dae37192bb1783922166b907292e76b56dae221",
+      "source_url": "https://huggingface.co/datasets/maduschek/WHITED/resolve/4dd655880a58f74443fb2ecb0e7b60fe3d54b882/Kettle_Clatronic_r3_MK2_20151017001604.flac"
+    },
+    {
+      "file": "Kettle_Clatronic_r3_MK2_20151017001615.flac",
+      "size": 280469,
+      "sha256": "8321b991cc96ec20679d03472f5d893833395b8b354e0bae3baad7fe4508f721",
+      "source_url": "https://huggingface.co/datasets/maduschek/WHITED/resolve/4dd655880a58f74443fb2ecb0e7b60fe3d54b882/Kettle_Clatronic_r3_MK2_20151017001615.flac"
+    },
+    {
+      "file": "Kettle_Clatronic_r3_MK2_20151017001624.flac",
+      "size": 280393,
+      "sha256": "8b76c435b790d48250f468d39cee9609a307b3b0efd5e878c16aaff474535022",
+      "source_url": "https://huggingface.co/datasets/maduschek/WHITED/resolve/4dd655880a58f74443fb2ecb0e7b60fe3d54b882/Kettle_Clatronic_r3_MK2_20151017001624.flac"
+    },
+    {
+      "file": "Kettle_Clatronic_r3_MK2_20151017001633.flac",
+      "size": 280353,
+      "sha256": "99febe4335de13bb4ff375433b6d2421eecd264f1cb0f1a460d5b510183a1bcd",
+      "source_url": "https://huggingface.co/datasets/maduschek/WHITED/resolve/4dd655880a58f74443fb2ecb0e7b60fe3d54b882/Kettle_Clatronic_r3_MK2_20151017001633.flac"
+    },
+    {
+      "file": "Kettle_Clatronic_r3_MK2_20151017001642.flac",
+      "size": 279705,
+      "sha256": "d0dbfb834036440e4fb04156f1ad17e38abbb69abaac5264b9f762e9f9ddf585",
+      "source_url": "https://huggingface.co/datasets/maduschek/WHITED/resolve/4dd655880a58f74443fb2ecb0e7b60fe3d54b882/Kettle_Clatronic_r3_MK2_20151017001642.flac"
+    },
+    {
+      "file": "Kettle_Clatronic_r3_MK2_20151017001651.flac",
+      "size": 279265,
+      "sha256": "0811c2544b23208eb8aa4ec4821d4f020bc326deca3da062c33401a7d14bf889",
+      "source_url": "https://huggingface.co/datasets/maduschek/WHITED/resolve/4dd655880a58f74443fb2ecb0e7b60fe3d54b882/Kettle_Clatronic_r3_MK2_20151017001651.flac"
+    },
+    {
+      "file": "Kettle_ClatronicWK3462_r7_MK1_20160506222437.flac",
+      "size": 240620,
+      "sha256": "3ccc801958c48b20f3a0cd2131529546fcbf0c1fb1721807f8561975bb0796df",
+      "source_url": "https://huggingface.co/datasets/maduschek/WHITED/resolve/4dd655880a58f74443fb2ecb0e7b60fe3d54b882/Kettle_ClatronicWK3462_r7_MK1_20160506222437.flac"
+    },
+    {
+      "file": "Kettle_ClatronicWK3462_r7_MK1_20160506222444.flac",
+      "size": 240570,
+      "sha256": "1838091043ad155465e01b27a08ccbf3dd406bc4d78b6bba1f8e1bf9b1325a35",
+      "source_url": "https://huggingface.co/datasets/maduschek/WHITED/resolve/4dd655880a58f74443fb2ecb0e7b60fe3d54b882/Kettle_ClatronicWK3462_r7_MK1_20160506222444.flac"
+    },
+    {
+      "file": "Kettle_ClatronicWK3462_r7_MK1_20160506222451.flac",
+      "size": 240694,
+      "sha256": "9bf5f0ade635427f1befbe83390a9437d888df3f032ee370813092675a9e9b03",
+      "source_url": "https://huggingface.co/datasets/maduschek/WHITED/resolve/4dd655880a58f74443fb2ecb0e7b60fe3d54b882/Kettle_ClatronicWK3462_r7_MK1_20160506222451.flac"
+    },
+    {
+      "file": "Kettle_ClatronicWK3462_r7_MK1_20160506222458.flac",
+      "size": 239418,
+      "sha256": "170a3cb610afd7641efb97cfc9f975578228fb52c5498704b26e7fec749f85c7",
+      "source_url": "https://huggingface.co/datasets/maduschek/WHITED/resolve/4dd655880a58f74443fb2ecb0e7b60fe3d54b882/Kettle_ClatronicWK3462_r7_MK1_20160506222458.flac"
+    },
+    {
+      "file": "Kettle_ClatronicWK3462_r7_MK1_20160506222505.flac",
+      "size": 240639,
+      "sha256": "e8a5934888707ee47da4e018d6c00fd4c10d0df298f0640af8189e86d1eca3c2",
+      "source_url": "https://huggingface.co/datasets/maduschek/WHITED/resolve/4dd655880a58f74443fb2ecb0e7b60fe3d54b882/Kettle_ClatronicWK3462_r7_MK1_20160506222505.flac"
+    },
+    {
+      "file": "Kettle_ClatronicWK3462_r7_MK1_20160506222512.flac",
+      "size": 239225,
+      "sha256": "f58e046df72f8c0b9a4d8389eb9b9eb734857737d852b8d70636a4ffca1d0aea",
+      "source_url": "https://huggingface.co/datasets/maduschek/WHITED/resolve/4dd655880a58f74443fb2ecb0e7b60fe3d54b882/Kettle_ClatronicWK3462_r7_MK1_20160506222512.flac"
+    },
+    {
+      "file": "Kettle_ClatronicWK3462_r7_MK1_20160506222520.flac",
+      "size": 240562,
+      "sha256": "f98ea71810b968a4db405d7e07585f1259f30de9bccd1f54d05319d010336500",
+      "source_url": "https://huggingface.co/datasets/maduschek/WHITED/resolve/4dd655880a58f74443fb2ecb0e7b60fe3d54b882/Kettle_ClatronicWK3462_r7_MK1_20160506222520.flac"
+    },
+    {
+      "file": "Kettle_ClatronicWK3462_r7_MK1_20160506222527.flac",
+      "size": 240786,
+      "sha256": "2d518430848e48b72a4057642669c63f93f08840b89a6ad0fa4e1be917c57f54",
+      "source_url": "https://huggingface.co/datasets/maduschek/WHITED/resolve/4dd655880a58f74443fb2ecb0e7b60fe3d54b882/Kettle_ClatronicWK3462_r7_MK1_20160506222527.flac"
+    },
+    {
+      "file": "Kettle_ClatronicWK3462_r7_MK1_20160506222534.flac",
+      "size": 240073,
+      "sha256": "4b38ece01730d55c8733fe1d401397b6a03769205430d7fc2c9a60ee753d669a",
+      "source_url": "https://huggingface.co/datasets/maduschek/WHITED/resolve/4dd655880a58f74443fb2ecb0e7b60fe3d54b882/Kettle_ClatronicWK3462_r7_MK1_20160506222534.flac"
+    },
+    {
+      "file": "Kettle_ClatronicWK3462_r7_MK1_20160506222543.flac",
+      "size": 241359,
+      "sha256": "3710146bfa7e3fbf1c35821f10ae6dea1fdcbdeba1ba06be098afe0eb66394bb",
+      "source_url": "https://huggingface.co/datasets/maduschek/WHITED/resolve/4dd655880a58f74443fb2ecb0e7b60fe3d54b882/Kettle_ClatronicWK3462_r7_MK1_20160506222543.flac"
+    },
+    {
+      "file": "Kettle_IdeenWelt_r1_MK2_20151214125743.flac",
+      "size": 228794,
+      "sha256": "1a48bd501bdb2635b78fec03e8bf1f5422920efc91c4d08164a52c528d36401a",
+      "source_url": "https://huggingface.co/datasets/maduschek/WHITED/resolve/4dd655880a58f74443fb2ecb0e7b60fe3d54b882/Kettle_IdeenWelt_r1_MK2_20151214125743.flac"
+    },
+    {
+      "file": "Kettle_IdeenWelt_r1_MK2_20151214125751.flac",
+      "size": 228835,
+      "sha256": "2cccb871ed77fe5afe20ec1b483caf40dcd98748c3cc72118880c4cc2574db45",
+      "source_url": "https://huggingface.co/datasets/maduschek/WHITED/resolve/4dd655880a58f74443fb2ecb0e7b60fe3d54b882/Kettle_IdeenWelt_r1_MK2_20151214125751.flac"
+    },
+    {
+      "file": "Kettle_IdeenWelt_r1_MK2_20151214125800.flac",
+      "size": 229046,
+      "sha256": "af3d41be574c5eb7c4bbc01bdb72c904a5a406e80cdf3beac04063ca701f6436",
+      "source_url": "https://huggingface.co/datasets/maduschek/WHITED/resolve/4dd655880a58f74443fb2ecb0e7b60fe3d54b882/Kettle_IdeenWelt_r1_MK2_20151214125800.flac"
+    },
+    {
+      "file": "Kettle_IdeenWelt_r1_MK2_20151214125808.flac",
+      "size": 228129,
+      "sha256": "973172ba4ec8fb24bdfbb067567edf496db80441580ff62684af22008383d1a4",
+      "source_url": "https://huggingface.co/datasets/maduschek/WHITED/resolve/4dd655880a58f74443fb2ecb0e7b60fe3d54b882/Kettle_IdeenWelt_r1_MK2_20151214125808.flac"
+    },
+    {
+      "file": "Kettle_IdeenWelt_r1_MK2_20151214125816.flac",
+      "size": 228400,
+      "sha256": "1af5f393f4a5e49449fdff2a59fb26a8d3ceeb4f77a0ff64433d2b17112fe187",
+      "source_url": "https://huggingface.co/datasets/maduschek/WHITED/resolve/4dd655880a58f74443fb2ecb0e7b60fe3d54b882/Kettle_IdeenWelt_r1_MK2_20151214125816.flac"
+    },
+    {
+      "file": "Kettle_IdeenWelt_r1_MK2_20151214125826.flac",
+      "size": 228850,
+      "sha256": "e138c73c04f6cd4dec1f4d2e4dafc8aec665e127be05aad701c803368d2dd703",
+      "source_url": "https://huggingface.co/datasets/maduschek/WHITED/resolve/4dd655880a58f74443fb2ecb0e7b60fe3d54b882/Kettle_IdeenWelt_r1_MK2_20151214125826.flac"
+    },
+    {
+      "file": "Kettle_IdeenWelt_r1_MK2_20151214125836.flac",
+      "size": 228673,
+      "sha256": "58a51d3954dbd0d3877ca94e281b20663fd0630c24e3e7712ea2ef6325276ee7",
+      "source_url": "https://huggingface.co/datasets/maduschek/WHITED/resolve/4dd655880a58f74443fb2ecb0e7b60fe3d54b882/Kettle_IdeenWelt_r1_MK2_20151214125836.flac"
+    },
+    {
+      "file": "Kettle_IdeenWelt_r1_MK2_20151214125845.flac",
+      "size": 228580,
+      "sha256": "81f1b764b1fac3bcfef8f3f59cd93678f582ec7ded8191fa2eda4467d6921601",
+      "source_url": "https://huggingface.co/datasets/maduschek/WHITED/resolve/4dd655880a58f74443fb2ecb0e7b60fe3d54b882/Kettle_IdeenWelt_r1_MK2_20151214125845.flac"
+    },
+    {
+      "file": "Kettle_IdeenWelt_r1_MK2_20151214125854.flac",
+      "size": 228564,
+      "sha256": "063863c1461417659f6ac30dc5d64c0594fbf594a631898c692f1dce44188708",
+      "source_url": "https://huggingface.co/datasets/maduschek/WHITED/resolve/4dd655880a58f74443fb2ecb0e7b60fe3d54b882/Kettle_IdeenWelt_r1_MK2_20151214125854.flac"
+    },
+    {
+      "file": "Kettle_IdeenWelt_r1_MK2_20151214125903.flac",
+      "size": 228758,
+      "sha256": "354d6e902321d041e6fa383548baf0b0b3c845b85d43dca17272653d87fb7a3b",
+      "source_url": "https://huggingface.co/datasets/maduschek/WHITED/resolve/4dd655880a58f74443fb2ecb0e7b60fe3d54b882/Kettle_IdeenWelt_r1_MK2_20151214125903.flac"
+    },
+    {
+      "file": "Kettle_TCM_r6_MK1_20151229104155.flac",
+      "size": 218993,
+      "sha256": "a2617684b68279e699272116dfc97fe8d5caae2d35e102aa49cb4bcd66809df6",
+      "source_url": "https://huggingface.co/datasets/maduschek/WHITED/resolve/4dd655880a58f74443fb2ecb0e7b60fe3d54b882/Kettle_TCM_r6_MK1_20151229104155.flac"
+    },
+    {
+      "file": "Kettle_TCM_r6_MK1_20151229104205.flac",
+      "size": 221493,
+      "sha256": "50868b492119cc9bb1a79087da5ec0830ead27441b3bae92deffe08d6c7f8a0c",
+      "source_url": "https://huggingface.co/datasets/maduschek/WHITED/resolve/4dd655880a58f74443fb2ecb0e7b60fe3d54b882/Kettle_TCM_r6_MK1_20151229104205.flac"
+    },
+    {
+      "file": "Kettle_TCM_r6_MK1_20151229104215.flac",
+      "size": 219899,
+      "sha256": "afc600d2bd0da208f00a8480c3332f43fd334375e5543b7112a1ff7a3aba8f2f",
+      "source_url": "https://huggingface.co/datasets/maduschek/WHITED/resolve/4dd655880a58f74443fb2ecb0e7b60fe3d54b882/Kettle_TCM_r6_MK1_20151229104215.flac"
+    },
+    {
+      "file": "Kettle_TCM_r6_MK1_20151229104225.flac",
+      "size": 219916,
+      "sha256": "3f6604fa46f1098cfc12e5c8e590f47a4c6c4ee6c7a5f68084209bad930f1052",
+      "source_url": "https://huggingface.co/datasets/maduschek/WHITED/resolve/4dd655880a58f74443fb2ecb0e7b60fe3d54b882/Kettle_TCM_r6_MK1_20151229104225.flac"
+    },
+    {
+      "file": "Kettle_TCM_r6_MK1_20151229104234.flac",
+      "size": 219267,
+      "sha256": "6e680a98fdd9a58b19782e7ff533fd43a2b864fffd6f2fc8756902861820eeff",
+      "source_url": "https://huggingface.co/datasets/maduschek/WHITED/resolve/4dd655880a58f74443fb2ecb0e7b60fe3d54b882/Kettle_TCM_r6_MK1_20151229104234.flac"
+    },
+    {
+      "file": "Kettle_TCM_r6_MK1_20151229104245.flac",
+      "size": 219200,
+      "sha256": "0ad1edf4020a49716d6767baac743ca282faf9cb594274dd560f3c6bfc466828",
+      "source_url": "https://huggingface.co/datasets/maduschek/WHITED/resolve/4dd655880a58f74443fb2ecb0e7b60fe3d54b882/Kettle_TCM_r6_MK1_20151229104245.flac"
+    },
+    {
+      "file": "Kettle_TCM_r6_MK1_20151229104254.flac",
+      "size": 219886,
+      "sha256": "0bd71cca96109ba2dcbffa0a5643e49c6ac6e24f7d9f928c7316a61706a1ed52",
+      "source_url": "https://huggingface.co/datasets/maduschek/WHITED/resolve/4dd655880a58f74443fb2ecb0e7b60fe3d54b882/Kettle_TCM_r6_MK1_20151229104254.flac"
+    },
+    {
+      "file": "Kettle_TCM_r6_MK1_20151229104303.flac",
+      "size": 218448,
+      "sha256": "dd805ddaf23a3dc930fd7c3e3923b12a1eb33273f11bbf14041335f11f132c5b",
+      "source_url": "https://huggingface.co/datasets/maduschek/WHITED/resolve/4dd655880a58f74443fb2ecb0e7b60fe3d54b882/Kettle_TCM_r6_MK1_20151229104303.flac"
+    },
+    {
+      "file": "Kettle_TCM_r6_MK1_20151229104310.flac",
+      "size": 217963,
+      "sha256": "192f4dccdff5088cea6a33dd9f0d3fef7f8085b507be89a6e3dc5522f9d5be94",
+      "source_url": "https://huggingface.co/datasets/maduschek/WHITED/resolve/4dd655880a58f74443fb2ecb0e7b60fe3d54b882/Kettle_TCM_r6_MK1_20151229104310.flac"
+    },
+    {
+      "file": "Kettle_TCM_r6_MK1_20151229104317.flac",
+      "size": 218106,
+      "sha256": "5d03bd4c67e1accdd0c282807f4f5aaa6ef48b6044edcdb53204d5c6a847db2c",
+      "source_url": "https://huggingface.co/datasets/maduschek/WHITED/resolve/4dd655880a58f74443fb2ecb0e7b60fe3d54b882/Kettle_TCM_r6_MK1_20151229104317.flac"
+    },
+    {
+      "file": "Kettle_WIK9501_r9_MK2_20170513132440.flac",
+      "size": 227529,
+      "sha256": "bc52b97b9f120efd9155b17107bf69d6dca895c3c2cf8c08e1095c153a066e80",
+      "source_url": "https://huggingface.co/datasets/maduschek/WHITED/resolve/4dd655880a58f74443fb2ecb0e7b60fe3d54b882/Kettle_WIK9501_r9_MK2_20170513132440.flac"
+    },
+    {
+      "file": "Kettle_WIK9501_r9_MK2_20170513132448.flac",
+      "size": 227426,
+      "sha256": "79fd3e4cc96db1d47b7d7623c0451b0487034f74356595392c20955b77f95ab4",
+      "source_url": "https://huggingface.co/datasets/maduschek/WHITED/resolve/4dd655880a58f74443fb2ecb0e7b60fe3d54b882/Kettle_WIK9501_r9_MK2_20170513132448.flac"
+    },
+    {
+      "file": "Kettle_WIK9501_r9_MK2_20170513132611.flac",
+      "size": 227453,
+      "sha256": "bafd639f8855d88bd750d5e1669daf064dcc41e65458d2a172a518837c8f0eae",
+      "source_url": "https://huggingface.co/datasets/maduschek/WHITED/resolve/4dd655880a58f74443fb2ecb0e7b60fe3d54b882/Kettle_WIK9501_r9_MK2_20170513132611.flac"
+    },
+    {
+      "file": "Kettle_WIK9501_r9_MK2_20170513132618.flac",
+      "size": 227503,
+      "sha256": "829c2f015cc05c42aea43a8be2d349dc827e5bddea195d391f0901b31ed6ca55",
+      "source_url": "https://huggingface.co/datasets/maduschek/WHITED/resolve/4dd655880a58f74443fb2ecb0e7b60fe3d54b882/Kettle_WIK9501_r9_MK2_20170513132618.flac"
+    },
+    {
+      "file": "Kettle_WIK9501_r9_MK2_20170513132626.flac",
+      "size": 226812,
+      "sha256": "050ecc1c7e6850ef37c76e60fc544f0213b439d4c02b05b2b96bf88bf2cba103",
+      "source_url": "https://huggingface.co/datasets/maduschek/WHITED/resolve/4dd655880a58f74443fb2ecb0e7b60fe3d54b882/Kettle_WIK9501_r9_MK2_20170513132626.flac"
+    },
+    {
+      "file": "Kettle_WIK9501_r9_MK2_20170513132635.flac",
+      "size": 227273,
+      "sha256": "e331f427af1fc8c8a259f4a309d5939233f9ca85c2a23fcd0c8cf1f9631c6d63",
+      "source_url": "https://huggingface.co/datasets/maduschek/WHITED/resolve/4dd655880a58f74443fb2ecb0e7b60fe3d54b882/Kettle_WIK9501_r9_MK2_20170513132635.flac"
+    },
+    {
+      "file": "Kettle_WIK9501_r9_MK2_20170513132643.flac",
+      "size": 227218,
+      "sha256": "5459a81a49c71ef02e39c330df1c053be9f0416da6fce6dad81617882d2da6a2",
+      "source_url": "https://huggingface.co/datasets/maduschek/WHITED/resolve/4dd655880a58f74443fb2ecb0e7b60fe3d54b882/Kettle_WIK9501_r9_MK2_20170513132643.flac"
+    },
+    {
+      "file": "Kettle_WIK9501_r9_MK2_20170513132722.flac",
+      "size": 227046,
+      "sha256": "11901a20b60603b45a0f602fe9b245292fd4da9b2dbee43bd2b167661a5180f9",
+      "source_url": "https://huggingface.co/datasets/maduschek/WHITED/resolve/4dd655880a58f74443fb2ecb0e7b60fe3d54b882/Kettle_WIK9501_r9_MK2_20170513132722.flac"
+    },
+    {
+      "file": "Kettle_WIK9501_r9_MK2_20170513132734.flac",
+      "size": 228082,
+      "sha256": "340f2f3a217d797d6569e97cbd3f0d4f10a5f9fbbe1b593ee8cb2c5e28ae80f9",
+      "source_url": "https://huggingface.co/datasets/maduschek/WHITED/resolve/4dd655880a58f74443fb2ecb0e7b60fe3d54b882/Kettle_WIK9501_r9_MK2_20170513132734.flac"
+    },
+    {
+      "file": "Kettle_WIK9501_r9_MK2_20170513132745.flac",
+      "size": 227715,
+      "sha256": "2a676e3c98f2f99ff51ae9324f2e6c835acaac3f8cbeb714a3c5f5a92acf46dc",
+      "source_url": "https://huggingface.co/datasets/maduschek/WHITED/resolve/4dd655880a58f74443fb2ecb0e7b60fe3d54b882/Kettle_WIK9501_r9_MK2_20170513132745.flac"
+    },
+    {
+      "file": "Kettle_WKF-818B_r9_MK2_20170515232831.flac",
+      "size": 270644,
+      "sha256": "f10f44a0c0926727bdfc6dcf89c451350e890eba15db2e2bc49fea1d84079e05",
+      "source_url": "https://huggingface.co/datasets/maduschek/WHITED/resolve/4dd655880a58f74443fb2ecb0e7b60fe3d54b882/Kettle_WKF-818B_r9_MK2_20170515232831.flac"
+    },
+    {
+      "file": "Kettle_WKF-818B_r9_MK2_20170515232849.flac",
+      "size": 270446,
+      "sha256": "e7d3fe6e2cf4591aa60a57bf505de720949762003cf6b383588a38b58a9c37f5",
+      "source_url": "https://huggingface.co/datasets/maduschek/WHITED/resolve/4dd655880a58f74443fb2ecb0e7b60fe3d54b882/Kettle_WKF-818B_r9_MK2_20170515232849.flac"
+    },
+    {
+      "file": "Kettle_WKF-818B_r9_MK2_20170515232858.flac",
+      "size": 270588,
+      "sha256": "7836454d1f6a6aed2ba29e33658756bc72de1921fb20a25cd6af59dabeeaf55b",
+      "source_url": "https://huggingface.co/datasets/maduschek/WHITED/resolve/4dd655880a58f74443fb2ecb0e7b60fe3d54b882/Kettle_WKF-818B_r9_MK2_20170515232858.flac"
+    },
+    {
+      "file": "Kettle_WKF-818B_r9_MK2_20170515232906.flac",
+      "size": 269667,
+      "sha256": "5bfe49fce867f9ae6cb601b6e099bb5d815d4b153896fa15d36d6cf5f5a47db9",
+      "source_url": "https://huggingface.co/datasets/maduschek/WHITED/resolve/4dd655880a58f74443fb2ecb0e7b60fe3d54b882/Kettle_WKF-818B_r9_MK2_20170515232906.flac"
+    },
+    {
+      "file": "Kettle_WKF-818B_r9_MK2_20170515232919.flac",
+      "size": 270318,
+      "sha256": "e4fa4fc6d1658d0c753d2840ff4d22ab1e9c16f5a4d0417f5505b4f27de42908",
+      "source_url": "https://huggingface.co/datasets/maduschek/WHITED/resolve/4dd655880a58f74443fb2ecb0e7b60fe3d54b882/Kettle_WKF-818B_r9_MK2_20170515232919.flac"
+    },
+    {
+      "file": "Kettle_WKF-818B_r9_MK2_20170515232928.flac",
+      "size": 270770,
+      "sha256": "6abe3c085229c355bc669def5e514fdf834a14b2b2b41f2fb2ac9b1893e94b28",
+      "source_url": "https://huggingface.co/datasets/maduschek/WHITED/resolve/4dd655880a58f74443fb2ecb0e7b60fe3d54b882/Kettle_WKF-818B_r9_MK2_20170515232928.flac"
+    },
+    {
+      "file": "Kettle_WKF-818B_r9_MK2_20170515232936.flac",
+      "size": 270501,
+      "sha256": "04011a8b67c7abea7a72cca119133c93c92554efa89acfa2db026814670229eb",
+      "source_url": "https://huggingface.co/datasets/maduschek/WHITED/resolve/4dd655880a58f74443fb2ecb0e7b60fe3d54b882/Kettle_WKF-818B_r9_MK2_20170515232936.flac"
+    },
+    {
+      "file": "Kettle_WKF-818B_r9_MK2_20170515232948.flac",
+      "size": 270721,
+      "sha256": "d4b5279d8aa27827f7a25d7fca2e1359ab6904506ea40f7e17af64008d080bd0",
+      "source_url": "https://huggingface.co/datasets/maduschek/WHITED/resolve/4dd655880a58f74443fb2ecb0e7b60fe3d54b882/Kettle_WKF-818B_r9_MK2_20170515232948.flac"
+    },
+    {
+      "file": "Kettle_WKF-818B_r9_MK2_20170515233002.flac",
+      "size": 269976,
+      "sha256": "b05f49eb39b7c6da372a146573bcd5d55a7138330f5de704e9ab183ab60e4465",
+      "source_url": "https://huggingface.co/datasets/maduschek/WHITED/resolve/4dd655880a58f74443fb2ecb0e7b60fe3d54b882/Kettle_WKF-818B_r9_MK2_20170515233002.flac"
+    },
+    {
+      "file": "Kettle_WKF-818B_r9_MK2_20170515233014.flac",
+      "size": 269846,
+      "sha256": "a6719994caf4cf6da98aaee82fa615ae0feb89d45426d3cf45bc0641ee31f233",
+      "source_url": "https://huggingface.co/datasets/maduschek/WHITED/resolve/4dd655880a58f74443fb2ecb0e7b60fe3d54b882/Kettle_WKF-818B_r9_MK2_20170515233014.flac"
+    }
+  ]
+}

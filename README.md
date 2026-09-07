@@ -9,6 +9,9 @@ has passed its tests; detection on actual hardware has not yet been measured.
 
 ## Start here
 
+- **Comparison reviewer:** read the [complete kettle comparison report](kettle_validation_lab/public_comparison/reports/REPORT.md)
+  for the 100 local events versus 89 public kettle recordings, figures, limitations,
+  flagged-event investigation and reproduction instructions.
 - **Hardware teammate:** read [the hardware handoff](docs/HARDWARE_HANDOFF.md),
   then [the capture interface](docs/CAPTURE_INTERFACE.md).
 - **Software teammate:** run [the isolated kettle lab](kettle_validation_lab/README.md)
@@ -24,6 +27,9 @@ has passed its tests; detection on actual hardware has not yet been measured.
 - Flagged events **6, 22, 26 and 36** for review, without removing measurements.
 - Built an offline RMS-change detector and readers for recorded current/RMS.
 - Passed **39 tests** and a synthetic one-ON/one-OFF demonstration.
+- Added a reproducible public-kettle comparison with source hashes, per-session
+  results and analysis-window sensitivity. Similar current magnitude does not
+  establish matching waveform features or validate hardware calibration.
 
 The CSV contains event summaries, not a continuous recording. It cannot measure
 missed events, duplicate detections, false alarms or real hardware latency.

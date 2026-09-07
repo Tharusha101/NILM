@@ -1,0 +1,852 @@
+{
+  "python": "3.13.12",
+  "packages": {
+    "numpy": "2.4.3",
+    "scipy": "1.17.1",
+    "pandas": "3.0.2",
+    "matplotlib": "3.10.9",
+    "soundfile": "0.14.0"
+  },
+  "local_source_sha256": "6af2b857b1ed763a018a52bd51be68c9656c4207a295f630874e00792bf60cee",
+  "feature_spec": "exploratory-whited-kettle-v1",
+  "mirror_revision": "4dd655880a58f74443fb2ecb0e7b60fe3d54b882",
+  "sources": [
+    {
+      "file": "Kettle_1800W_r1_MK2_20151009173102.flac",
+      "sha256": "e8f3eb6dbd79fb04dd16d5d94a1453b3209ec51c50f2bb4083b112d25fd16162"
+    },
+    {
+      "file": "Kettle_1800W_r1_MK2_20151009173122.flac",
+      "sha256": "05b41387c5008e28174e569dbb39617dbc3a1476f9ff1330184c16bcf1834731"
+    },
+    {
+      "file": "Kettle_1800W_r1_MK2_20151009173208.flac",
+      "sha256": "29bcc50455a51928024911ad14ddb9bf63825497df70794e79de340e9e3a80e0"
+    },
+    {
+      "file": "Kettle_1800W_r1_MK2_20151009173217.flac",
+      "sha256": "dd8ce630487da57475c1fa5ae4bf3d945e1b25bac86ac9ec5b809257963e00ee"
+    },
+    {
+      "file": "Kettle_1800W_r1_MK2_20151009173253.flac",
+      "sha256": "f0849ed8633e1136c23c4c9f8c9a78ab051b9ac7ddb1ffb931661b0a1195e8c4"
+    },
+    {
+      "file": "Kettle_1800W_r1_MK2_20151009173301.flac",
+      "sha256": "d42b629bce4cf56f09963be122d5c4abd0bab6aa00fdab8fd20a95b60b693acc"
+    },
+    {
+      "file": "Kettle_1800W_r1_MK2_20151009173308.flac",
+      "sha256": "8adfb77f21ab2811c055e713bd1c8bb5e189953679afe11860eb145412a2f152"
+    },
+    {
+      "file": "Kettle_1800W_r1_MK2_20151009173826.flac",
+      "sha256": "1e20c79fe048966a890762f3717a690fe8c4b198f95e68574bd8056eb9b5c2e0"
+    },
+    {
+      "file": "Kettle_1800W_r1_MK2_20151009173837.flac",
+      "sha256": "be18dcf867ff581c39141ab27b47a4a8f23bba4288052fbf8a5b9502e187d613"
+    },
+    {
+      "file": "Kettle_1800W_r1_MK2_20151009173849.flac",
+      "sha256": "c74adfb14391e5544f52233fc8f8a34868d45aa851ad5a9aeff89bdcd2215d98"
+    },
+    {
+      "file": "Kettle_2000W_r2_MK2_20151012112409.flac",
+      "sha256": "649d1550ba55e4e4e149314adb7cf2e2daa369f36f86ffa2627a78de1c7c5fd3"
+    },
+    {
+      "file": "Kettle_2000W_r2_MK2_20151012112419.flac",
+      "sha256": "fb5c3c9eb17a3609cd13823427b8c5e249fb517cd309ae70ca0614ae82dd9773"
+    },
+    {
+      "file": "Kettle_2000W_r2_MK2_20151012112428.flac",
+      "sha256": "a8a4c46b4cdcb587e229979c83f47e1ea6740afffed1d18f1ccc89d455d11c70"
+    },
+    {
+      "file": "Kettle_2000W_r2_MK2_20151012112438.flac",
+      "sha256": "d7baa11edb473087e6c22b09f67afd79ba13c5917aa8d20281bcbd8e16860fb5"
+    },
+    {
+      "file": "Kettle_2000W_r2_MK2_20151012112448.flac",
+      "sha256": "417871520fb3f331cdc011f1439fb6494c4a0cb3f39aad8919436dda17229887"
+    },
+    {
+      "file": "Kettle_2000W_r2_MK2_20151012112459.flac",
+      "sha256": "f4270d68c38c8594b4968001f255ef00012ca66f46e7cce4c4ffdb9e21f441e9"
+    },
+    {
+      "file": "Kettle_2000W_r2_MK2_20151012112511.flac",
+      "sha256": "b2990a9f9f446435c3e2523c8b5aa00d4354ce26741862270b12967275fa7ee3"
+    },
+    {
+      "file": "Kettle_2000W_r2_MK2_20151012112523.flac",
+      "sha256": "f289bf3f72bac193bc534041d7cfaef27b037b50106c5e431e770273e23f838e"
+    },
+    {
+      "file": "Kettle_2000W_r2_MK2_20151012112534.flac",
+      "sha256": "c511d11cb4d3d0726f3e16d3438222c48d6eb5258a5464b330566a6058cbf9c4"
+    },
+    {
+      "file": "Kettle_2000W_r2_MK2_20151012112603.flac",
+      "sha256": "80537841541cdf9cb654392c56f173cb8083dc05d64668bfbd76987d1903649f"
+    },
+    {
+      "file": "Kettle_AlaskaWK2209N_r3_MK2_20151122120437.flac",
+      "sha256": "9584dbe882cf82054ffdb97cae553e5d7c54bdb6c66f6e8f52498cf9b9915ef4"
+    },
+    {
+      "file": "Kettle_AlaskaWK2209N_r3_MK2_20151122120449.flac",
+      "sha256": "c2ea0c0388aa6d56c898a94cdf581668b31d3b01aee8896cd9b878ec78f05910"
+    },
+    {
+      "file": "Kettle_AlaskaWK2209N_r3_MK2_20151122120457.flac",
+      "sha256": "ab29682fe57192ed5f6e0090c115d040aba4b70e11c17878332fca719e78a151"
+    },
+    {
+      "file": "Kettle_AlaskaWK2209N_r3_MK2_20151122120505.flac",
+      "sha256": "52c02c55b4e923092e41a5cbe0c1b9287b35229701548a674c9d685fb554b9a6"
+    },
+    {
+      "file": "Kettle_AlaskaWK2209N_r3_MK2_20151122120513.flac",
+      "sha256": "905593d17b02bd3947c7b9806273f762897bf07eb10f219cfaab43e0d53fe6dd"
+    },
+    {
+      "file": "Kettle_AlaskaWK2209N_r3_MK2_20151122120522.flac",
+      "sha256": "6854b717d47627dec59bc55b038c25fe71a488ad64a357aa2fc3b8db1c2150ea"
+    },
+    {
+      "file": "Kettle_AlaskaWK2209N_r3_MK2_20151122120532.flac",
+      "sha256": "81afef121593e0996334ca6afd2d63fc80d947335001bb66db85deccf322b559"
+    },
+    {
+      "file": "Kettle_AlaskaWK2209N_r3_MK2_20151122120541.flac",
+      "sha256": "0c9165f6ed377eca7909f099e13d279fae75a70f465bb90e4f542fcffc256574"
+    },
+    {
+      "file": "Kettle_AlaskaWK2209N_r3_MK2_20151122120549.flac",
+      "sha256": "95d525e1b3f92452b3b469b251403d5de2e063c73f50c1f08e979d2978b14bd7"
+    },
+    {
+      "file": "Kettle_AlaskaWK2209N_r3_MK2_20151122120558.flac",
+      "sha256": "ae66b7af179fdd09b0e6599dcc5c8c6e3eac476f61773b051779273521da5b66"
+    },
+    {
+      "file": "Kettle_Clatronic_r3_MK2_20151017001448.flac",
+      "sha256": "ea4381b7649ae3c7450f2849b0d79e31405ce1dbf89b46b67846cab99a69b7d3"
+    },
+    {
+      "file": "Kettle_Clatronic_r3_MK2_20151017001538.flac",
+      "sha256": "cd87aaa9bfd7c3405976067c8fb25525511e734202c52c961294f94b40014572"
+    },
+    {
+      "file": "Kettle_Clatronic_r3_MK2_20151017001548.flac",
+      "sha256": "0cd321581224ee3a703edb4b05684316240cb5929f91b232a9f7c216d9c211ef"
+    },
+    {
+      "file": "Kettle_Clatronic_r3_MK2_20151017001604.flac",
+      "sha256": "6da2ea2bd475308e975d8c1e9dae37192bb1783922166b907292e76b56dae221"
+    },
+    {
+      "file": "Kettle_Clatronic_r3_MK2_20151017001615.flac",
+      "sha256": "8321b991cc96ec20679d03472f5d893833395b8b354e0bae3baad7fe4508f721"
+    },
+    {
+      "file": "Kettle_Clatronic_r3_MK2_20151017001624.flac",
+      "sha256": "8b76c435b790d48250f468d39cee9609a307b3b0efd5e878c16aaff474535022"
+    },
+    {
+      "file": "Kettle_Clatronic_r3_MK2_20151017001633.flac",
+      "sha256": "99febe4335de13bb4ff375433b6d2421eecd264f1cb0f1a460d5b510183a1bcd"
+    },
+    {
+      "file": "Kettle_Clatronic_r3_MK2_20151017001642.flac",
+      "sha256": "d0dbfb834036440e4fb04156f1ad17e38abbb69abaac5264b9f762e9f9ddf585"
+    },
+    {
+      "file": "Kettle_Clatronic_r3_MK2_20151017001651.flac",
+      "sha256": "0811c2544b23208eb8aa4ec4821d4f020bc326deca3da062c33401a7d14bf889"
+    },
+    {
+      "file": "Kettle_ClatronicWK3462_r7_MK1_20160506222437.flac",
+      "sha256": "3ccc801958c48b20f3a0cd2131529546fcbf0c1fb1721807f8561975bb0796df"
+    },
+    {
+      "file": "Kettle_ClatronicWK3462_r7_MK1_20160506222444.flac",
+      "sha256": "1838091043ad155465e01b27a08ccbf3dd406bc4d78b6bba1f8e1bf9b1325a35"
+    },
+    {
+      "file": "Kettle_ClatronicWK3462_r7_MK1_20160506222451.flac",
+      "sha256": "9bf5f0ade635427f1befbe83390a9437d888df3f032ee370813092675a9e9b03"
+    },
+    {
+      "file": "Kettle_ClatronicWK3462_r7_MK1_20160506222458.flac",
+      "sha256": "170a3cb610afd7641efb97cfc9f975578228fb52c5498704b26e7fec749f85c7"
+    },
+    {
+      "file": "Kettle_ClatronicWK3462_r7_MK1_20160506222505.flac",
+      "sha256": "e8a5934888707ee47da4e018d6c00fd4c10d0df298f0640af8189e86d1eca3c2"
+    },
+    {
+      "file": "Kettle_ClatronicWK3462_r7_MK1_20160506222512.flac",
+      "sha256": "f58e046df72f8c0b9a4d8389eb9b9eb734857737d852b8d70636a4ffca1d0aea"
+    },
+    {
+      "file": "Kettle_ClatronicWK3462_r7_MK1_20160506222520.flac",
+      "sha256": "f98ea71810b968a4db405d7e07585f1259f30de9bccd1f54d05319d010336500"
+    },
+    {
+      "file": "Kettle_ClatronicWK3462_r7_MK1_20160506222527.flac",
+      "sha256": "2d518430848e48b72a4057642669c63f93f08840b89a6ad0fa4e1be917c57f54"
+    },
+    {
+      "file": "Kettle_ClatronicWK3462_r7_MK1_20160506222534.flac",
+      "sha256": "4b38ece01730d55c8733fe1d401397b6a03769205430d7fc2c9a60ee753d669a"
+    },
+    {
+      "file": "Kettle_ClatronicWK3462_r7_MK1_20160506222543.flac",
+      "sha256": "3710146bfa7e3fbf1c35821f10ae6dea1fdcbdeba1ba06be098afe0eb66394bb"
+    },
+    {
+      "file": "Kettle_IdeenWelt_r1_MK2_20151214125743.flac",
+      "sha256": "1a48bd501bdb2635b78fec03e8bf1f5422920efc91c4d08164a52c528d36401a"
+    },
+    {
+      "file": "Kettle_IdeenWelt_r1_MK2_20151214125751.flac",
+      "sha256": "2cccb871ed77fe5afe20ec1b483caf40dcd98748c3cc72118880c4cc2574db45"
+    },
+    {
+      "file": "Kettle_IdeenWelt_r1_MK2_20151214125800.flac",
+      "sha256": "af3d41be574c5eb7c4bbc01bdb72c904a5a406e80cdf3beac04063ca701f6436"
+    },
+    {
+      "file": "Kettle_IdeenWelt_r1_MK2_20151214125808.flac",
+      "sha256": "973172ba4ec8fb24bdfbb067567edf496db80441580ff62684af22008383d1a4"
+    },
+    {
+      "file": "Kettle_IdeenWelt_r1_MK2_20151214125816.flac",
+      "sha256": "1af5f393f4a5e49449fdff2a59fb26a8d3ceeb4f77a0ff64433d2b17112fe187"
+    },
+    {
+      "file": "Kettle_IdeenWelt_r1_MK2_20151214125826.flac",
+      "sha256": "e138c73c04f6cd4dec1f4d2e4dafc8aec665e127be05aad701c803368d2dd703"
+    },
+    {
+      "file": "Kettle_IdeenWelt_r1_MK2_20151214125836.flac",
+      "sha256": "58a51d3954dbd0d3877ca94e281b20663fd0630c24e3e7712ea2ef6325276ee7"
+    },
+    {
+      "file": "Kettle_IdeenWelt_r1_MK2_20151214125845.flac",
+      "sha256": "81f1b764b1fac3bcfef8f3f59cd93678f582ec7ded8191fa2eda4467d6921601"
+    },
+    {
+      "file": "Kettle_IdeenWelt_r1_MK2_20151214125854.flac",
+      "sha256": "063863c1461417659f6ac30dc5d64c0594fbf594a631898c692f1dce44188708"
+    },
+    {
+      "file": "Kettle_IdeenWelt_r1_MK2_20151214125903.flac",
+      "sha256": "354d6e902321d041e6fa383548baf0b0b3c845b85d43dca17272653d87fb7a3b"
+    },
+    {
+      "file": "Kettle_TCM_r6_MK1_20151229104155.flac",
+      "sha256": "a2617684b68279e699272116dfc97fe8d5caae2d35e102aa49cb4bcd66809df6"
+    },
+    {
+      "file": "Kettle_TCM_r6_MK1_20151229104205.flac",
+      "sha256": "50868b492119cc9bb1a79087da5ec0830ead27441b3bae92deffe08d6c7f8a0c"
+    },
+    {
+      "file": "Kettle_TCM_r6_MK1_20151229104215.flac",
+      "sha256": "afc600d2bd0da208f00a8480c3332f43fd334375e5543b7112a1ff7a3aba8f2f"
+    },
+    {
+      "file": "Kettle_TCM_r6_MK1_20151229104225.flac",
+      "sha256": "3f6604fa46f1098cfc12e5c8e590f47a4c6c4ee6c7a5f68084209bad930f1052"
+    },
+    {
+      "file": "Kettle_TCM_r6_MK1_20151229104234.flac",
+      "sha256": "6e680a98fdd9a58b19782e7ff533fd43a2b864fffd6f2fc8756902861820eeff"
+    },
+    {
+      "file": "Kettle_TCM_r6_MK1_20151229104245.flac",
+      "sha256": "0ad1edf4020a49716d6767baac743ca282faf9cb594274dd560f3c6bfc466828"
+    },
+    {
+      "file": "Kettle_TCM_r6_MK1_20151229104254.flac",
+      "sha256": "0bd71cca96109ba2dcbffa0a5643e49c6ac6e24f7d9f928c7316a61706a1ed52"
+    },
+    {
+      "file": "Kettle_TCM_r6_MK1_20151229104303.flac",
+      "sha256": "dd805ddaf23a3dc930fd7c3e3923b12a1eb33273f11bbf14041335f11f132c5b"
+    },
+    {
+      "file": "Kettle_TCM_r6_MK1_20151229104310.flac",
+      "sha256": "192f4dccdff5088cea6a33dd9f0d3fef7f8085b507be89a6e3dc5522f9d5be94"
+    },
+    {
+      "file": "Kettle_TCM_r6_MK1_20151229104317.flac",
+      "sha256": "5d03bd4c67e1accdd0c282807f4f5aaa6ef48b6044edcdb53204d5c6a847db2c"
+    },
+    {
+      "file": "Kettle_WIK9501_r9_MK2_20170513132440.flac",
+      "sha256": "bc52b97b9f120efd9155b17107bf69d6dca895c3c2cf8c08e1095c153a066e80"
+    },
+    {
+      "file": "Kettle_WIK9501_r9_MK2_20170513132448.flac",
+      "sha256": "79fd3e4cc96db1d47b7d7623c0451b0487034f74356595392c20955b77f95ab4"
+    },
+    {
+      "file": "Kettle_WIK9501_r9_MK2_20170513132611.flac",
+      "sha256": "bafd639f8855d88bd750d5e1669daf064dcc41e65458d2a172a518837c8f0eae"
+    },
+    {
+      "file": "Kettle_WIK9501_r9_MK2_20170513132618.flac",
+      "sha256": "829c2f015cc05c42aea43a8be2d349dc827e5bddea195d391f0901b31ed6ca55"
+    },
+    {
+      "file": "Kettle_WIK9501_r9_MK2_20170513132626.flac",
+      "sha256": "050ecc1c7e6850ef37c76e60fc544f0213b439d4c02b05b2b96bf88bf2cba103"
+    },
+    {
+      "file": "Kettle_WIK9501_r9_MK2_20170513132635.flac",
+      "sha256": "e331f427af1fc8c8a259f4a309d5939233f9ca85c2a23fcd0c8cf1f9631c6d63"
+    },
+    {
+      "file": "Kettle_WIK9501_r9_MK2_20170513132643.flac",
+      "sha256": "5459a81a49c71ef02e39c330df1c053be9f0416da6fce6dad81617882d2da6a2"
+    },
+    {
+      "file": "Kettle_WIK9501_r9_MK2_20170513132722.flac",
+      "sha256": "11901a20b60603b45a0f602fe9b245292fd4da9b2dbee43bd2b167661a5180f9"
+    },
+    {
+      "file": "Kettle_WIK9501_r9_MK2_20170513132734.flac",
+      "sha256": "340f2f3a217d797d6569e97cbd3f0d4f10a5f9fbbe1b593ee8cb2c5e28ae80f9"
+    },
+    {
+      "file": "Kettle_WIK9501_r9_MK2_20170513132745.flac",
+      "sha256": "2a676e3c98f2f99ff51ae9324f2e6c835acaac3f8cbeb714a3c5f5a92acf46dc"
+    },
+    {
+      "file": "Kettle_WKF-818B_r9_MK2_20170515232831.flac",
+      "sha256": "f10f44a0c0926727bdfc6dcf89c451350e890eba15db2e2bc49fea1d84079e05"
+    },
+    {
+      "file": "Kettle_WKF-818B_r9_MK2_20170515232849.flac",
+      "sha256": "e7d3fe6e2cf4591aa60a57bf505de720949762003cf6b383588a38b58a9c37f5"
+    },
+    {
+      "file": "Kettle_WKF-818B_r9_MK2_20170515232858.flac",
+      "sha256": "7836454d1f6a6aed2ba29e33658756bc72de1921fb20a25cd6af59dabeeaf55b"
+    },
+    {
+      "file": "Kettle_WKF-818B_r9_MK2_20170515232906.flac",
+      "sha256": "5bfe49fce867f9ae6cb601b6e099bb5d815d4b153896fa15d36d6cf5f5a47db9"
+    },
+    {
+      "file": "Kettle_WKF-818B_r9_MK2_20170515232919.flac",
+      "sha256": "e4fa4fc6d1658d0c753d2840ff4d22ab1e9c16f5a4d0417f5505b4f27de42908"
+    },
+    {
+      "file": "Kettle_WKF-818B_r9_MK2_20170515232928.flac",
+      "sha256": "6abe3c085229c355bc669def5e514fdf834a14b2b2b41f2fb2ac9b1893e94b28"
+    },
+    {
+      "file": "Kettle_WKF-818B_r9_MK2_20170515232936.flac",
+      "sha256": "04011a8b67c7abea7a72cca119133c93c92554efa89acfa2db026814670229eb"
+    },
+    {
+      "file": "Kettle_WKF-818B_r9_MK2_20170515232948.flac",
+      "sha256": "d4b5279d8aa27827f7a25d7fca2e1359ab6904506ea40f7e17af64008d080bd0"
+    },
+    {
+      "file": "Kettle_WKF-818B_r9_MK2_20170515233002.flac",
+      "sha256": "b05f49eb39b7c6da372a146573bcd5d55a7138330f5de704e9ab183ab60e4465"
+    },
+    {
+      "file": "Kettle_WKF-818B_r9_MK2_20170515233014.flac",
+      "sha256": "a6719994caf4cf6da98aaee82fa615ae0feb89d45426d3cf45bc0641ee31f233"
+    }
+  ],
+  "unavailable_receipts": [],
+  "extraction_failures": [],
+  "source_mapping_status": "inferred: channel 0 voltage, channel 1 current; contradicts mirror README",
+  "target_sample_rate_hz": 4000,
+  "selected_window_s": [
+    1,
+    2
+  ],
+  "subwindow_samples": 800,
+  "resampling": "scipy resample_poly, Kaiser beta=5; 40/441 for 44.1 kHz input",
+  "public_quality_flags": [],
+  "local_preexisting_review_ids": [
+    6,
+    22,
+    26,
+    36
+  ],
+  "summaries": {
+    "local_ON_all": {
+      "loaded_rms_a": {
+        "n": 50,
+        "median": 4.48383,
+        "minimum": 4.42783,
+        "maximum": 4.60488,
+        "p05": 4.441542500000001,
+        "p95": 4.5734575
+      },
+      "steady_peak_a": {
+        "n": 50,
+        "median": 6.116669999999999,
+        "minimum": 6.0666,
+        "maximum": 6.28304,
+        "p05": 6.076187,
+        "p95": 6.242704
+      },
+      "crest_factor": {
+        "n": 50,
+        "median": 1.364385,
+        "minimum": 1.35439,
+        "maximum": 1.37742,
+        "p05": 1.3558780000000001,
+        "p95": 1.3730514999999999
+      },
+      "h1_peak_a": {
+        "n": 50,
+        "median": 6.3244765,
+        "minimum": 6.189345,
+        "maximum": 6.507626,
+        "p05": 6.20233405,
+        "p95": 6.46203565
+      },
+      "h3_ratio": {
+        "n": 50,
+        "median": 0.0214845,
+        "minimum": 0.016038,
+        "maximum": 0.030738,
+        "p05": 0.016392,
+        "p95": 0.028289449999999997
+      },
+      "h5_ratio": {
+        "n": 50,
+        "median": 0.0172445,
+        "minimum": 0.011486,
+        "maximum": 0.022078,
+        "p05": 0.01337905,
+        "p95": 0.01980375
+      },
+      "h7_ratio": {
+        "n": 50,
+        "median": 0.008006,
+        "minimum": 0.003026,
+        "maximum": 0.012691,
+        "p05": 0.00534645,
+        "p95": 0.011446699999999999
+      },
+      "partial_thd": {
+        "n": 50,
+        "median": 0.0284825,
+        "minimum": 0.019957,
+        "maximum": 0.036275,
+        "p05": 0.0235881,
+        "p95": 0.03391945
+      }
+    },
+    "local_OFF_all": {
+      "loaded_rms_a": {
+        "n": 50,
+        "median": 4.437685,
+        "minimum": 0.03533,
+        "maximum": 4.52638,
+        "p05": 2.1183665000000005,
+        "p95": 4.5059195
+      },
+      "steady_peak_a": {
+        "n": 50,
+        "median": 6.04604,
+        "minimum": 0.08202,
+        "maximum": 6.18021,
+        "p05": 5.803406,
+        "p95": 6.14884
+      },
+      "crest_factor": {
+        "n": 50,
+        "median": 1.363225,
+        "minimum": 1.35757,
+        "maximum": 5.8197,
+        "p05": 1.3585545,
+        "p95": 2.0482794999999983
+      },
+      "h1_peak_a": {
+        "n": 50,
+        "median": 6.270315,
+        "minimum": 0.003085,
+        "maximum": 6.398128,
+        "p05": 1.9588225500000007,
+        "p95": 6.36704285
+      },
+      "h3_ratio": {
+        "n": 50,
+        "median": 0.023345499999999998,
+        "minimum": 0.01853,
+        "maximum": 0.364789,
+        "p05": 0.0191395,
+        "p95": 0.12073194999999953
+      },
+      "h5_ratio": {
+        "n": 50,
+        "median": 0.018025,
+        "minimum": 0.013818,
+        "maximum": 0.225957,
+        "p05": 0.0157127,
+        "p95": 0.09001049999999963
+      },
+      "h7_ratio": {
+        "n": 50,
+        "median": 0.0086905,
+        "minimum": 0.005139,
+        "maximum": 0.129764,
+        "p05": 0.0071914,
+        "p95": 0.052796699999999794
+      },
+      "partial_thd": {
+        "n": 50,
+        "median": 0.0307905,
+        "minimum": 0.026043,
+        "maximum": 0.43963,
+        "p05": 0.0275505,
+        "p95": 0.15834009999999937
+      }
+    },
+    "local_OFF_without_four_preexisting_flags": {
+      "loaded_rms_a": {
+        "n": 46,
+        "median": 4.44038,
+        "minimum": 4.36949,
+        "maximum": 4.52638,
+        "p05": 4.4054825,
+        "p95": 4.5059775
+      },
+      "steady_peak_a": {
+        "n": 46,
+        "median": 6.046925,
+        "minimum": 5.99639,
+        "maximum": 6.18021,
+        "p05": 5.9982925,
+        "p95": 6.14884
+      },
+      "crest_factor": {
+        "n": 46,
+        "median": 1.362645,
+        "minimum": 1.35757,
+        "maximum": 1.37233,
+        "p05": 1.3584725,
+        "p95": 1.3666775
+      },
+      "h1_peak_a": {
+        "n": 46,
+        "median": 6.2740785,
+        "minimum": 6.17171,
+        "maximum": 6.398128,
+        "p05": 6.2258302500000005,
+        "p95": 6.3674402500000005
+      },
+      "h3_ratio": {
+        "n": 46,
+        "median": 0.023029,
+        "minimum": 0.01853,
+        "maximum": 0.03056,
+        "p05": 0.0191255,
+        "p95": 0.027944
+      },
+      "h5_ratio": {
+        "n": 46,
+        "median": 0.017949,
+        "minimum": 0.013818,
+        "maximum": 0.021211,
+        "p05": 0.0155195,
+        "p95": 0.019907499999999998
+      },
+      "h7_ratio": {
+        "n": 46,
+        "median": 0.00862,
+        "minimum": 0.005139,
+        "maximum": 0.012617,
+        "p05": 0.007189,
+        "p95": 0.01132975
+      },
+      "partial_thd": {
+        "n": 46,
+        "median": 0.030646,
+        "minimum": 0.026043,
+        "maximum": 0.036503,
+        "p05": 0.0275445,
+        "p95": 0.034422
+      }
+    },
+    "local_all": {
+      "loaded_rms_a": {
+        "n": 100,
+        "median": 4.46645,
+        "minimum": 0.03533,
+        "maximum": 4.60488,
+        "p05": 4.3954819999999994,
+        "p95": 4.5541884999999995
+      },
+      "steady_peak_a": {
+        "n": 100,
+        "median": 6.0889299999999995,
+        "minimum": 0.08202,
+        "maximum": 6.28304,
+        "p05": 5.99651,
+        "p95": 6.191024499999999
+      },
+      "crest_factor": {
+        "n": 100,
+        "median": 1.3639350000000001,
+        "minimum": 1.35439,
+        "maximum": 5.8197,
+        "p05": 1.357722,
+        "p95": 1.3752635000000002
+      },
+      "h1_peak_a": {
+        "n": 100,
+        "median": 6.288996,
+        "minimum": 0.003085,
+        "maximum": 6.507626,
+        "p05": 6.188463250000001,
+        "p95": 6.41870615
+      },
+      "h3_ratio": {
+        "n": 100,
+        "median": 0.0225705,
+        "minimum": 0.016038,
+        "maximum": 0.364789,
+        "p05": 0.017898650000000002,
+        "p95": 0.03033105
+      },
+      "h5_ratio": {
+        "n": 100,
+        "median": 0.0176165,
+        "minimum": 0.011486,
+        "maximum": 0.225957,
+        "p05": 0.0148782,
+        "p95": 0.020659999999999998
+      },
+      "h7_ratio": {
+        "n": 100,
+        "median": 0.0083165,
+        "minimum": 0.003026,
+        "maximum": 0.129764,
+        "p05": 0.005671300000000001,
+        "p95": 0.011833249999999998
+      },
+      "partial_thd": {
+        "n": 100,
+        "median": 0.029764,
+        "minimum": 0.019957,
+        "maximum": 0.43963,
+        "p05": 0.026215899999999997,
+        "p95": 0.036061249999999996
+      }
+    },
+    "local_without_four_preexisting_flags": {
+      "loaded_rms_a": {
+        "n": 96,
+        "median": 4.4671400000000006,
+        "minimum": 4.36949,
+        "maximum": 4.60488,
+        "p05": 4.4174500000000005,
+        "p95": 4.5556625
+      },
+      "steady_peak_a": {
+        "n": 96,
+        "median": 6.0924949999999995,
+        "minimum": 5.99639,
+        "maximum": 6.28304,
+        "p05": 6.021975,
+        "p95": 6.1952425
+      },
+      "crest_factor": {
+        "n": 96,
+        "median": 1.36378,
+        "minimum": 1.35439,
+        "maximum": 1.37742,
+        "p05": 1.35769,
+        "p95": 1.37182
+      },
+      "h1_peak_a": {
+        "n": 96,
+        "median": 6.290475499999999,
+        "minimum": 6.17171,
+        "maximum": 6.507626,
+        "p05": 6.21009,
+        "p95": 6.42089875
+      },
+      "h3_ratio": {
+        "n": 96,
+        "median": 0.0224135,
+        "minimum": 0.016038,
+        "maximum": 0.030738,
+        "p05": 0.01781725,
+        "p95": 0.02864475
+      },
+      "h5_ratio": {
+        "n": 96,
+        "median": 0.0175605,
+        "minimum": 0.011486,
+        "maximum": 0.022078,
+        "p05": 0.014655,
+        "p95": 0.0200535
+      },
+      "h7_ratio": {
+        "n": 96,
+        "median": 0.008222,
+        "minimum": 0.003026,
+        "maximum": 0.012691,
+        "p05": 0.0056285,
+        "p95": 0.01138625
+      },
+      "partial_thd": {
+        "n": 96,
+        "median": 0.029422,
+        "minimum": 0.019957,
+        "maximum": 0.036503,
+        "p05": 0.026179499999999998,
+        "p95": 0.034344
+      }
+    },
+    "WHITED_all_usable_recordings": {
+      "loaded_rms_a": {
+        "n": 89,
+        "median": 8.43533439588636,
+        "minimum": 3.619676619738798,
+        "maximum": 12.073572777288097,
+        "p05": 3.6229430193480128,
+        "p95": 11.915155013299405
+      },
+      "steady_peak_a": {
+        "n": 89,
+        "median": 11.6903964849734,
+        "minimum": 5.0832235517618365,
+        "maximum": 16.81581476956662,
+        "p05": 5.088262953875901,
+        "p95": 16.591367862407544
+      },
+      "crest_factor": {
+        "n": 89,
+        "median": 1.3920780441067777,
+        "minimum": 1.375134642141298,
+        "maximum": 1.427256243655625,
+        "p05": 1.3766591759847386,
+        "p95": 1.4233535624085496
+      },
+      "h1_peak_a": {
+        "n": 89,
+        "median": 11.925140136525703,
+        "minimum": 5.115384521487551,
+        "maximum": 17.07577401411199,
+        "p05": 5.120016307476208,
+        "p95": 16.847716680858536
+      },
+      "h3_ratio": {
+        "n": 89,
+        "median": 0.00556560224812611,
+        "minimum": 0.0032531415672895094,
+        "maximum": 0.00890434572873454,
+        "p05": 0.0035202179579422637,
+        "p95": 0.008701218013248874
+      },
+      "h5_ratio": {
+        "n": 89,
+        "median": 0.006763625028428427,
+        "minimum": 0.0012025815415529111,
+        "maximum": 0.02776997740207049,
+        "p05": 0.0012676466803289614,
+        "p95": 0.027033767906583482
+      },
+      "h7_ratio": {
+        "n": 89,
+        "median": 0.00850553006150233,
+        "minimum": 0.003646758599629183,
+        "maximum": 0.017177200407708645,
+        "p05": 0.00406046656734258,
+        "p95": 0.016153838142697073
+      },
+      "partial_thd": {
+        "n": 89,
+        "median": 0.013710169429731585,
+        "minimum": 0.00867849918255207,
+        "maximum": 0.03276392869786194,
+        "p05": 0.00923009886113432,
+        "p95": 0.031777112377891235
+      }
+    },
+    "WHITED_equal_weight_instance_medians": {
+      "loaded_rms_a": {
+        "n": 9,
+        "median": 8.437106447914063,
+        "minimum": 3.6231449267839753,
+        "maximum": 11.914406529892071,
+        "p05": 3.989438014300713,
+        "p95": 10.911890888174096
+      },
+      "steady_peak_a": {
+        "n": 9,
+        "median": 11.691595288999505,
+        "minimum": 5.088432577736847,
+        "maximum": 16.589568885712378,
+        "p05": 5.623404601381781,
+        "p95": 15.137025175622579
+      },
+      "crest_factor": {
+        "n": 9,
+        "median": 1.3920149180824302,
+        "minimum": 1.3767688527490334,
+        "maximum": 1.4232986866788453,
+        "p05": 1.376925218590474,
+        "p95": 1.4198963717282718
+      },
+      "h1_peak_a": {
+        "n": 9,
+        "median": 11.929410347885316,
+        "minimum": 5.120409443768807,
+        "maximum": 16.84656997539903,
+        "p05": 5.6396952494480885,
+        "p95": 15.428606318268912
+      },
+      "h3_ratio": {
+        "n": 9,
+        "median": 0.0055596215050779715,
+        "minimum": 0.0037677915728509797,
+        "maximum": 0.008687925783562412,
+        "p05": 0.0038291927147505707,
+        "p95": 0.008438377086138133
+      },
+      "h5_ratio": {
+        "n": 9,
+        "median": 0.006830498526709852,
+        "minimum": 0.001287255016969552,
+        "maximum": 0.02702972328420544,
+        "p05": 0.0018056802270834333,
+        "p95": 0.026307837745443718
+      },
+      "h7_ratio": {
+        "n": 9,
+        "median": 0.008525159463767824,
+        "minimum": 0.004065347206867091,
+        "maximum": 0.016130585147466327,
+        "p05": 0.004571277016502525,
+        "p95": 0.0144650519547503
+      },
+      "partial_thd": {
+        "n": 9,
+        "median": 0.01375128070339586,
+        "minimum": 0.009343727430533784,
+        "maximum": 0.03175557427506602,
+        "p05": 0.0096218532209224,
+        "p95": 0.030396302915389833
+      }
+    }
+  }
+}
