@@ -22,6 +22,29 @@ has passed its tests; detection on actual hardware has not yet been measured.
 - The original long-term specification is preserved in
   [the starter brief](NILM_ESP32_Codex_Starter/README_CODEX.md).
 
+## Hardware testing workflow
+
+1. Download and extract [the C3 model-test ZIP](NILM_C3_Model_Test_v0_1.zip).
+   Follow its README to upload to the **ESP32-C3 SuperMini**, keeping all model
+   headers beside the sketch and selecting the **Huge APP 3MB** partition.
+2. Start saving the complete Serial Monitor output at **115200**. Reset with
+   all measured appliances OFF. Wait for `MODEL_SELF_TEST=PASS`, successful zero
+   calibration, the CSV header and several seconds of idle baseline.
+3. Start with the kettle alone. Note the real switch time, switch ON, allow a
+   steady run, then switch OFF and wait for the event and prediction output.
+   Leave at least five seconds between manual transitions.
+4. Record the actual appliance and ON/OFF direction independently of the model.
+   Keep missed events, duplicate events, wrong labels and `unknown` results.
+   Repeat ten normal operating cycles as an initial check, then test another
+   available appliance separately. This small check does not establish accuracy.
+5. Check measurement flags first, then compare `label` with the real appliance.
+   Save the full log and switch-time notes for software review. Capture raw data
+   separately if H3 or timing still looks suspicious.
+
+The [detailed testing workflow](firmware/c3_model_test/README.md#testing-workflow)
+includes a results template, diagnostic steps and instructions for measuring
+missed events, rejected predictions and classification results separately.
+
 ## Work completed
 
 - Preserved the supplied 100-event kettle CSV and an identical lab copy.

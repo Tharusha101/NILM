@@ -75,6 +75,103 @@ prediction. Repeated timing/loss flags require investigation, not relaxed limits
 Use `r` for a fresh raw capture or `d` for the last capture while idle; raw export
 explicitly pauses acquisition. Save new logs separately from the old 100 events.
 
+## Testing workflow
+
+### 1. Prepare a session
+
+Assign a session name such as `2026-09-09_kettle_01`. Record the firmware/model
+version, appliance make/model and rated power, configured gain/reference, wiring
+and any available reference-meter reading. Save the **complete serial log** to
+`2026-09-09_kettle_01_serial.txt`, including boot messages and CSV headers.
+Use a terminal with logging or copy the complete Arduino Serial Monitor output
+before closing it. Keep these new files separate from the original 100-event CSV.
+
+Open the monitor at 115200 and reset with all measured appliances OFF. Require
+`MODEL_SELF_TEST=PASS` and successful zero calibration, then wait for the CSV
+header and at least five seconds of idle baseline. A self-test failure or a
+calibration stop must be resolved before continuing. Observe about 30 seconds
+with no deliberate switching and record any unexpected detections.
+
+### 2. Run a single-appliance check
+
+Start with the kettle. Operate it normally with water and respect its normal
+cooldown/refill requirements. Other measured appliances must remain OFF.
+
+1. Record the real ON time independently of the firmware, using a stopwatch or
+   timestamped observation log. Switch the appliance ON.
+2. Allow steady operation for at least five seconds when normal operation permits.
+   Wait for an event CSV row and its `# PREDICTION` line; they are not instantaneous.
+3. Record the real OFF time, including automatic shutoff, and wait at least five
+   seconds after it for the OFF event and output before another manual transition.
+4. Record **every physical transition**, even if no row appears. Also record
+   unexpected rows or multiple rows for one switch. Do not invent an event ID
+   for a missed event.
+5. Repeat ten normal operating cycles as an initial troubleshooting sample.
+   Then repeat with another available appliance, alone, in a separate session.
+
+Match the prediction's `event` to its CSV event number within the same boot
+session. A reset restarts event numbering. Record operating modes and natural
+cycling rather than assuming every appliance has just one ON and one OFF edge.
+Keep independent observation timestamps and their offset to device uptime so
+missed/duplicate detections can be reviewed. The device's candidate timestamp is
+the end of a detection window, not the exact physical switching time.
+
+### 3. Keep a results sheet
+
+Use one row for each observed transition and extra rows for unmatched detections.
+This is a manual test-notes schema, not an input to the old CSV validator:
+
+```text
+session,trial,actual_appliance,actual_direction,observed_switch_time,event_id,label,candidate,score,margin,reason,quality_flags,feature_flags,inference_us,notes
+```
+
+Use `missed` in notes and leave device fields empty when there is no event.
+Mark duplicate/unmatched detections explicitly. Copy values exactly, including
+`unknown`, blank invalid numbers and wrong predictions. Preserve the full serial
+log as the original evidence. `inference_us` measures model computation only;
+it is not end-to-end detection latency. Harmonic ratios are fractions, so
+`h3_ratio=0.022` means **2.2%**.
+
+### 4. Diagnose results in order
+
+| Observation | Next action |
+| --- | --- |
+| No boot output | Check the selected port, USB CDC setting and reset; confirm the upload settings above. |
+| Boot self-test fails or zero calibration stops | Save the boot log. Check the correct package and no-load acquisition/bias before testing labels. |
+| Physical switch produces no event | Record it as missed. Check observed current change and baseline; a missing event is a detector/acquisition issue to investigate. |
+| `invalid_measurement` | Inspect both CSV flag fields and the acquisition notes. Investigate timing, lost samples, clipping or unstable windows before judging the classifier. |
+| `background_load` | Check that other measured loads are OFF; the provisional background limit is 0.10 A. |
+| `invalid_features` | Preserve the CSV and raw capture to investigate missing/nonfinite features. |
+| `low_score` | Record the rejected prediction and its candidate; do not count the candidate as an accepted correct label. |
+| Valid measurement but wrong accepted label | Keep it as a model error. Check calibration and feature consistency, then assess local training data needs. |
+
+If H3 remains suspicious, run a **separate diagnostic capture** while the
+appliance is steady: send `r`, save everything from `# BEGIN_RAW` through
+`# END_RAW`, and retain the boot configuration. Or send `d` while idle to dump
+the last capture. Raw export pauses acquisition; exclude that announced pause
+from detector evaluation and wait for baseline to recover before further tests.
+Do not loosen quality thresholds or alter gain to force a correct kettle label.
+
+### 5. Review and hand off
+
+Share the serial logs, independent switching notes, results sheet and raw
+diagnostic captures with the software teammate. Report counts separately:
+
+- **Detection:** observed transitions, matched detections, missed transitions,
+  duplicate detections and unmatched detections, plus idle observation duration.
+- **Measurement quality:** detected events with both flag fields zero versus
+  flagged events, with reasons for failure.
+- **Classification:** correct accepted labels, wrong accepted labels and
+  `unknown` results among matched, measurement-valid events. Report accepted
+  accuracy as correct / all accepted labels and coverage as accepted /
+  measurement-valid matched events, always with the underlying counts.
+
+Mark a ratio unavailable if its denominator is zero. Review ON and OFF results
+separately; they share an operating cycle and are not independent appliance
+examples. Ten cycles are an initial check, not a validated accuracy estimate.
+If these captures are later used for retraining, reserve new sessions/devices
+for evaluation instead of testing on the training captures.
+
 ## What was verified
 
 - Final firmware compiled with PlatformIO espressif32 6.13.0 / Arduino 2.0.17:
