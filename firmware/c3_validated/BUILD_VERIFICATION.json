@@ -1,0 +1,18 @@
+{
+  "date": "2026-09-08",
+  "board": "ESP32-C3 SuperMini",
+  "build_target": "esp32-c3-devkitm-1, DIO, 4 MB, native USB",
+  "platform": "espressif32@6.13.0",
+  "arduino_core": "2.0.17",
+  "build_result": "SUCCESS",
+  "flash_program_bytes": 274016,
+  "static_ram_bytes": 185348,
+  "ram_limit_bytes": 327680,
+  "native_tests_result": "PASS: 13 native tests of the actual sketch measurement code",
+  "source_sha256": "608082a72232eee9bb4cd006fd7ee51255446618863879a7da1a00fd24a99a13",
+  "original_source_sha256": "dc924328e477e20ec930fff15e5cfd00dd037e7103909fedad0c6c123352633c",
+  "original_unchanged": true,
+  "hardware_flashed": false,
+  "hardware_timing_or_calibration_verified": false,
+  "limitations": "Native tests exercise actual shared measurement code, not ADC hardware or complete event/RTOS execution. Core 3.x path not compiled."
+}

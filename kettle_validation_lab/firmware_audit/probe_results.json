@@ -1,0 +1,129 @@
+{
+  "source_sha256": "dc924328e477e20ec930fff15e5cfd00dd037e7103909fedad0c6c123352633c",
+  "scope": "Ideal-signal mathematical probes; not compiled firmware or hardware validation",
+  "harmonic_cases": [
+    {
+      "samples": 640,
+      "true_frequency_hz": 50,
+      "true_partial_thd": 0,
+      "fixed_50_hz": {
+        "h1_peak_a": 6.363961030678745,
+        "denominator_above_sketch_guard": true,
+        "partial_thd": 6.713629684672653e-16
+      },
+      "frequency_matched": {
+        "h1_peak_a": 6.363961030678745,
+        "denominator_above_sketch_guard": true,
+        "partial_thd": 6.713629684672653e-16
+      }
+    },
+    {
+      "samples": 640,
+      "true_frequency_hz": 50.2665,
+      "true_partial_thd": 0,
+      "fixed_50_hz": {
+        "h1_peak_a": 6.328364508052907,
+        "denominator_above_sketch_guard": true,
+        "partial_thd": 0.0048472791871912915
+      },
+      "frequency_matched": {
+        "h1_peak_a": 6.331185585684576,
+        "denominator_above_sketch_guard": true,
+        "partial_thd": 0.0016866824847294295
+      }
+    },
+    {
+      "samples": 640,
+      "true_frequency_hz": 60,
+      "true_partial_thd": 0,
+      "fixed_50_hz": {
+        "h1_peak_a": 1.2996519471758003,
+        "denominator_above_sketch_guard": true,
+        "partial_thd": 0.07598366508914252
+      },
+      "frequency_matched": {
+        "h1_peak_a": 6.3105824038505975,
+        "denominator_above_sketch_guard": true,
+        "partial_thd": 0.007490102118055158
+      }
+    },
+    {
+      "samples": 1600,
+      "true_frequency_hz": 50,
+      "true_partial_thd": 0,
+      "fixed_50_hz": {
+        "h1_peak_a": 6.363961030678928,
+        "denominator_above_sketch_guard": true,
+        "partial_thd": 6.147379587803357e-16
+      },
+      "frequency_matched": {
+        "h1_peak_a": 6.363961030678928,
+        "denominator_above_sketch_guard": true,
+        "partial_thd": 6.147379587803357e-16
+      }
+    },
+    {
+      "samples": 1600,
+      "true_frequency_hz": 50.2665,
+      "true_partial_thd": 0,
+      "fixed_50_hz": {
+        "h1_peak_a": 6.231875533167141,
+        "denominator_above_sketch_guard": true,
+        "partial_thd": 0.004672979178270885
+      },
+      "frequency_matched": {
+        "h1_peak_a": 6.3379861573005485,
+        "denominator_above_sketch_guard": true,
+        "partial_thd": 0.003999667023639127
+      }
+    },
+    {
+      "samples": 1600,
+      "true_frequency_hz": 60,
+      "true_partial_thd": 0,
+      "fixed_50_hz": {
+        "h1_peak_a": 8.469042540343747e-14,
+        "denominator_above_sketch_guard": false,
+        "partial_thd": 0.0
+      },
+      "frequency_matched": {
+        "h1_peak_a": 6.363961030678811,
+        "denominator_above_sketch_guard": true,
+        "partial_thd": 2.362532097405436e-16
+      }
+    }
+  ],
+  "catchup_example": {
+    "assumed_pause_us": 5000,
+    "assumed_loop_us": 10,
+    "target_period_us": 250,
+    "first_sample_times_us": [
+      5000,
+      5010,
+      5020,
+      5030,
+      5040,
+      5050,
+      5060,
+      5070,
+      5080,
+      5090,
+      5100,
+      5110,
+      5120,
+      5130,
+      5140,
+      5150,
+      5160,
+      5170,
+      5180,
+      5190,
+      5250,
+      5500,
+      5750,
+      6000,
+      6250
+    ],
+    "observed_min_interval_us": 10
+  }
+}

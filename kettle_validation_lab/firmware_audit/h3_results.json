@@ -1,0 +1,1527 @@
+{
+  "source_sha256": "dc924328e477e20ec930fff15e5cfd00dd037e7103909fedad0c6c123352633c",
+  "board_corrected_by_user": "ESP32-C3 SuperMini",
+  "scope": "Isolate H3 estimator, quantization, window and timing effects.\n\nHost numerical experiments, not compiled MCU tests. Float32 operations follow\nthe sketch's recurrence; platform cosf/rounding may differ. Raw ESP32 timing,\nnoise, offset drift and analog transfer response remain unmeasured.\n",
+  "synthetic": [
+    {
+      "count": 640,
+      "frequency_hz": 50,
+      "true_h3_ratio": 0,
+      "float32": {
+        "h1_peak_a": 6.363961219787598,
+        "h3_peak_a": 5.171959287508798e-07,
+        "h3_ratio": 8.126949723432502e-08
+      },
+      "float32_and_adc_quantization": {
+        "h1_peak_a": 6.365434169769287,
+        "h3_peak_a": 0.0004207816964481026,
+        "h3_ratio": 6.610416276810756e-05
+      }
+    },
+    {
+      "count": 640,
+      "frequency_hz": 50,
+      "true_h3_ratio": 0.02,
+      "float32": {
+        "h1_peak_a": 6.363961219787598,
+        "h3_peak_a": 0.12727978825569153,
+        "h3_ratio": 0.020000088602038904
+      },
+      "float32_and_adc_quantization": {
+        "h1_peak_a": 6.364648342132568,
+        "h3_peak_a": 0.12666402757167816,
+        "h3_ratio": 0.01990118240047769
+      }
+    },
+    {
+      "count": 640,
+      "frequency_hz": 50.2665,
+      "true_h3_ratio": 0,
+      "float32": {
+        "h1_peak_a": 6.328408241271973,
+        "h3_peak_a": 0.025348052382469177,
+        "h3_ratio": 0.0040054388743691995
+      },
+      "float32_and_adc_quantization": {
+        "h1_peak_a": 6.328210830688477,
+        "h3_peak_a": 0.025541964918375015,
+        "h3_ratio": 0.004036206378351048
+      }
+    },
+    {
+      "count": 1600,
+      "frequency_hz": 50,
+      "true_h3_ratio": 0,
+      "float32": {
+        "h1_peak_a": 6.363961219787598,
+        "h3_peak_a": 5.181472602089343e-07,
+        "h3_ratio": 8.141898454658212e-08
+      },
+      "float32_and_adc_quantization": {
+        "h1_peak_a": 6.365469455718994,
+        "h3_peak_a": 0.00042074124212376773,
+        "h3_ratio": 6.609744105295437e-05
+      }
+    },
+    {
+      "count": 1600,
+      "frequency_hz": 50,
+      "true_h3_ratio": 0.02,
+      "float32": {
+        "h1_peak_a": 6.364023685455322,
+        "h3_peak_a": 0.1272805631160736,
+        "h3_ratio": 0.02000001404881119
+      },
+      "float32_and_adc_quantization": {
+        "h1_peak_a": 6.364652156829834,
+        "h3_peak_a": 0.12666411697864532,
+        "h3_ratio": 0.01990118451999353
+      }
+    },
+    {
+      "count": 1600,
+      "frequency_hz": 50.2665,
+      "true_h3_ratio": 0,
+      "float32": {
+        "h1_peak_a": 6.232046604156494,
+        "h3_peak_a": 0.02408883348107338,
+        "h3_ratio": 0.0038653166465422795
+      },
+      "float32_and_adc_quantization": {
+        "h1_peak_a": 6.2319817543029785,
+        "h3_peak_a": 0.0242361631244421,
+        "h3_ratio": 0.0038889977666747544
+      }
+    }
+  ],
+  "illustrative_timing": [
+    {
+      "assumed_pause_every_80_reads_us": 0,
+      "minimum_interval_us": 249.99999999997246,
+      "maximum_interval_us": 250.00000000002797,
+      "pure_sine_result": {
+        "h1_peak_a": 6.363835334777832,
+        "h3_peak_a": 5.181471465220966e-07,
+        "h3_ratio": 8.142057725637014e-08
+      }
+    },
+    {
+      "assumed_pause_every_80_reads_us": 100,
+      "minimum_interval_us": 249.99999999997246,
+      "maximum_interval_us": 250.00000000002797,
+      "pure_sine_result": {
+        "h1_peak_a": 6.363835334777832,
+        "h3_peak_a": 5.181471465220966e-07,
+        "h3_ratio": 8.142057725637014e-08
+      }
+    },
+    {
+      "assumed_pause_every_80_reads_us": 250,
+      "minimum_interval_us": 239.99999999996245,
+      "maximum_interval_us": 260.00000000003797,
+      "pure_sine_result": {
+        "h1_peak_a": 6.363898277282715,
+        "h3_peak_a": 0.0004734196118079126,
+        "h3_ratio": 7.43914486342254e-05
+      }
+    },
+    {
+      "assumed_pause_every_80_reads_us": 500,
+      "minimum_interval_us": 9.99999999995449,
+      "maximum_interval_us": 510.00000000001046,
+      "pure_sine_result": {
+        "h1_peak_a": 6.364903450012207,
+        "h3_peak_a": 0.013168023899197578,
+        "h3_ratio": 0.0020688489625356886
+      }
+    },
+    {
+      "assumed_pause_every_80_reads_us": 1000,
+      "minimum_interval_us": 9.99999999995449,
+      "maximum_interval_us": 1010.0000000000109,
+      "pure_sine_result": {
+        "h1_peak_a": 6.37432336807251,
+        "h3_peak_a": 0.07245203852653503,
+        "h3_ratio": 0.011366232044240225
+      }
+    },
+    {
+      "assumed_pause_every_80_reads_us": 2000,
+      "minimum_interval_us": 9.99999999995449,
+      "maximum_interval_us": 2010.0000000000118,
+      "pure_sine_result": {
+        "h1_peak_a": 6.444656848907471,
+        "h3_peak_a": 0.285217821598053,
+        "h3_ratio": 0.04425647917102126
+      }
+    },
+    {
+      "assumed_pause_every_80_reads_us": 5000,
+      "minimum_interval_us": 9.99999999995449,
+      "maximum_interval_us": 5010.000000000015,
+      "pure_sine_result": {
+        "h1_peak_a": 6.831690311431885,
+        "h3_peak_a": 0.6854731440544128,
+        "h3_ratio": 0.10033726834885486
+      }
+    }
+  ],
+  "public_same_window_group_medians": [
+    {
+      "instance": "1800W_r1_MK2",
+      "count": 640,
+      "fitted_h3_ratio": 0.0055705816922007444,
+      "fixed_float32_adc_h3_ratio": 0.0052878336282312114
+    },
+    {
+      "instance": "2000W_r2_MK2",
+      "count": 640,
+      "fitted_h3_ratio": 0.007496151945007887,
+      "fixed_float32_adc_h3_ratio": 0.007336081276003641
+    },
+    {
+      "instance": "AlaskaWK2209N_r3_MK2",
+      "count": 640,
+      "fitted_h3_ratio": 0.003769576301415707,
+      "fixed_float32_adc_h3_ratio": 0.0037014667116990994
+    },
+    {
+      "instance": "ClatronicWK3462_r7_MK1",
+      "count": 640,
+      "fitted_h3_ratio": 0.00437052910885552,
+      "fixed_float32_adc_h3_ratio": 0.004479194604020872
+    },
+    {
+      "instance": "Clatronic_r3_MK2",
+      "count": 640,
+      "fitted_h3_ratio": 0.0052593994748852645,
+      "fixed_float32_adc_h3_ratio": 0.005338703213108783
+    },
+    {
+      "instance": "IdeenWelt_r1_MK2",
+      "count": 640,
+      "fitted_h3_ratio": 0.008735999643391647,
+      "fixed_float32_adc_h3_ratio": 0.008709657771766664
+    },
+    {
+      "instance": "TCM_r6_MK1",
+      "count": 640,
+      "fitted_h3_ratio": 0.003733292896055941,
+      "fixed_float32_adc_h3_ratio": 0.0037623507092670863
+    },
+    {
+      "instance": "WIK9501_r9_MK2",
+      "count": 640,
+      "fitted_h3_ratio": 0.008177141683467927,
+      "fixed_float32_adc_h3_ratio": 0.008034541811808911
+    },
+    {
+      "instance": "WKF-818B_r9_MK2",
+      "count": 640,
+      "fitted_h3_ratio": 0.007430266328767411,
+      "fixed_float32_adc_h3_ratio": 0.007254680328489992
+    },
+    {
+      "instance": "1800W_r1_MK2",
+      "count": 1600,
+      "fitted_h3_ratio": 0.0055673625756765925,
+      "fixed_float32_adc_h3_ratio": 0.005817116086092154
+    },
+    {
+      "instance": "2000W_r2_MK2",
+      "count": 1600,
+      "fitted_h3_ratio": 0.007512071150965029,
+      "fixed_float32_adc_h3_ratio": 0.007308820757052433
+    },
+    {
+      "instance": "AlaskaWK2209N_r3_MK2",
+      "count": 1600,
+      "fitted_h3_ratio": 0.003856973478369507,
+      "fixed_float32_adc_h3_ratio": 0.003821659097186535
+    },
+    {
+      "instance": "ClatronicWK3462_r7_MK1",
+      "count": 1600,
+      "fitted_h3_ratio": 0.004350510181249585,
+      "fixed_float32_adc_h3_ratio": 0.004533982291657222
+    },
+    {
+      "instance": "Clatronic_r3_MK2",
+      "count": 1600,
+      "fitted_h3_ratio": 0.005260167032249079,
+      "fixed_float32_adc_h3_ratio": 0.005276160777900398
+    },
+    {
+      "instance": "IdeenWelt_r1_MK2",
+      "count": 1600,
+      "fitted_h3_ratio": 0.008680985390279113,
+      "fixed_float32_adc_h3_ratio": 0.008686429447556224
+    },
+    {
+      "instance": "TCM_r6_MK1",
+      "count": 1600,
+      "fitted_h3_ratio": 0.0037909550387200223,
+      "fixed_float32_adc_h3_ratio": 0.003662054262609407
+    },
+    {
+      "instance": "WIK9501_r9_MK2",
+      "count": 1600,
+      "fitted_h3_ratio": 0.008172072716827985,
+      "fixed_float32_adc_h3_ratio": 0.00803388053134459
+    },
+    {
+      "instance": "WKF-818B_r9_MK2",
+      "count": 1600,
+      "fitted_h3_ratio": 0.007394214167315052,
+      "fixed_float32_adc_h3_ratio": 0.007265691623014613
+    }
+  ],
+  "public_recordings": [
+    {
+      "source_file": "Kettle_1800W_r1_MK2_20151009173102.flac",
+      "instance": "1800W_r1_MK2",
+      "count": 640,
+      "fitted_h3_ratio": 0.0056100516318750996,
+      "fixed_float32_adc_h3_ratio": 0.007094633099899647
+    },
+    {
+      "source_file": "Kettle_1800W_r1_MK2_20151009173102.flac",
+      "instance": "1800W_r1_MK2",
+      "count": 1600,
+      "fitted_h3_ratio": 0.005644923705820049,
+      "fixed_float32_adc_h3_ratio": 0.0064171863111466615
+    },
+    {
+      "source_file": "Kettle_1800W_r1_MK2_20151009173122.flac",
+      "instance": "1800W_r1_MK2",
+      "count": 640,
+      "fitted_h3_ratio": 0.0057067474588531585,
+      "fixed_float32_adc_h3_ratio": 0.004284097012390803
+    },
+    {
+      "source_file": "Kettle_1800W_r1_MK2_20151009173122.flac",
+      "instance": "1800W_r1_MK2",
+      "count": 1600,
+      "fitted_h3_ratio": 0.005672135352326709,
+      "fixed_float32_adc_h3_ratio": 0.0025282443306675726
+    },
+    {
+      "source_file": "Kettle_1800W_r1_MK2_20151009173208.flac",
+      "instance": "1800W_r1_MK2",
+      "count": 640,
+      "fitted_h3_ratio": 0.0056973194905219,
+      "fixed_float32_adc_h3_ratio": 0.0030701913487173227
+    },
+    {
+      "source_file": "Kettle_1800W_r1_MK2_20151009173208.flac",
+      "instance": "1800W_r1_MK2",
+      "count": 1600,
+      "fitted_h3_ratio": 0.0056944632813813005,
+      "fixed_float32_adc_h3_ratio": 0.002496697389580866
+    },
+    {
+      "source_file": "Kettle_1800W_r1_MK2_20151009173217.flac",
+      "instance": "1800W_r1_MK2",
+      "count": 640,
+      "fitted_h3_ratio": 0.005551698369231264,
+      "fixed_float32_adc_h3_ratio": 0.0073926879139595576
+    },
+    {
+      "source_file": "Kettle_1800W_r1_MK2_20151009173217.flac",
+      "instance": "1800W_r1_MK2",
+      "count": 1600,
+      "fitted_h3_ratio": 0.005553314533499335,
+      "fixed_float32_adc_h3_ratio": 0.006865511084911309
+    },
+    {
+      "source_file": "Kettle_1800W_r1_MK2_20151009173253.flac",
+      "instance": "1800W_r1_MK2",
+      "count": 640,
+      "fitted_h3_ratio": 0.005623817959111634,
+      "fixed_float32_adc_h3_ratio": 0.0033068189865304103
+    },
+    {
+      "source_file": "Kettle_1800W_r1_MK2_20151009173253.flac",
+      "instance": "1800W_r1_MK2",
+      "count": 1600,
+      "fitted_h3_ratio": 0.005598192124799167,
+      "fixed_float32_adc_h3_ratio": 0.002130317815677339
+    },
+    {
+      "source_file": "Kettle_1800W_r1_MK2_20151009173301.flac",
+      "instance": "1800W_r1_MK2",
+      "count": 640,
+      "fitted_h3_ratio": 0.005589465015170224,
+      "fixed_float32_adc_h3_ratio": 0.007270562537632959
+    },
+    {
+      "source_file": "Kettle_1800W_r1_MK2_20151009173301.flac",
+      "instance": "1800W_r1_MK2",
+      "count": 1600,
+      "fitted_h3_ratio": 0.005581410617853851,
+      "fixed_float32_adc_h3_ratio": 0.007106038154566972
+    },
+    {
+      "source_file": "Kettle_1800W_r1_MK2_20151009173308.flac",
+      "instance": "1800W_r1_MK2",
+      "count": 640,
+      "fitted_h3_ratio": 0.005493984263011863,
+      "fixed_float32_adc_h3_ratio": 0.005954204942578089
+    },
+    {
+      "source_file": "Kettle_1800W_r1_MK2_20151009173308.flac",
+      "instance": "1800W_r1_MK2",
+      "count": 1600,
+      "fitted_h3_ratio": 0.005549998398074006,
+      "fixed_float32_adc_h3_ratio": 0.006471651459721249
+    },
+    {
+      "source_file": "Kettle_1800W_r1_MK2_20151009173826.flac",
+      "instance": "1800W_r1_MK2",
+      "count": 640,
+      "fitted_h3_ratio": 0.005520118428983571,
+      "fixed_float32_adc_h3_ratio": 0.004621462313884334
+    },
+    {
+      "source_file": "Kettle_1800W_r1_MK2_20151009173826.flac",
+      "instance": "1800W_r1_MK2",
+      "count": 1600,
+      "fitted_h3_ratio": 0.005473717207159613,
+      "fixed_float32_adc_h3_ratio": 0.005217045861037647
+    },
+    {
+      "source_file": "Kettle_1800W_r1_MK2_20151009173837.flac",
+      "instance": "1800W_r1_MK2",
+      "count": 640,
+      "fitted_h3_ratio": 0.005550044254094252,
+      "fixed_float32_adc_h3_ratio": 0.007409021081668088
+    },
+    {
+      "source_file": "Kettle_1800W_r1_MK2_20151009173837.flac",
+      "instance": "1800W_r1_MK2",
+      "count": 1600,
+      "fitted_h3_ratio": 0.005525053775218623,
+      "fixed_float32_adc_h3_ratio": 0.006897921605189951
+    },
+    {
+      "source_file": "Kettle_1800W_r1_MK2_20151009173849.flac",
+      "instance": "1800W_r1_MK2",
+      "count": 640,
+      "fitted_h3_ratio": 0.0054798780808055685,
+      "fixed_float32_adc_h3_ratio": 0.0044350969942061865
+    },
+    {
+      "source_file": "Kettle_1800W_r1_MK2_20151009173849.flac",
+      "instance": "1800W_r1_MK2",
+      "count": 1600,
+      "fitted_h3_ratio": 0.005503619737513792,
+      "fixed_float32_adc_h3_ratio": 0.0032390634793658377
+    },
+    {
+      "source_file": "Kettle_2000W_r2_MK2_20151012112409.flac",
+      "instance": "2000W_r2_MK2",
+      "count": 640,
+      "fitted_h3_ratio": 0.007562220124052133,
+      "fixed_float32_adc_h3_ratio": 0.00944218664788965
+    },
+    {
+      "source_file": "Kettle_2000W_r2_MK2_20151012112409.flac",
+      "instance": "2000W_r2_MK2",
+      "count": 1600,
+      "fitted_h3_ratio": 0.007512169391527751,
+      "fixed_float32_adc_h3_ratio": 0.00898373280045526
+    },
+    {
+      "source_file": "Kettle_2000W_r2_MK2_20151012112419.flac",
+      "instance": "2000W_r2_MK2",
+      "count": 640,
+      "fitted_h3_ratio": 0.007644771587592028,
+      "fixed_float32_adc_h3_ratio": 0.0069707043794868225
+    },
+    {
+      "source_file": "Kettle_2000W_r2_MK2_20151012112419.flac",
+      "instance": "2000W_r2_MK2",
+      "count": 1600,
+      "fitted_h3_ratio": 0.007549769699214377,
+      "fixed_float32_adc_h3_ratio": 0.00471101020181228
+    },
+    {
+      "source_file": "Kettle_2000W_r2_MK2_20151012112428.flac",
+      "instance": "2000W_r2_MK2",
+      "count": 640,
+      "fitted_h3_ratio": 0.0075279148514601265,
+      "fixed_float32_adc_h3_ratio": 0.009157477885239462
+    },
+    {
+      "source_file": "Kettle_2000W_r2_MK2_20151012112428.flac",
+      "instance": "2000W_r2_MK2",
+      "count": 1600,
+      "fitted_h3_ratio": 0.007511972910402306,
+      "fixed_float32_adc_h3_ratio": 0.008958992170145525
+    },
+    {
+      "source_file": "Kettle_2000W_r2_MK2_20151012112438.flac",
+      "instance": "2000W_r2_MK2",
+      "count": 640,
+      "fitted_h3_ratio": 0.007535540744104579,
+      "fixed_float32_adc_h3_ratio": 0.005200025679901464
+    },
+    {
+      "source_file": "Kettle_2000W_r2_MK2_20151012112438.flac",
+      "instance": "2000W_r2_MK2",
+      "count": 1600,
+      "fitted_h3_ratio": 0.007583317370741577,
+      "fixed_float32_adc_h3_ratio": 0.0032151955468167326
+    },
+    {
+      "source_file": "Kettle_2000W_r2_MK2_20151012112448.flac",
+      "instance": "2000W_r2_MK2",
+      "count": 640,
+      "fitted_h3_ratio": 0.007428188578956955,
+      "fixed_float32_adc_h3_ratio": 0.0078485395363476
+    },
+    {
+      "source_file": "Kettle_2000W_r2_MK2_20151012112448.flac",
+      "instance": "2000W_r2_MK2",
+      "count": 1600,
+      "fitted_h3_ratio": 0.0074993239636087575,
+      "fixed_float32_adc_h3_ratio": 0.008401915802716702
+    },
+    {
+      "source_file": "Kettle_2000W_r2_MK2_20151012112459.flac",
+      "instance": "2000W_r2_MK2",
+      "count": 640,
+      "fitted_h3_ratio": 0.007585197917484186,
+      "fixed_float32_adc_h3_ratio": 0.009593946951977924
+    },
+    {
+      "source_file": "Kettle_2000W_r2_MK2_20151012112459.flac",
+      "instance": "2000W_r2_MK2",
+      "count": 1600,
+      "fitted_h3_ratio": 0.007582185291429115,
+      "fixed_float32_adc_h3_ratio": 0.00815316980124966
+    },
+    {
+      "source_file": "Kettle_2000W_r2_MK2_20151012112511.flac",
+      "instance": "2000W_r2_MK2",
+      "count": 640,
+      "fitted_h3_ratio": 0.007444307044808407,
+      "fixed_float32_adc_h3_ratio": 0.005045293872232593
+    },
+    {
+      "source_file": "Kettle_2000W_r2_MK2_20151012112511.flac",
+      "instance": "2000W_r2_MK2",
+      "count": 1600,
+      "fitted_h3_ratio": 0.007505167193926893,
+      "fixed_float32_adc_h3_ratio": 0.0026747821450888707
+    },
+    {
+      "source_file": "Kettle_2000W_r2_MK2_20151012112523.flac",
+      "instance": "2000W_r2_MK2",
+      "count": 640,
+      "fitted_h3_ratio": 0.007464389038555649,
+      "fixed_float32_adc_h3_ratio": 0.00770145817252046
+    },
+    {
+      "source_file": "Kettle_2000W_r2_MK2_20151012112523.flac",
+      "instance": "2000W_r2_MK2",
+      "count": 1600,
+      "fitted_h3_ratio": 0.007538676146765893,
+      "fixed_float32_adc_h3_ratio": 0.008375054196680111
+    },
+    {
+      "source_file": "Kettle_2000W_r2_MK2_20151012112534.flac",
+      "instance": "2000W_r2_MK2",
+      "count": 640,
+      "fitted_h3_ratio": 0.007463514487470921,
+      "fixed_float32_adc_h3_ratio": 0.006673504890768617
+    },
+    {
+      "source_file": "Kettle_2000W_r2_MK2_20151012112534.flac",
+      "instance": "2000W_r2_MK2",
+      "count": 1600,
+      "fitted_h3_ratio": 0.0074854919036032724,
+      "fixed_float32_adc_h3_ratio": 0.004183949988672813
+    },
+    {
+      "source_file": "Kettle_2000W_r2_MK2_20151012112603.flac",
+      "instance": "2000W_r2_MK2",
+      "count": 640,
+      "fitted_h3_ratio": 0.007451602526545868,
+      "fixed_float32_adc_h3_ratio": 0.005429797713944256
+    },
+    {
+      "source_file": "Kettle_2000W_r2_MK2_20151012112603.flac",
+      "instance": "2000W_r2_MK2",
+      "count": 1600,
+      "fitted_h3_ratio": 0.007395457710928333,
+      "fixed_float32_adc_h3_ratio": 0.006464471712855205
+    },
+    {
+      "source_file": "Kettle_AlaskaWK2209N_r3_MK2_20151122120437.flac",
+      "instance": "AlaskaWK2209N_r3_MK2",
+      "count": 640,
+      "fitted_h3_ratio": 0.003676028699839477,
+      "fixed_float32_adc_h3_ratio": 0.0036306072097788624
+    },
+    {
+      "source_file": "Kettle_AlaskaWK2209N_r3_MK2_20151122120437.flac",
+      "instance": "AlaskaWK2209N_r3_MK2",
+      "count": 1600,
+      "fitted_h3_ratio": 0.0038859334458418828,
+      "fixed_float32_adc_h3_ratio": 0.0038738261665366602
+    },
+    {
+      "source_file": "Kettle_AlaskaWK2209N_r3_MK2_20151122120449.flac",
+      "instance": "AlaskaWK2209N_r3_MK2",
+      "count": 640,
+      "fitted_h3_ratio": 0.003584816994370659,
+      "fixed_float32_adc_h3_ratio": 0.003577970951087731
+    },
+    {
+      "source_file": "Kettle_AlaskaWK2209N_r3_MK2_20151122120449.flac",
+      "instance": "AlaskaWK2209N_r3_MK2",
+      "count": 1600,
+      "fitted_h3_ratio": 0.0038653858400635815,
+      "fixed_float32_adc_h3_ratio": 0.0038451695916111904
+    },
+    {
+      "source_file": "Kettle_AlaskaWK2209N_r3_MK2_20151122120457.flac",
+      "instance": "AlaskaWK2209N_r3_MK2",
+      "count": 640,
+      "fitted_h3_ratio": 0.0038210069789948982,
+      "fixed_float32_adc_h3_ratio": 0.0037011066860457094
+    },
+    {
+      "source_file": "Kettle_AlaskaWK2209N_r3_MK2_20151122120457.flac",
+      "instance": "AlaskaWK2209N_r3_MK2",
+      "count": 1600,
+      "fitted_h3_ratio": 0.0037660861381298414,
+      "fixed_float32_adc_h3_ratio": 0.003632877694463573
+    },
+    {
+      "source_file": "Kettle_AlaskaWK2209N_r3_MK2_20151122120505.flac",
+      "instance": "AlaskaWK2209N_r3_MK2",
+      "count": 640,
+      "fitted_h3_ratio": 0.004008763908632765,
+      "fixed_float32_adc_h3_ratio": 0.004274177851418052
+    },
+    {
+      "source_file": "Kettle_AlaskaWK2209N_r3_MK2_20151122120505.flac",
+      "instance": "AlaskaWK2209N_r3_MK2",
+      "count": 1600,
+      "fitted_h3_ratio": 0.0040155632919853705,
+      "fixed_float32_adc_h3_ratio": 0.004281149360199139
+    },
+    {
+      "source_file": "Kettle_AlaskaWK2209N_r3_MK2_20151122120513.flac",
+      "instance": "AlaskaWK2209N_r3_MK2",
+      "count": 640,
+      "fitted_h3_ratio": 0.003726042453984628,
+      "fixed_float32_adc_h3_ratio": 0.00370182673735249
+    },
+    {
+      "source_file": "Kettle_AlaskaWK2209N_r3_MK2_20151122120513.flac",
+      "instance": "AlaskaWK2209N_r3_MK2",
+      "count": 1600,
+      "fitted_h3_ratio": 0.003709655991082266,
+      "fixed_float32_adc_h3_ratio": 0.0036755703594393545
+    },
+    {
+      "source_file": "Kettle_AlaskaWK2209N_r3_MK2_20151122120522.flac",
+      "instance": "AlaskaWK2209N_r3_MK2",
+      "count": 640,
+      "fitted_h3_ratio": 0.0038131101488467854,
+      "fixed_float32_adc_h3_ratio": 0.003762843351758524
+    },
+    {
+      "source_file": "Kettle_AlaskaWK2209N_r3_MK2_20151122120522.flac",
+      "instance": "AlaskaWK2209N_r3_MK2",
+      "count": 1600,
+      "fitted_h3_ratio": 0.003848561116675432,
+      "fixed_float32_adc_h3_ratio": 0.00379814860276188
+    },
+    {
+      "source_file": "Kettle_AlaskaWK2209N_r3_MK2_20151122120532.flac",
+      "instance": "AlaskaWK2209N_r3_MK2",
+      "count": 640,
+      "fitted_h3_ratio": 0.003344067013108538,
+      "fixed_float32_adc_h3_ratio": 0.0033907274927667194
+    },
+    {
+      "source_file": "Kettle_AlaskaWK2209N_r3_MK2_20151122120532.flac",
+      "instance": "AlaskaWK2209N_r3_MK2",
+      "count": 1600,
+      "fitted_h3_ratio": 0.003323122487138311,
+      "fixed_float32_adc_h3_ratio": 0.0033559911626115427
+    },
+    {
+      "source_file": "Kettle_AlaskaWK2209N_r3_MK2_20151122120541.flac",
+      "instance": "AlaskaWK2209N_r3_MK2",
+      "count": 640,
+      "fitted_h3_ratio": 0.003943955785543266,
+      "fixed_float32_adc_h3_ratio": 0.003918116122819331
+    },
+    {
+      "source_file": "Kettle_AlaskaWK2209N_r3_MK2_20151122120541.flac",
+      "instance": "AlaskaWK2209N_r3_MK2",
+      "count": 1600,
+      "fitted_h3_ratio": 0.00397865019817616,
+      "fixed_float32_adc_h3_ratio": 0.003955550325086534
+    },
+    {
+      "source_file": "Kettle_AlaskaWK2209N_r3_MK2_20151122120549.flac",
+      "instance": "AlaskaWK2209N_r3_MK2",
+      "count": 640,
+      "fitted_h3_ratio": 0.003284897191463121,
+      "fixed_float32_adc_h3_ratio": 0.003243594075296766
+    },
+    {
+      "source_file": "Kettle_AlaskaWK2209N_r3_MK2_20151122120549.flac",
+      "instance": "AlaskaWK2209N_r3_MK2",
+      "count": 1600,
+      "fitted_h3_ratio": 0.003268320700729978,
+      "fixed_float32_adc_h3_ratio": 0.003229345942860314
+    },
+    {
+      "source_file": "Kettle_AlaskaWK2209N_r3_MK2_20151122120558.flac",
+      "instance": "AlaskaWK2209N_r3_MK2",
+      "count": 640,
+      "fitted_h3_ratio": 0.0038949084946056393,
+      "fixed_float32_adc_h3_ratio": 0.0039137414616559445
+    },
+    {
+      "source_file": "Kettle_AlaskaWK2209N_r3_MK2_20151122120558.flac",
+      "instance": "AlaskaWK2209N_r3_MK2",
+      "count": 1600,
+      "fitted_h3_ratio": 0.003901497213431592,
+      "fixed_float32_adc_h3_ratio": 0.003931620173129569
+    },
+    {
+      "source_file": "Kettle_Clatronic_r3_MK2_20151017001448.flac",
+      "instance": "Clatronic_r3_MK2",
+      "count": 640,
+      "fitted_h3_ratio": 0.005006202630665621,
+      "fixed_float32_adc_h3_ratio": 0.004888977240307457
+    },
+    {
+      "source_file": "Kettle_Clatronic_r3_MK2_20151017001448.flac",
+      "instance": "Clatronic_r3_MK2",
+      "count": 1600,
+      "fitted_h3_ratio": 0.00505046207977205,
+      "fixed_float32_adc_h3_ratio": 0.004968320771709608
+    },
+    {
+      "source_file": "Kettle_Clatronic_r3_MK2_20151017001538.flac",
+      "instance": "Clatronic_r3_MK2",
+      "count": 640,
+      "fitted_h3_ratio": 0.005255409109879554,
+      "fixed_float32_adc_h3_ratio": 0.0053800705098132505
+    },
+    {
+      "source_file": "Kettle_Clatronic_r3_MK2_20151017001538.flac",
+      "instance": "Clatronic_r3_MK2",
+      "count": 1600,
+      "fitted_h3_ratio": 0.005260167032249079,
+      "fixed_float32_adc_h3_ratio": 0.005393618313620978
+    },
+    {
+      "source_file": "Kettle_Clatronic_r3_MK2_20151017001548.flac",
+      "instance": "Clatronic_r3_MK2",
+      "count": 640,
+      "fitted_h3_ratio": 0.0052593994748852645,
+      "fixed_float32_adc_h3_ratio": 0.00529518090388854
+    },
+    {
+      "source_file": "Kettle_Clatronic_r3_MK2_20151017001548.flac",
+      "instance": "Clatronic_r3_MK2",
+      "count": 1600,
+      "fitted_h3_ratio": 0.0052206466006979165,
+      "fixed_float32_adc_h3_ratio": 0.005254574487492878
+    },
+    {
+      "source_file": "Kettle_Clatronic_r3_MK2_20151017001604.flac",
+      "instance": "Clatronic_r3_MK2",
+      "count": 640,
+      "fitted_h3_ratio": 0.004606632902764326,
+      "fixed_float32_adc_h3_ratio": 0.004388938115547603
+    },
+    {
+      "source_file": "Kettle_Clatronic_r3_MK2_20151017001604.flac",
+      "instance": "Clatronic_r3_MK2",
+      "count": 1600,
+      "fitted_h3_ratio": 0.004614631175892642,
+      "fixed_float32_adc_h3_ratio": 0.0043775179895651235
+    },
+    {
+      "source_file": "Kettle_Clatronic_r3_MK2_20151017001615.flac",
+      "instance": "Clatronic_r3_MK2",
+      "count": 640,
+      "fitted_h3_ratio": 0.00540384114049108,
+      "fixed_float32_adc_h3_ratio": 0.005478700753926112
+    },
+    {
+      "source_file": "Kettle_Clatronic_r3_MK2_20151017001615.flac",
+      "instance": "Clatronic_r3_MK2",
+      "count": 1600,
+      "fitted_h3_ratio": 0.005358884684935244,
+      "fixed_float32_adc_h3_ratio": 0.005431518265035993
+    },
+    {
+      "source_file": "Kettle_Clatronic_r3_MK2_20151017001624.flac",
+      "instance": "Clatronic_r3_MK2",
+      "count": 640,
+      "fitted_h3_ratio": 0.004806187371150713,
+      "fixed_float32_adc_h3_ratio": 0.004831565167499525
+    },
+    {
+      "source_file": "Kettle_Clatronic_r3_MK2_20151017001624.flac",
+      "instance": "Clatronic_r3_MK2",
+      "count": 1600,
+      "fitted_h3_ratio": 0.005021559579611334,
+      "fixed_float32_adc_h3_ratio": 0.00502928447046653
+    },
+    {
+      "source_file": "Kettle_Clatronic_r3_MK2_20151017001633.flac",
+      "instance": "Clatronic_r3_MK2",
+      "count": 640,
+      "fitted_h3_ratio": 0.005345020012609837,
+      "fixed_float32_adc_h3_ratio": 0.005338703213108783
+    },
+    {
+      "source_file": "Kettle_Clatronic_r3_MK2_20151017001633.flac",
+      "instance": "Clatronic_r3_MK2",
+      "count": 1600,
+      "fitted_h3_ratio": 0.005392402249078433,
+      "fixed_float32_adc_h3_ratio": 0.00538433996388342
+    },
+    {
+      "source_file": "Kettle_Clatronic_r3_MK2_20151017001642.flac",
+      "instance": "Clatronic_r3_MK2",
+      "count": 640,
+      "fitted_h3_ratio": 0.005527775772195189,
+      "fixed_float32_adc_h3_ratio": 0.005339356112143674
+    },
+    {
+      "source_file": "Kettle_Clatronic_r3_MK2_20151017001642.flac",
+      "instance": "Clatronic_r3_MK2",
+      "count": 1600,
+      "fitted_h3_ratio": 0.005466580536839645,
+      "fixed_float32_adc_h3_ratio": 0.005276160777900398
+    },
+    {
+      "source_file": "Kettle_Clatronic_r3_MK2_20151017001651.flac",
+      "instance": "Clatronic_r3_MK2",
+      "count": 640,
+      "fitted_h3_ratio": 0.00537650039444846,
+      "fixed_float32_adc_h3_ratio": 0.005627321987604396
+    },
+    {
+      "source_file": "Kettle_Clatronic_r3_MK2_20151017001651.flac",
+      "instance": "Clatronic_r3_MK2",
+      "count": 1600,
+      "fitted_h3_ratio": 0.005480716778875334,
+      "fixed_float32_adc_h3_ratio": 0.005707357835297268
+    },
+    {
+      "source_file": "Kettle_ClatronicWK3462_r7_MK1_20160506222437.flac",
+      "instance": "ClatronicWK3462_r7_MK1",
+      "count": 640,
+      "fitted_h3_ratio": 0.004425167787116912,
+      "fixed_float32_adc_h3_ratio": 0.004418038866480289
+    },
+    {
+      "source_file": "Kettle_ClatronicWK3462_r7_MK1_20160506222437.flac",
+      "instance": "ClatronicWK3462_r7_MK1",
+      "count": 1600,
+      "fitted_h3_ratio": 0.004673412963053789,
+      "fixed_float32_adc_h3_ratio": 0.004676239711562516
+    },
+    {
+      "source_file": "Kettle_ClatronicWK3462_r7_MK1_20160506222444.flac",
+      "instance": "ClatronicWK3462_r7_MK1",
+      "count": 640,
+      "fitted_h3_ratio": 0.004383938800608713,
+      "fixed_float32_adc_h3_ratio": 0.004357704377299026
+    },
+    {
+      "source_file": "Kettle_ClatronicWK3462_r7_MK1_20160506222444.flac",
+      "instance": "ClatronicWK3462_r7_MK1",
+      "count": 1600,
+      "fitted_h3_ratio": 0.004633674643930952,
+      "fixed_float32_adc_h3_ratio": 0.004605881101902674
+    },
+    {
+      "source_file": "Kettle_ClatronicWK3462_r7_MK1_20160506222451.flac",
+      "instance": "ClatronicWK3462_r7_MK1",
+      "count": 640,
+      "fitted_h3_ratio": 0.004478520943925848,
+      "fixed_float32_adc_h3_ratio": 0.004590942806256891
+    },
+    {
+      "source_file": "Kettle_ClatronicWK3462_r7_MK1_20160506222451.flac",
+      "instance": "ClatronicWK3462_r7_MK1",
+      "count": 1600,
+      "fitted_h3_ratio": 0.004457913908971551,
+      "fixed_float32_adc_h3_ratio": 0.0045655191022038934
+    },
+    {
+      "source_file": "Kettle_ClatronicWK3462_r7_MK1_20160506222458.flac",
+      "instance": "ClatronicWK3462_r7_MK1",
+      "count": 640,
+      "fitted_h3_ratio": 0.00439054938617285,
+      "fixed_float32_adc_h3_ratio": 0.004615151699616682
+    },
+    {
+      "source_file": "Kettle_ClatronicWK3462_r7_MK1_20160506222458.flac",
+      "instance": "ClatronicWK3462_r7_MK1",
+      "count": 1600,
+      "fitted_h3_ratio": 0.004292544029121707,
+      "fixed_float32_adc_h3_ratio": 0.00450244548111055
+    },
+    {
+      "source_file": "Kettle_ClatronicWK3462_r7_MK1_20160506222505.flac",
+      "instance": "ClatronicWK3462_r7_MK1",
+      "count": 640,
+      "fitted_h3_ratio": 0.004143816995635057,
+      "fixed_float32_adc_h3_ratio": 0.003856539107177859
+    },
+    {
+      "source_file": "Kettle_ClatronicWK3462_r7_MK1_20160506222505.flac",
+      "instance": "ClatronicWK3462_r7_MK1",
+      "count": 1600,
+      "fitted_h3_ratio": 0.004086409691855676,
+      "fixed_float32_adc_h3_ratio": 0.003831321392833659
+    },
+    {
+      "source_file": "Kettle_ClatronicWK3462_r7_MK1_20160506222512.flac",
+      "instance": "ClatronicWK3462_r7_MK1",
+      "count": 640,
+      "fitted_h3_ratio": 0.00471427173689113,
+      "fixed_float32_adc_h3_ratio": 0.004540350341561454
+    },
+    {
+      "source_file": "Kettle_ClatronicWK3462_r7_MK1_20160506222512.flac",
+      "instance": "ClatronicWK3462_r7_MK1",
+      "count": 1600,
+      "fitted_h3_ratio": 0.00451515887115591,
+      "fixed_float32_adc_h3_ratio": 0.0043576550896621035
+    },
+    {
+      "source_file": "Kettle_ClatronicWK3462_r7_MK1_20160506222520.flac",
+      "instance": "ClatronicWK3462_r7_MK1",
+      "count": 640,
+      "fitted_h3_ratio": 0.0041736020949565454,
+      "fixed_float32_adc_h3_ratio": 0.004654119853200377
+    },
+    {
+      "source_file": "Kettle_ClatronicWK3462_r7_MK1_20160506222520.flac",
+      "instance": "ClatronicWK3462_r7_MK1",
+      "count": 1600,
+      "fitted_h3_ratio": 0.004359707656084767,
+      "fixed_float32_adc_h3_ratio": 0.004841941078082508
+    },
+    {
+      "source_file": "Kettle_ClatronicWK3462_r7_MK1_20160506222527.flac",
+      "instance": "ClatronicWK3462_r7_MK1",
+      "count": 640,
+      "fitted_h3_ratio": 0.004029254036189289,
+      "fixed_float32_adc_h3_ratio": 0.0038695194440799166
+    },
+    {
+      "source_file": "Kettle_ClatronicWK3462_r7_MK1_20160506222527.flac",
+      "instance": "ClatronicWK3462_r7_MK1",
+      "count": 1600,
+      "fitted_h3_ratio": 0.004277405750563709,
+      "fixed_float32_adc_h3_ratio": 0.004099281357234226
+    },
+    {
+      "source_file": "Kettle_ClatronicWK3462_r7_MK1_20160506222534.flac",
+      "instance": "ClatronicWK3462_r7_MK1",
+      "count": 640,
+      "fitted_h3_ratio": 0.004357119417102326,
+      "fixed_float32_adc_h3_ratio": 0.004830785336564266
+    },
+    {
+      "source_file": "Kettle_ClatronicWK3462_r7_MK1_20160506222534.flac",
+      "instance": "ClatronicWK3462_r7_MK1",
+      "count": 1600,
+      "fitted_h3_ratio": 0.0043413127064144035,
+      "fixed_float32_adc_h3_ratio": 0.004786324019705333
+    },
+    {
+      "source_file": "Kettle_ClatronicWK3462_r7_MK1_20160506222543.flac",
+      "instance": "ClatronicWK3462_r7_MK1",
+      "count": 640,
+      "fitted_h3_ratio": 0.004338640762449817,
+      "fixed_float32_adc_h3_ratio": 0.00415289101655686
+    },
+    {
+      "source_file": "Kettle_ClatronicWK3462_r7_MK1_20160506222543.flac",
+      "instance": "ClatronicWK3462_r7_MK1",
+      "count": 1600,
+      "fitted_h3_ratio": 0.004289787244808033,
+      "fixed_float32_adc_h3_ratio": 0.004099964670570967
+    },
+    {
+      "source_file": "Kettle_IdeenWelt_r1_MK2_20151214125743.flac",
+      "instance": "IdeenWelt_r1_MK2",
+      "count": 640,
+      "fitted_h3_ratio": 0.008858754563345948,
+      "fixed_float32_adc_h3_ratio": 0.008982058038892288
+    },
+    {
+      "source_file": "Kettle_IdeenWelt_r1_MK2_20151214125743.flac",
+      "instance": "IdeenWelt_r1_MK2",
+      "count": 1600,
+      "fitted_h3_ratio": 0.008812966734749569,
+      "fixed_float32_adc_h3_ratio": 0.008951405016261021
+    },
+    {
+      "source_file": "Kettle_IdeenWelt_r1_MK2_20151214125751.flac",
+      "instance": "IdeenWelt_r1_MK2",
+      "count": 640,
+      "fitted_h3_ratio": 0.00887062688346323,
+      "fixed_float32_adc_h3_ratio": 0.008922139993719023
+    },
+    {
+      "source_file": "Kettle_IdeenWelt_r1_MK2_20151214125751.flac",
+      "instance": "IdeenWelt_r1_MK2",
+      "count": 1600,
+      "fitted_h3_ratio": 0.008822409933647307,
+      "fixed_float32_adc_h3_ratio": 0.008876100261723785
+    },
+    {
+      "source_file": "Kettle_IdeenWelt_r1_MK2_20151214125800.flac",
+      "instance": "IdeenWelt_r1_MK2",
+      "count": 640,
+      "fitted_h3_ratio": 0.008648774275504052,
+      "fixed_float32_adc_h3_ratio": 0.008701132334976013
+    },
+    {
+      "source_file": "Kettle_IdeenWelt_r1_MK2_20151214125800.flac",
+      "instance": "IdeenWelt_r1_MK2",
+      "count": 1600,
+      "fitted_h3_ratio": 0.008657871256422365,
+      "fixed_float32_adc_h3_ratio": 0.008699134091188717
+    },
+    {
+      "source_file": "Kettle_IdeenWelt_r1_MK2_20151214125808.flac",
+      "instance": "IdeenWelt_r1_MK2",
+      "count": 640,
+      "fitted_h3_ratio": 0.008763641241507341,
+      "fixed_float32_adc_h3_ratio": 0.00863214117175472
+    },
+    {
+      "source_file": "Kettle_IdeenWelt_r1_MK2_20151214125808.flac",
+      "instance": "IdeenWelt_r1_MK2",
+      "count": 1600,
+      "fitted_h3_ratio": 0.008799966265565501,
+      "fixed_float32_adc_h3_ratio": 0.008672189606861577
+    },
+    {
+      "source_file": "Kettle_IdeenWelt_r1_MK2_20151214125816.flac",
+      "instance": "IdeenWelt_r1_MK2",
+      "count": 640,
+      "fitted_h3_ratio": 0.008785276873114124,
+      "fixed_float32_adc_h3_ratio": 0.008718183208557313
+    },
+    {
+      "source_file": "Kettle_IdeenWelt_r1_MK2_20151214125816.flac",
+      "instance": "IdeenWelt_r1_MK2",
+      "count": 1600,
+      "fitted_h3_ratio": 0.008743826765276973,
+      "fixed_float32_adc_h3_ratio": 0.008673724803923732
+    },
+    {
+      "source_file": "Kettle_IdeenWelt_r1_MK2_20151214125826.flac",
+      "instance": "IdeenWelt_r1_MK2",
+      "count": 640,
+      "fitted_h3_ratio": 0.008675439637930287,
+      "fixed_float32_adc_h3_ratio": 0.008801390452842025
+    },
+    {
+      "source_file": "Kettle_IdeenWelt_r1_MK2_20151214125826.flac",
+      "instance": "IdeenWelt_r1_MK2",
+      "count": 1600,
+      "fitted_h3_ratio": 0.008629231589630366,
+      "fixed_float32_adc_h3_ratio": 0.008730721682571654
+    },
+    {
+      "source_file": "Kettle_IdeenWelt_r1_MK2_20151214125836.flac",
+      "instance": "IdeenWelt_r1_MK2",
+      "count": 640,
+      "fitted_h3_ratio": 0.008742377382597113,
+      "fixed_float32_adc_h3_ratio": 0.008549568918099939
+    },
+    {
+      "source_file": "Kettle_IdeenWelt_r1_MK2_20151214125836.flac",
+      "instance": "IdeenWelt_r1_MK2",
+      "count": 1600,
+      "fitted_h3_ratio": 0.00868075393885349,
+      "fixed_float32_adc_h3_ratio": 0.008450470994111914
+    },
+    {
+      "source_file": "Kettle_IdeenWelt_r1_MK2_20151214125845.flac",
+      "instance": "IdeenWelt_r1_MK2",
+      "count": 640,
+      "fitted_h3_ratio": 0.008511254460094526,
+      "fixed_float32_adc_h3_ratio": 0.008548642633956239
+    },
+    {
+      "source_file": "Kettle_IdeenWelt_r1_MK2_20151214125845.flac",
+      "instance": "IdeenWelt_r1_MK2",
+      "count": 1600,
+      "fitted_h3_ratio": 0.008555733475088555,
+      "fixed_float32_adc_h3_ratio": 0.00858685241578307
+    },
+    {
+      "source_file": "Kettle_IdeenWelt_r1_MK2_20151214125854.flac",
+      "instance": "IdeenWelt_r1_MK2",
+      "count": 640,
+      "fitted_h3_ratio": 0.008528616931257813,
+      "fixed_float32_adc_h3_ratio": 0.008599381792688283
+    },
+    {
+      "source_file": "Kettle_IdeenWelt_r1_MK2_20151214125854.flac",
+      "instance": "IdeenWelt_r1_MK2",
+      "count": 1600,
+      "fitted_h3_ratio": 0.00857268683627707,
+      "fixed_float32_adc_h3_ratio": 0.008648105497139014
+    },
+    {
+      "source_file": "Kettle_IdeenWelt_r1_MK2_20151214125903.flac",
+      "instance": "IdeenWelt_r1_MK2",
+      "count": 640,
+      "fitted_h3_ratio": 0.00872962190418618,
+      "fixed_float32_adc_h3_ratio": 0.008800938752649725
+    },
+    {
+      "source_file": "Kettle_IdeenWelt_r1_MK2_20151214125903.flac",
+      "instance": "IdeenWelt_r1_MK2",
+      "count": 1600,
+      "fitted_h3_ratio": 0.008681216841704734,
+      "fixed_float32_adc_h3_ratio": 0.008756426284780357
+    },
+    {
+      "source_file": "Kettle_TCM_r6_MK1_20151229104155.flac",
+      "instance": "TCM_r6_MK1",
+      "count": 640,
+      "fitted_h3_ratio": 0.004225244295066833,
+      "fixed_float32_adc_h3_ratio": 0.004165601980348243
+    },
+    {
+      "source_file": "Kettle_TCM_r6_MK1_20151229104155.flac",
+      "instance": "TCM_r6_MK1",
+      "count": 1600,
+      "fitted_h3_ratio": 0.004111659493200616,
+      "fixed_float32_adc_h3_ratio": 0.004056166840688672
+    },
+    {
+      "source_file": "Kettle_TCM_r6_MK1_20151229104205.flac",
+      "instance": "TCM_r6_MK1",
+      "count": 640,
+      "fitted_h3_ratio": 0.003520807421124439,
+      "fixed_float32_adc_h3_ratio": 0.0032127728998809714
+    },
+    {
+      "source_file": "Kettle_TCM_r6_MK1_20151229104205.flac",
+      "instance": "TCM_r6_MK1",
+      "count": 1600,
+      "fitted_h3_ratio": 0.0034762237483780202,
+      "fixed_float32_adc_h3_ratio": 0.0031830884333626445
+    },
+    {
+      "source_file": "Kettle_TCM_r6_MK1_20151229104215.flac",
+      "instance": "TCM_r6_MK1",
+      "count": 640,
+      "fitted_h3_ratio": 0.004062540734263748,
+      "fixed_float32_adc_h3_ratio": 0.004179151696854534
+    },
+    {
+      "source_file": "Kettle_TCM_r6_MK1_20151229104215.flac",
+      "instance": "TCM_r6_MK1",
+      "count": 1600,
+      "fitted_h3_ratio": 0.004060357582112443,
+      "fixed_float32_adc_h3_ratio": 0.004184649923441542
+    },
+    {
+      "source_file": "Kettle_TCM_r6_MK1_20151229104225.flac",
+      "instance": "TCM_r6_MK1",
+      "count": 640,
+      "fitted_h3_ratio": 0.003473223910465917,
+      "fixed_float32_adc_h3_ratio": 0.003482266961748773
+    },
+    {
+      "source_file": "Kettle_TCM_r6_MK1_20151229104225.flac",
+      "instance": "TCM_r6_MK1",
+      "count": 1600,
+      "fitted_h3_ratio": 0.003396510044775713,
+      "fixed_float32_adc_h3_ratio": 0.003410614022874942
+    },
+    {
+      "source_file": "Kettle_TCM_r6_MK1_20151229104234.flac",
+      "instance": "TCM_r6_MK1",
+      "count": 640,
+      "fitted_h3_ratio": 0.004122357912694396,
+      "fixed_float32_adc_h3_ratio": 0.003948900971563938
+    },
+    {
+      "source_file": "Kettle_TCM_r6_MK1_20151229104234.flac",
+      "instance": "TCM_r6_MK1",
+      "count": 1600,
+      "fitted_h3_ratio": 0.0038777428469258415,
+      "fixed_float32_adc_h3_ratio": 0.0037056515593200984
+    },
+    {
+      "source_file": "Kettle_TCM_r6_MK1_20151229104245.flac",
+      "instance": "TCM_r6_MK1",
+      "count": 640,
+      "fitted_h3_ratio": 0.003527614626488434,
+      "fixed_float32_adc_h3_ratio": 0.003715711118637024
+    },
+    {
+      "source_file": "Kettle_TCM_r6_MK1_20151229104245.flac",
+      "instance": "TCM_r6_MK1",
+      "count": 1600,
+      "fitted_h3_ratio": 0.003443862951548601,
+      "fixed_float32_adc_h3_ratio": 0.0036184569658987155
+    },
+    {
+      "source_file": "Kettle_TCM_r6_MK1_20151229104254.flac",
+      "instance": "TCM_r6_MK1",
+      "count": 640,
+      "fitted_h3_ratio": 0.0033743489490279826,
+      "fixed_float32_adc_h3_ratio": 0.003440072842706285
+    },
+    {
+      "source_file": "Kettle_TCM_r6_MK1_20151229104254.flac",
+      "instance": "TCM_r6_MK1",
+      "count": 1600,
+      "fitted_h3_ratio": 0.003567388158503431,
+      "fixed_float32_adc_h3_ratio": 0.003617780645101618
+    },
+    {
+      "source_file": "Kettle_TCM_r6_MK1_20151229104303.flac",
+      "instance": "TCM_r6_MK1",
+      "count": 640,
+      "fitted_h3_ratio": 0.004190415168011809,
+      "fixed_float32_adc_h3_ratio": 0.004211156853206266
+    },
+    {
+      "source_file": "Kettle_TCM_r6_MK1_20151229104303.flac",
+      "instance": "TCM_r6_MK1",
+      "count": 1600,
+      "fitted_h3_ratio": 0.004014167472281952,
+      "fixed_float32_adc_h3_ratio": 0.004020958892430683
+    },
+    {
+      "source_file": "Kettle_TCM_r6_MK1_20151229104310.flac",
+      "instance": "TCM_r6_MK1",
+      "count": 640,
+      "fitted_h3_ratio": 0.0038609058464604998,
+      "fixed_float32_adc_h3_ratio": 0.0035679219947483665
+    },
+    {
+      "source_file": "Kettle_TCM_r6_MK1_20151229104310.flac",
+      "instance": "TCM_r6_MK1",
+      "count": 1600,
+      "fitted_h3_ratio": 0.0038984945914886256,
+      "fixed_float32_adc_h3_ratio": 0.003606218197133375
+    },
+    {
+      "source_file": "Kettle_TCM_r6_MK1_20151229104317.flac",
+      "instance": "TCM_r6_MK1",
+      "count": 640,
+      "fitted_h3_ratio": 0.003605679945651382,
+      "fixed_float32_adc_h3_ratio": 0.0038089902998971487
+    },
+    {
+      "source_file": "Kettle_TCM_r6_MK1_20151229104317.flac",
+      "instance": "TCM_r6_MK1",
+      "count": 1600,
+      "fitted_h3_ratio": 0.0037041672305142036,
+      "fixed_float32_adc_h3_ratio": 0.0039026290889954793
+    },
+    {
+      "source_file": "Kettle_WIK9501_r9_MK2_20170513132440.flac",
+      "instance": "WIK9501_r9_MK2",
+      "count": 640,
+      "fitted_h3_ratio": 0.008484968994299595,
+      "fixed_float32_adc_h3_ratio": 0.008165038145469573
+    },
+    {
+      "source_file": "Kettle_WIK9501_r9_MK2_20170513132440.flac",
+      "instance": "WIK9501_r9_MK2",
+      "count": 1600,
+      "fitted_h3_ratio": 0.008490784571560325,
+      "fixed_float32_adc_h3_ratio": 0.008143915362383921
+    },
+    {
+      "source_file": "Kettle_WIK9501_r9_MK2_20170513132448.flac",
+      "instance": "WIK9501_r9_MK2",
+      "count": 640,
+      "fitted_h3_ratio": 0.008760128895110575,
+      "fixed_float32_adc_h3_ratio": 0.009071130722248886
+    },
+    {
+      "source_file": "Kettle_WIK9501_r9_MK2_20170513132448.flac",
+      "instance": "WIK9501_r9_MK2",
+      "count": 1600,
+      "fitted_h3_ratio": 0.00872366816592531,
+      "fixed_float32_adc_h3_ratio": 0.009026960811560989
+    },
+    {
+      "source_file": "Kettle_WIK9501_r9_MK2_20170513132611.flac",
+      "instance": "WIK9501_r9_MK2",
+      "count": 640,
+      "fitted_h3_ratio": 0.006292790608526629,
+      "fixed_float32_adc_h3_ratio": 0.006370367376345493
+    },
+    {
+      "source_file": "Kettle_WIK9501_r9_MK2_20170513132611.flac",
+      "instance": "WIK9501_r9_MK2",
+      "count": 1600,
+      "fitted_h3_ratio": 0.006340446694262445,
+      "fixed_float32_adc_h3_ratio": 0.006399404552700094
+    },
+    {
+      "source_file": "Kettle_WIK9501_r9_MK2_20170513132618.flac",
+      "instance": "WIK9501_r9_MK2",
+      "count": 640,
+      "fitted_h3_ratio": 0.00841064023211112,
+      "fixed_float32_adc_h3_ratio": 0.008177582249216839
+    },
+    {
+      "source_file": "Kettle_WIK9501_r9_MK2_20170513132618.flac",
+      "instance": "WIK9501_r9_MK2",
+      "count": 1600,
+      "fitted_h3_ratio": 0.008466196232667086,
+      "fixed_float32_adc_h3_ratio": 0.00821533279826058
+    },
+    {
+      "source_file": "Kettle_WIK9501_r9_MK2_20170513132626.flac",
+      "instance": "WIK9501_r9_MK2",
+      "count": 640,
+      "fitted_h3_ratio": 0.008135890461515808,
+      "fixed_float32_adc_h3_ratio": 0.008442177066999618
+    },
+    {
+      "source_file": "Kettle_WIK9501_r9_MK2_20170513132626.flac",
+      "instance": "WIK9501_r9_MK2",
+      "count": 1600,
+      "fitted_h3_ratio": 0.008105726659972619,
+      "fixed_float32_adc_h3_ratio": 0.008420198732861456
+    },
+    {
+      "source_file": "Kettle_WIK9501_r9_MK2_20170513132635.flac",
+      "instance": "WIK9501_r9_MK2",
+      "count": 640,
+      "fitted_h3_ratio": 0.007185379075862398,
+      "fixed_float32_adc_h3_ratio": 0.007130946618553854
+    },
+    {
+      "source_file": "Kettle_WIK9501_r9_MK2_20170513132635.flac",
+      "instance": "WIK9501_r9_MK2",
+      "count": 1600,
+      "fitted_h3_ratio": 0.007127936109199448,
+      "fixed_float32_adc_h3_ratio": 0.007063574264799391
+    },
+    {
+      "source_file": "Kettle_WIK9501_r9_MK2_20170513132643.flac",
+      "instance": "WIK9501_r9_MK2",
+      "count": 640,
+      "fitted_h3_ratio": 0.007583573881059869,
+      "fixed_float32_adc_h3_ratio": 0.007815537667435033
+    },
+    {
+      "source_file": "Kettle_WIK9501_r9_MK2_20170513132643.flac",
+      "instance": "WIK9501_r9_MK2",
+      "count": 1600,
+      "fitted_h3_ratio": 0.007568264140879599,
+      "fixed_float32_adc_h3_ratio": 0.007790393369267963
+    },
+    {
+      "source_file": "Kettle_WIK9501_r9_MK2_20170513132722.flac",
+      "instance": "WIK9501_r9_MK2",
+      "count": 640,
+      "fitted_h3_ratio": 0.00752770718570943,
+      "fixed_float32_adc_h3_ratio": 0.007903396612234414
+    },
+    {
+      "source_file": "Kettle_WIK9501_r9_MK2_20170513132722.flac",
+      "instance": "WIK9501_r9_MK2",
+      "count": 1600,
+      "fitted_h3_ratio": 0.00751907239438834,
+      "fixed_float32_adc_h3_ratio": 0.00787215760580847
+    },
+    {
+      "source_file": "Kettle_WIK9501_r9_MK2_20170513132734.flac",
+      "instance": "WIK9501_r9_MK2",
+      "count": 640,
+      "fitted_h3_ratio": 0.008218392905420044,
+      "fixed_float32_adc_h3_ratio": 0.007904045478148247
+    },
+    {
+      "source_file": "Kettle_WIK9501_r9_MK2_20170513132734.flac",
+      "instance": "WIK9501_r9_MK2",
+      "count": 1600,
+      "fitted_h3_ratio": 0.00823841877368335,
+      "fixed_float32_adc_h3_ratio": 0.007923845700305259
+    },
+    {
+      "source_file": "Kettle_WIK9501_r9_MK2_20170513132745.flac",
+      "instance": "WIK9501_r9_MK2",
+      "count": 640,
+      "fitted_h3_ratio": 0.008919099953973523,
+      "fixed_float32_adc_h3_ratio": 0.008913885989948817
+    },
+    {
+      "source_file": "Kettle_WIK9501_r9_MK2_20170513132745.flac",
+      "instance": "WIK9501_r9_MK2",
+      "count": 1600,
+      "fitted_h3_ratio": 0.00888071952062841,
+      "fixed_float32_adc_h3_ratio": 0.008858084928612963
+    },
+    {
+      "source_file": "Kettle_WKF-818B_r9_MK2_20170515232831.flac",
+      "instance": "WKF-818B_r9_MK2",
+      "count": 640,
+      "fitted_h3_ratio": 0.006795588131145598,
+      "fixed_float32_adc_h3_ratio": 0.006673667361975333
+    },
+    {
+      "source_file": "Kettle_WKF-818B_r9_MK2_20170515232831.flac",
+      "instance": "WKF-818B_r9_MK2",
+      "count": 1600,
+      "fitted_h3_ratio": 0.006802376681419308,
+      "fixed_float32_adc_h3_ratio": 0.006689164910703462
+    },
+    {
+      "source_file": "Kettle_WKF-818B_r9_MK2_20170515232849.flac",
+      "instance": "WKF-818B_r9_MK2",
+      "count": 640,
+      "fitted_h3_ratio": 0.006441013017611174,
+      "fixed_float32_adc_h3_ratio": 0.006541728649545635
+    },
+    {
+      "source_file": "Kettle_WKF-818B_r9_MK2_20170515232849.flac",
+      "instance": "WKF-818B_r9_MK2",
+      "count": 1600,
+      "fitted_h3_ratio": 0.006449708774559214,
+      "fixed_float32_adc_h3_ratio": 0.006589745151256708
+    },
+    {
+      "source_file": "Kettle_WKF-818B_r9_MK2_20170515232858.flac",
+      "instance": "WKF-818B_r9_MK2",
+      "count": 640,
+      "fitted_h3_ratio": 0.007089260988116155,
+      "fixed_float32_adc_h3_ratio": 0.007045780236436978
+    },
+    {
+      "source_file": "Kettle_WKF-818B_r9_MK2_20170515232858.flac",
+      "instance": "WKF-818B_r9_MK2",
+      "count": 1600,
+      "fitted_h3_ratio": 0.007115115341001237,
+      "fixed_float32_adc_h3_ratio": 0.0070584730768484295
+    },
+    {
+      "source_file": "Kettle_WKF-818B_r9_MK2_20170515232906.flac",
+      "instance": "WKF-818B_r9_MK2",
+      "count": 640,
+      "fitted_h3_ratio": 0.008001811968596331,
+      "fixed_float32_adc_h3_ratio": 0.007930722914730877
+    },
+    {
+      "source_file": "Kettle_WKF-818B_r9_MK2_20170515232906.flac",
+      "instance": "WKF-818B_r9_MK2",
+      "count": 1600,
+      "fitted_h3_ratio": 0.007817154246397142,
+      "fixed_float32_adc_h3_ratio": 0.00778337288259427
+    },
+    {
+      "source_file": "Kettle_WKF-818B_r9_MK2_20170515232919.flac",
+      "instance": "WKF-818B_r9_MK2",
+      "count": 640,
+      "fitted_h3_ratio": 0.007993255730889772,
+      "fixed_float32_adc_h3_ratio": 0.008409942086486388
+    },
+    {
+      "source_file": "Kettle_WKF-818B_r9_MK2_20170515232919.flac",
+      "instance": "WKF-818B_r9_MK2",
+      "count": 1600,
+      "fitted_h3_ratio": 0.008011631075026173,
+      "fixed_float32_adc_h3_ratio": 0.008407458547737745
+    },
+    {
+      "source_file": "Kettle_WKF-818B_r9_MK2_20170515232928.flac",
+      "instance": "WKF-818B_r9_MK2",
+      "count": 640,
+      "fitted_h3_ratio": 0.006468125844160903,
+      "fixed_float32_adc_h3_ratio": 0.006407404858568308
+    },
+    {
+      "source_file": "Kettle_WKF-818B_r9_MK2_20170515232928.flac",
+      "instance": "WKF-818B_r9_MK2",
+      "count": 1600,
+      "fitted_h3_ratio": 0.006567228208066591,
+      "fixed_float32_adc_h3_ratio": 0.0064936524724117225
+    },
+    {
+      "source_file": "Kettle_WKF-818B_r9_MK2_20170515232936.flac",
+      "instance": "WKF-818B_r9_MK2",
+      "count": 640,
+      "fitted_h3_ratio": 0.007602413890172352,
+      "fixed_float32_adc_h3_ratio": 0.007382225968716398
+    },
+    {
+      "source_file": "Kettle_WKF-818B_r9_MK2_20170515232936.flac",
+      "instance": "WKF-818B_r9_MK2",
+      "count": 1600,
+      "fitted_h3_ratio": 0.0076235856437325625,
+      "fixed_float32_adc_h3_ratio": 0.007403259053900396
+    },
+    {
+      "source_file": "Kettle_WKF-818B_r9_MK2_20170515232948.flac",
+      "instance": "WKF-818B_r9_MK2",
+      "count": 640,
+      "fitted_h3_ratio": 0.008180213652078374,
+      "fixed_float32_adc_h3_ratio": 0.008079741188972561
+    },
+    {
+      "source_file": "Kettle_WKF-818B_r9_MK2_20170515232948.flac",
+      "instance": "WKF-818B_r9_MK2",
+      "count": 1600,
+      "fitted_h3_ratio": 0.008108326246658262,
+      "fixed_float32_adc_h3_ratio": 0.007994894726273374
+    },
+    {
+      "source_file": "Kettle_WKF-818B_r9_MK2_20170515233002.flac",
+      "instance": "WKF-818B_r9_MK2",
+      "count": 640,
+      "fitted_h3_ratio": 0.007589173672302811,
+      "fixed_float32_adc_h3_ratio": 0.007820518152097347
+    },
+    {
+      "source_file": "Kettle_WKF-818B_r9_MK2_20170515233002.flac",
+      "instance": "WKF-818B_r9_MK2",
+      "count": 1600,
+      "fitted_h3_ratio": 0.007491129540306699,
+      "fixed_float32_adc_h3_ratio": 0.0076557054998470965
+    },
+    {
+      "source_file": "Kettle_WKF-818B_r9_MK2_20170515233014.flac",
+      "instance": "WKF-818B_r9_MK2",
+      "count": 640,
+      "fitted_h3_ratio": 0.007271358985232012,
+      "fixed_float32_adc_h3_ratio": 0.007127134688263585
+    },
+    {
+      "source_file": "Kettle_WKF-818B_r9_MK2_20170515233014.flac",
+      "instance": "WKF-818B_r9_MK2",
+      "count": 1600,
+      "fitted_h3_ratio": 0.007297298794323406,
+      "fixed_float32_adc_h3_ratio": 0.00712812419212883
+    }
+  ]
+}

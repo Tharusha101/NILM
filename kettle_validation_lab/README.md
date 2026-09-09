@@ -10,9 +10,10 @@ configuration hooks or dependencies on the final NILM implementation. The
 original `../NILM_ESP32_Codex_Starter/` package is untouched. Nothing is flashed
 to the ESP32, and no appliance classifier is trained.
 
-The user has confirmed a normal ESP32 development board (not a confirmed C3).
-The exact module, schematic, ADC pins and acquisition firmware remain unknown.
-The starter brief's previously reported pins are not adopted here.
+The user corrected the board identification to ESP32-C3 SuperMini on 2026-09-08.
+The recording source is now available at `../currentespcode/code`; the schematic,
+actual wiring and acquisition library version remain unverified. The Python lab
+does not configure hardware pins. See `../docs/THIRD_HARMONIC_REVIEW.md`.
 
 ## Run on Windows PowerShell
 

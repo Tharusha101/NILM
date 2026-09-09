@@ -1,0 +1,8 @@
+{
+  "vectors": 3265,
+  "matching_predictions": 3265,
+  "maximum_probability_absolute_error": 0.0,
+  "quality_gate_and_invalid_input_assertions": 6,
+  "boot_golden_vectors": 3,
+  "scope": "Native C++ model export parity; not local classification accuracy or executed MCU inference."
+}

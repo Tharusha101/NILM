@@ -1,0 +1,6 @@
+*.exe
+*.obj
+*.pdb
+parity_inputs.csv
+parity_reference.npy
+parity_actual.csv

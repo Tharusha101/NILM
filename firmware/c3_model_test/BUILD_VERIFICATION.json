@@ -1,0 +1,31 @@
+{
+  "date": "2026-09-09",
+  "board": "ESP32-C3 SuperMini, 4 MB flash",
+  "platform": "espressif32@6.13.0",
+  "arduino_core": "2.0.17",
+  "build_result": "SUCCESS",
+  "app_partition_bytes": 3145728,
+  "program_bytes": 1517906,
+  "static_ram_bytes": 185348,
+  "merged_binary_flash_offset": "0x0",
+  "merged_binary_bytes": 1596656,
+  "merged_binary_sha256": "367cbd11104e82d9f8ccda2f8c1aad401096c5ea73c7f6a77a3ef577decd103b",
+  "sketch_files_sha256": {
+    "model_self_test.h": "e43cbeef5ce0268c7fa2ec9f7ae31e7eda5eb32d889e46b6a13c1db75e7a8faa",
+    "NILM_C3_Model_Test.ino": "883e2ce3a5453f18baeb938bc04ac5dc7721e68bb7f37dfadc8b6668479eaaf8",
+    "prediction_gate.h": "61d5919e33a8c028e675701f7a0ce249cc6b0e789739475b00380118217f6daf",
+    "public_model.h": "9e18d1c64c5a0cc07106e6e81897d53bc68a2fb07999cc9a0f51d6165bc69865"
+  },
+  "original_source_unchanged": true,
+  "acquisition_source_unchanged": true,
+  "hardware_flashed": false,
+  "physical_accuracy_timing_calibration_verified": false,
+  "native_model_parity": {
+    "vectors": 3265,
+    "matching_predictions": 3265,
+    "maximum_probability_absolute_error": 0.0,
+    "quality_gate_and_invalid_input_assertions": 6,
+    "boot_golden_vectors": 3,
+    "scope": "Native C++ model export parity; not local classification accuracy or executed MCU inference."
+  }
+}

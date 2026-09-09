@@ -6,3 +6,7 @@ NILM_ESP32_Codex_Starter/README_CODEX.md -text
 # Derived comparison reports are portable text; raw dataset rules above remain unchanged.
 kettle_validation_lab/public_comparison/** text eol=lf
 kettle_validation_lab/public_comparison/reports/*.png binary
+# Preserve audited source/model checksums across Windows and Linux checkouts.
+currentespcode/code -text
+firmware/**/*.ino -text
+firmware/**/*.h -text

@@ -1,0 +1,90 @@
+{
+  "date": "2026-09-07",
+  "data_root_relative_to_repo": "../datasets",
+  "whited": {
+    "files": 89,
+    "bytes": 21404692,
+    "status": "all SHA-256 verified",
+    "manifest": "../kettle_validation_lab/public_comparison/source_manifest.json"
+  },
+  "plaid": {
+    "version": 2,
+    "archives_csv_counts": {
+      "submetered": 1876,
+      "aggregated": 576
+    },
+    "submetered_classes": {
+      "Air Conditioner": 204,
+      "Blender": 2,
+      "Coffee maker": 10,
+      "Compact Fluorescent Lamp": 230,
+      "Fan": 220,
+      "Fridge": 108,
+      "Hair Iron": 10,
+      "Hairdryer": 246,
+      "Heater": 85,
+      "Incandescent Light Bulb": 157,
+      "Laptop": 216,
+      "Microwave": 200,
+      "Soldering Iron": 20,
+      "Vacuum": 83,
+      "Washing Machine": 75,
+      "Water kettle": 10
+    },
+    "files": [
+      {
+        "status": "complete",
+        "source_url": "https://ndownloader.figshare.com/files/19812581",
+        "article_api": "https://api.figshare.com/v2/articles/10084619/versions/2",
+        "filename": "metadata_submetered.json",
+        "actual_size": 786778,
+        "publisher_md5": "d9ff7b76fd5ea837f9694b360bb200d3",
+        "sha256": "f639453a7644321dc520c49983555d1629b442bf2987463fa4340d818311f768",
+        "zip_crc_checked": false,
+        "zip_members": null,
+        "license": "CC BY 4.0"
+      },
+      {
+        "status": "complete",
+        "source_url": "https://ndownloader.figshare.com/files/19812578",
+        "article_api": "https://api.figshare.com/v2/articles/10084619/versions/2",
+        "filename": "metadata_aggregated.json",
+        "actual_size": 393388,
+        "publisher_md5": "4874a53e3235fe03ff0177bd5e287f49",
+        "sha256": "12f87daddab90def3e366ee8428a70b10df27903e4a3875ccb8fade2b6da050a",
+        "zip_crc_checked": false,
+        "zip_members": null,
+        "license": "CC BY 4.0"
+      },
+      {
+        "status": "complete",
+        "source_url": "https://ndownloader.figshare.com/files/18183113",
+        "article_api": "https://api.figshare.com/v2/articles/10084619/versions/2",
+        "filename": "submetered.zip",
+        "actual_size": 708127302,
+        "publisher_md5": "698ff4d11650aa162afdbf4b35fbc6fc",
+        "sha256": "7950ae288071025f0a32f095fd4fe477f28b64250a4cc8bb11cd373e68802c95",
+        "zip_crc_checked": true,
+        "zip_members": 1877,
+        "license": "CC BY 4.0"
+      },
+      {
+        "status": "complete",
+        "source_url": "https://ndownloader.figshare.com/files/18205382",
+        "article_api": "https://api.figshare.com/v2/articles/10084619/versions/2",
+        "filename": "aggregated.zip",
+        "actual_size": 1859771721,
+        "publisher_md5": "c2c6f3c855897a787416e4a11e369253",
+        "sha256": "570073cd8171a4b03397f6026d8a83189174a10fc72d490c03136327397a90e5",
+        "zip_crc_checked": true,
+        "zip_members": 577,
+        "license": "CC BY 4.0"
+      }
+    ]
+  },
+  "cooll": {
+    "status": "not downloaded; official site requires emailed access password",
+    "url": "https://coolldataset.github.io/"
+  },
+  "scope": "Downloaded and integrity-checked; PLAID waveform calibration and feature extraction not yet validated."
+}

@@ -19,11 +19,11 @@ high crest factor or THD. Do not delete or relabel them without evidence.
 
 | Item | Currently reported | Evidence to commit |
 | --- | --- | --- |
-| Board | Normal ESP32 development board | Exact board/module marking and selected build target |
+| Board | ESP32-C3 SuperMini, corrected by user 2026-09-08 | Board revision and selected build target |
 | Sensor | CT nominally 30 A : 1 V | Part number, datasheet and approved input arrangement |
 | Conditioning | MCP6002; nominal bias around 1.65 V | Schematic, component values and measured bias/gain |
 | ADC | MCP3202 external SPI ADC | Actual part, reference/supply values, channel and input limits |
-| Connections | Not confirmed for this ESP32 | Reviewed GPIO-to-signal table; do not copy C3 pins 4/5/6/7 from the brief |
+| Connections | Sketch uses SCK=4, MISO=5, MOSI=6, CS=7 | Verify against actual C3 SuperMini wiring; the classic ESP32 flash-pin restriction does not apply |
 | Sampling | Target 4,000 samples/s | Measured rate, timing statistics and missing-sample count |
 | Mains | Not confirmed | Actual frequency and nominal voltage |
 | Calibration | Not supplied | Reference readings, conversion equation, coefficients and version |

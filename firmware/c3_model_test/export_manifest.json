@@ -1,0 +1,40 @@
+{
+  "model_sha256": "dc259e9b0c0051104df4de79021acb58659801afdc0280884c32488d882e7d0e",
+  "export_header_sha256": "9e18d1c64c5a0cc07106e6e81897d53bc68a2fb07999cc9a0f51d6165bc69865",
+  "sklearn_version": "1.9.0",
+  "classes": [
+    "Air Conditioner",
+    "Blender",
+    "Coffee maker",
+    "Compact Fluorescent Lamp",
+    "Fan",
+    "Fridge",
+    "Hair Iron",
+    "Hairdryer",
+    "Heater",
+    "Incandescent Light Bulb",
+    "Laptop",
+    "Microwave",
+    "Soldering Iron",
+    "Vacuum",
+    "Washing Machine",
+    "Water kettle"
+  ],
+  "features": [
+    "loaded_rms_a",
+    "steady_peak_a",
+    "crest_factor",
+    "h1_peak_a",
+    "h3_ratio",
+    "h5_ratio",
+    "h7_ratio",
+    "partial_thd"
+  ],
+  "trees": 300,
+  "internal_nodes": 150157,
+  "mixed_leaves": 300,
+  "parity_vectors": 3265,
+  "estimated_static_model_bytes": 1239656,
+  "model_retrained": false,
+  "scope": "Exploratory existing public-data model; not local appliance accuracy."
+}

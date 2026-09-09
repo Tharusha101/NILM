@@ -1,0 +1,1530 @@
+#include <SPI.h>
+#include <MCP3202.h>
+#include <math.h>
+
+// =====================================================
+// ESP32-C3 <-> MCP3202
+// =====================================================
+
+#define PIN_SCK   4
+#define PIN_MISO  5
+#define PIN_MOSI  6
+#define PIN_CS    7
+
+MCP3202 adc(PIN_CS);
+
+// =====================================================
+// ADC SETTINGS
+// =====================================================
+
+const float ADC_VREF = 3.3f;
+const uint16_t ADC_MAX = 4095;
+
+// Updated calibration:
+// Previous reading = 4.477 A
+// Clamp meter      = 4.55 A
+const float AMPS_PER_VOLT = 13.18f;
+
+float adcMidpoint = 2062.0f;
+
+// =====================================================
+// SAMPLING
+// =====================================================
+
+const uint32_t SAMPLE_RATE_HZ = 4000;
+
+const uint32_t SAMPLE_PERIOD_US =
+    1000000UL / SAMPLE_RATE_HZ;
+
+const uint16_t CYCLE_SAMPLES = 80;
+
+// =====================================================
+// EVENT CAPTURE
+// =====================================================
+
+const uint16_t PRE_EVENT_SAMPLES = 800;
+const uint16_t POST_EVENT_SAMPLES = 3200;
+
+const uint16_t EVENT_BUFFER_SIZE =
+    PRE_EVENT_SAMPLES +
+    POST_EVENT_SAMPLES;
+
+const uint16_t APPROX_EVENT_ONSET =
+    PRE_EVENT_SAMPLES -
+    CYCLE_SAMPLES;
+
+// =====================================================
+// EVENT DETECTION
+// =====================================================
+
+const float EVENT_THRESHOLD_A = 0.25f;
+const float EVENT_RELEASE_A = 0.10f;
+
+const uint8_t EVENT_CONFIRM_CYCLES = 4;
+const uint8_t MAX_WEAK_CYCLES = 2;
+
+const uint32_t EVENT_COOLDOWN_MS = 700;
+const uint32_t REJECT_COOLDOWN_MS = 250;
+
+const float NOISE_FLOOR_A = 0.03f;
+
+const float BASELINE_ALPHA = 0.10f;
+
+// =====================================================
+// DATASET STORAGE
+// =====================================================
+
+// Store 20 confirmed events
+const uint8_t MAX_STORED_EVENTS = 20;
+
+struct EventData
+{
+    uint32_t eventNumber;
+
+    bool isOn;
+
+    float beforeRms;
+    float afterRms;
+    float deltaRms;
+
+    float startupPeak;
+    float startupRatio;
+    float startupDuration;
+
+    float steadyPeak;
+    float crestFactor;
+
+    float h1;
+    float h3Ratio;
+    float h5Ratio;
+    float h7Ratio;
+
+    float thd;
+};
+
+EventData storedEvents[MAX_STORED_EVENTS];
+
+uint8_t storedEventCount = 0;
+
+// =====================================================
+// PRE-EVENT CIRCULAR BUFFER
+// =====================================================
+
+uint16_t preBuffer[PRE_EVENT_SAMPLES];
+
+uint16_t preBufferIndex = 0;
+
+bool preBufferFilled = false;
+
+// =====================================================
+// EVENT BUFFER
+// =====================================================
+
+uint16_t eventBuffer[EVENT_BUFFER_SIZE];
+
+// =====================================================
+// EVENT STATE
+// =====================================================
+
+bool candidateActive = false;
+bool candidateConfirmed = false;
+
+bool capturingEvent = false;
+
+bool eventIsOn = false;
+
+uint8_t candidateStrongCycles = 0;
+uint8_t candidateWeakCycles = 0;
+
+float candidateBaseline = 0.0f;
+float candidateInitialDelta = 0.0f;
+
+uint16_t postCaptureIndex = 0;
+
+uint32_t totalEventNumber = 0;
+
+uint32_t detectionBlockedUntil = 0;
+
+// =====================================================
+// RMS VARIABLES
+// =====================================================
+
+double cycleSumSquares = 0.0;
+
+uint16_t cycleSampleCounter = 0;
+
+float baselineIrms = 0.0f;
+
+bool baselineValid = false;
+
+// =====================================================
+// SAMPLE RATE
+// =====================================================
+
+uint32_t lastSampleTime = 0;
+
+uint32_t samplesThisSecond = 0;
+
+uint32_t measuredSampleRate = 0;
+
+uint32_t lastRateCheck = 0;
+
+// =====================================================
+// RAW ADC -> CURRENT
+// =====================================================
+
+float rawToCurrent(uint16_t raw)
+{
+    float centered =
+        (float)raw -
+        adcMidpoint;
+
+    float voltage =
+        centered *
+        (ADC_VREF / ADC_MAX);
+
+    return voltage *
+           AMPS_PER_VOLT;
+}
+
+// =====================================================
+// ADC OFFSET CALIBRATION
+// =====================================================
+
+void calibrateADCOffset()
+{
+    Serial.println();
+    Serial.println("========================================");
+    Serial.println("ADC ZERO CALIBRATION");
+    Serial.println("Keep NO current flowing through the CT");
+    Serial.println("========================================");
+
+    delay(1500);
+
+    const uint16_t CALIBRATION_SAMPLES = 1500;
+
+    uint32_t total = 0;
+
+    uint16_t minimum = 4095;
+    uint16_t maximum = 0;
+
+    for (uint16_t i = 0;
+         i < CALIBRATION_SAMPLES;
+         i++)
+    {
+        uint16_t raw =
+            adc.readChannel(0);
+
+        total += raw;
+
+        if (raw < minimum)
+        {
+            minimum = raw;
+        }
+
+        if (raw > maximum)
+        {
+            maximum = raw;
+        }
+
+        delayMicroseconds(300);
+    }
+
+    adcMidpoint =
+        (float)total /
+        CALIBRATION_SAMPLES;
+
+    float midpointVoltage =
+        adcMidpoint *
+        (ADC_VREF / ADC_MAX);
+
+    Serial.print("ADC midpoint      : ");
+    Serial.println(adcMidpoint, 2);
+
+    Serial.print("Midpoint voltage  : ");
+    Serial.print(midpointVoltage, 4);
+    Serial.println(" V");
+
+    Serial.print("Zero ADC range    : ");
+    Serial.print(minimum);
+    Serial.print(" - ");
+    Serial.println(maximum);
+
+    Serial.println();
+}
+
+// =====================================================
+// PRE BUFFER
+// =====================================================
+
+void addToPreBuffer(uint16_t raw)
+{
+    preBuffer[preBufferIndex] = raw;
+
+    preBufferIndex++;
+
+    if (preBufferIndex >= PRE_EVENT_SAMPLES)
+    {
+        preBufferIndex = 0;
+        preBufferFilled = true;
+    }
+}
+
+// =====================================================
+// COPY PRE BUFFER
+// =====================================================
+
+void copyPreEventBuffer()
+{
+    for (uint16_t i = 0;
+         i < PRE_EVENT_SAMPLES;
+         i++)
+    {
+        uint16_t source =
+            (preBufferIndex + i)
+            % PRE_EVENT_SAMPLES;
+
+        eventBuffer[i] =
+            preBuffer[source];
+    }
+}
+
+// =====================================================
+// RMS OF EVENT BUFFER
+// =====================================================
+
+float calculateRMS(
+    uint16_t start,
+    uint16_t count)
+{
+    double sumSquares = 0.0;
+
+    for (uint16_t i = 0;
+         i < count;
+         i++)
+    {
+        float current =
+            rawToCurrent(
+                eventBuffer[start + i]
+            );
+
+        sumSquares +=
+            (double)current *
+            (double)current;
+    }
+
+    float rms =
+        sqrt(
+            sumSquares /
+            count
+        );
+
+    if (rms < NOISE_FLOOR_A)
+    {
+        rms = 0.0f;
+    }
+
+    return rms;
+}
+
+// =====================================================
+// PEAK OF EVENT BUFFER
+// =====================================================
+
+float calculatePeak(
+    uint16_t start,
+    uint16_t count)
+{
+    float peak = 0.0f;
+
+    for (uint16_t i = 0;
+         i < count;
+         i++)
+    {
+        float current =
+            fabsf(
+                rawToCurrent(
+                    eventBuffer[start + i]
+                )
+            );
+
+        if (current > peak)
+        {
+            peak = current;
+        }
+    }
+
+    return peak;
+}
+
+// =====================================================
+// GOERTZEL
+// =====================================================
+
+float goertzelMagnitude(
+    uint16_t start,
+    uint16_t count,
+    float frequency)
+{
+    float omega =
+        2.0f *
+        PI *
+        frequency /
+        SAMPLE_RATE_HZ;
+
+    float coefficient =
+        2.0f *
+        cosf(omega);
+
+    float q0 = 0.0f;
+    float q1 = 0.0f;
+    float q2 = 0.0f;
+
+    for (uint16_t i = 0;
+         i < count;
+         i++)
+    {
+        float sample =
+            rawToCurrent(
+                eventBuffer[start + i]
+            );
+
+        q0 =
+            coefficient * q1 -
+            q2 +
+            sample;
+
+        q2 = q1;
+        q1 = q0;
+    }
+
+    float magnitudeSquared =
+        q1 * q1 +
+        q2 * q2 -
+        coefficient *
+        q1 *
+        q2;
+
+    if (magnitudeSquared < 0.0f)
+    {
+        magnitudeSquared = 0.0f;
+    }
+
+    return
+        sqrtf(magnitudeSquared) *
+        (2.0f / count);
+}
+
+// =====================================================
+// STARTUP DURATION
+// =====================================================
+
+float calculateStartupDuration(
+    float steadyRms)
+{
+    if (!eventIsOn)
+    {
+        return 0.0f;
+    }
+
+    if (steadyRms < NOISE_FLOOR_A)
+    {
+        return 0.0f;
+    }
+
+    float tolerance =
+        steadyRms *
+        0.10f;
+
+    const uint8_t REQUIRED_STABLE_CYCLES = 3;
+
+    uint8_t stableCycles = 0;
+
+    uint16_t start =
+        APPROX_EVENT_ONSET;
+
+    uint16_t available =
+        EVENT_BUFFER_SIZE -
+        start;
+
+    uint16_t numberOfCycles =
+        available /
+        CYCLE_SAMPLES;
+
+    for (uint16_t cycle = 0;
+         cycle < numberOfCycles;
+         cycle++)
+    {
+        uint16_t cycleStart =
+            start +
+            cycle *
+            CYCLE_SAMPLES;
+
+        float cycleRms =
+            calculateRMS(
+                cycleStart,
+                CYCLE_SAMPLES
+            );
+
+        if (
+            fabsf(
+                cycleRms -
+                steadyRms
+            )
+            <= tolerance
+        )
+        {
+            stableCycles++;
+
+            if (
+                stableCycles >=
+                REQUIRED_STABLE_CYCLES
+            )
+            {
+                uint16_t firstStableCycle =
+                    cycle -
+                    REQUIRED_STABLE_CYCLES +
+                    1;
+
+                return
+                    firstStableCycle *
+                    20.0f;
+            }
+        }
+        else
+        {
+            stableCycles = 0;
+        }
+    }
+
+    return 800.0f;
+}
+
+// =====================================================
+// PRINT COMPLETE CSV DATASET
+// =====================================================
+
+void printStoredCSV()
+{
+    Serial.println();
+    Serial.println();
+    Serial.println("########################################################");
+    Serial.println("              20 EVENT DATASET READY");
+    Serial.println("########################################################");
+    Serial.println();
+
+    Serial.println(
+        "event,type,before_rms,after_rms,delta_rms,"
+        "startup_peak,startup_ratio,startup_duration_ms,"
+        "steady_peak,crest_factor,h1,h3_ratio,"
+        "h5_ratio,h7_ratio,thd"
+    );
+
+    for (uint8_t i = 0;
+         i < storedEventCount;
+         i++)
+    {
+        EventData &e =
+            storedEvents[i];
+
+        Serial.print(e.eventNumber);
+        Serial.print(",");
+
+        if (e.isOn)
+        {
+            Serial.print("ON");
+        }
+        else
+        {
+            Serial.print("OFF");
+        }
+
+        Serial.print(",");
+        Serial.print(e.beforeRms, 5);
+
+        Serial.print(",");
+        Serial.print(e.afterRms, 5);
+
+        Serial.print(",");
+        Serial.print(e.deltaRms, 5);
+
+        Serial.print(",");
+        Serial.print(e.startupPeak, 5);
+
+        Serial.print(",");
+        Serial.print(e.startupRatio, 5);
+
+        Serial.print(",");
+        Serial.print(e.startupDuration, 2);
+
+        Serial.print(",");
+        Serial.print(e.steadyPeak, 5);
+
+        Serial.print(",");
+        Serial.print(e.crestFactor, 5);
+
+        Serial.print(",");
+        Serial.print(e.h1, 6);
+
+        Serial.print(",");
+        Serial.print(e.h3Ratio, 6);
+
+        Serial.print(",");
+        Serial.print(e.h5Ratio, 6);
+
+        Serial.print(",");
+        Serial.print(e.h7Ratio, 6);
+
+        Serial.print(",");
+        Serial.println(e.thd, 6);
+    }
+
+    Serial.println();
+    Serial.println("########################################################");
+    Serial.println("COPY THE CSV ABOVE INTO YOUR DATASET FILE");
+    Serial.println("########################################################");
+    Serial.println();
+}
+
+// =====================================================
+// STORE EVENT
+// =====================================================
+
+void storeEvent(
+    uint32_t eventNumber,
+    bool isOn,
+    float beforeRms,
+    float afterRms,
+    float deltaRms,
+    float startupPeak,
+    float startupRatio,
+    float startupDuration,
+    float steadyPeak,
+    float crestFactor,
+    float h1,
+    float h3Ratio,
+    float h5Ratio,
+    float h7Ratio,
+    float thd)
+{
+    if (storedEventCount >= MAX_STORED_EVENTS)
+    {
+        return;
+    }
+
+    EventData &e =
+        storedEvents[storedEventCount];
+
+    e.eventNumber =
+        eventNumber;
+
+    e.isOn =
+        isOn;
+
+    e.beforeRms =
+        beforeRms;
+
+    e.afterRms =
+        afterRms;
+
+    e.deltaRms =
+        deltaRms;
+
+    e.startupPeak =
+        startupPeak;
+
+    e.startupRatio =
+        startupRatio;
+
+    e.startupDuration =
+        startupDuration;
+
+    e.steadyPeak =
+        steadyPeak;
+
+    e.crestFactor =
+        crestFactor;
+
+    e.h1 =
+        h1;
+
+    e.h3Ratio =
+        h3Ratio;
+
+    e.h5Ratio =
+        h5Ratio;
+
+    e.h7Ratio =
+        h7Ratio;
+
+    e.thd =
+        thd;
+
+    storedEventCount++;
+
+    Serial.println();
+
+    Serial.print("Stored Event      : ");
+    Serial.print(storedEventCount);
+    Serial.print(" / ");
+    Serial.println(MAX_STORED_EVENTS);
+
+    // =================================================
+    // 20 EVENTS COMPLETE
+    // =================================================
+
+    if (
+        storedEventCount >=
+        MAX_STORED_EVENTS
+    )
+    {
+        printStoredCSV();
+
+        // Reset only the stored dataset count.
+        // Next event starts a new group of 20.
+        storedEventCount = 0;
+
+        Serial.println(
+            "Dataset memory cleared."
+        );
+
+        Serial.println(
+            "Starting next batch of 20 events..."
+        );
+
+        Serial.println();
+    }
+}
+
+// =====================================================
+// RESET EVENT CANDIDATE
+// =====================================================
+
+void resetCandidate()
+{
+    candidateActive = false;
+
+    candidateConfirmed = false;
+
+    capturingEvent = false;
+
+    candidateStrongCycles = 0;
+
+    candidateWeakCycles = 0;
+
+    postCaptureIndex = 0;
+}
+
+// =====================================================
+// REJECT TRANSIENT
+// =====================================================
+
+void rejectCandidate()
+{
+    Serial.println();
+    Serial.println("----------------------------------------");
+    Serial.println("TRANSIENT REJECTED");
+    Serial.println("Returned to baseline.");
+    Serial.println("----------------------------------------");
+
+    resetCandidate();
+
+    detectionBlockedUntil =
+        millis() +
+        REJECT_COOLDOWN_MS;
+}
+
+// =====================================================
+// CONFIRM EVENT
+// =====================================================
+
+void confirmCandidate()
+{
+    candidateConfirmed = true;
+
+    eventIsOn =
+        candidateInitialDelta >
+        0.0f;
+
+    Serial.println();
+    Serial.println("----------------------------------------");
+    Serial.println("REAL EVENT CONFIRMED");
+
+    Serial.print("Type: ");
+
+    if (eventIsOn)
+    {
+        Serial.println("ON");
+    }
+    else
+    {
+        Serial.println("OFF");
+    }
+
+    Serial.println("----------------------------------------");
+}
+
+// =====================================================
+// START CANDIDATE
+// =====================================================
+
+void startCandidate(
+    float currentIrms,
+    float delta)
+{
+    if (!preBufferFilled)
+    {
+        return;
+    }
+
+    candidateActive = true;
+
+    candidateConfirmed = false;
+
+    candidateBaseline =
+        baselineIrms;
+
+    candidateInitialDelta =
+        delta;
+
+    eventIsOn =
+        delta > 0.0f;
+
+    candidateStrongCycles = 1;
+
+    candidateWeakCycles = 0;
+
+    copyPreEventBuffer();
+
+    postCaptureIndex = 0;
+
+    capturingEvent = true;
+
+    Serial.println();
+    Serial.println("EVENT CANDIDATE");
+
+    Serial.print("Baseline: ");
+    Serial.print(
+        candidateBaseline,
+        3
+    );
+    Serial.println(" A");
+
+    Serial.print("Current : ");
+    Serial.print(
+        currentIrms,
+        3
+    );
+    Serial.println(" A");
+
+    Serial.print("Delta   : ");
+
+    if (delta > 0)
+    {
+        Serial.print("+");
+    }
+
+    Serial.print(
+        delta,
+        3
+    );
+
+    Serial.println(" A");
+}
+
+// =====================================================
+// ANALYSE EVENT
+// =====================================================
+
+void analyseEvent()
+{
+    totalEventNumber++;
+
+    // -------------------------------------------------
+    // BEFORE RMS
+    // -------------------------------------------------
+
+    const uint16_t PRE_STEADY_SAMPLES = 640;
+
+    float beforeRms =
+        calculateRMS(
+            0,
+            PRE_STEADY_SAMPLES
+        );
+
+    // -------------------------------------------------
+    // AFTER RMS
+    // -------------------------------------------------
+
+    const uint16_t POST_STEADY_SAMPLES = 1200;
+
+    uint16_t postSteadyStart =
+        EVENT_BUFFER_SIZE -
+        POST_STEADY_SAMPLES;
+
+    float afterRms =
+        calculateRMS(
+            postSteadyStart,
+            POST_STEADY_SAMPLES
+        );
+
+    float deltaRms =
+        afterRms -
+        beforeRms;
+
+    // -------------------------------------------------
+    // STARTUP FEATURES
+    // -------------------------------------------------
+
+    uint16_t startupStart =
+        APPROX_EVENT_ONSET;
+
+    uint16_t startupSamples =
+        2080;
+
+    if (
+        startupStart +
+        startupSamples >
+        EVENT_BUFFER_SIZE
+    )
+    {
+        startupSamples =
+            EVENT_BUFFER_SIZE -
+            startupStart;
+    }
+
+    float startupPeak = 0.0f;
+    float startupRatio = 0.0f;
+    float startupDuration = 0.0f;
+
+    if (eventIsOn)
+    {
+        startupPeak =
+            calculatePeak(
+                startupStart,
+                startupSamples
+            );
+
+        if (
+            afterRms >
+            NOISE_FLOOR_A
+        )
+        {
+            startupRatio =
+                startupPeak /
+                afterRms;
+        }
+
+        startupDuration =
+            calculateStartupDuration(
+                afterRms
+            );
+    }
+
+    // -------------------------------------------------
+    // STEADY STATE FEATURES
+    // -------------------------------------------------
+
+    float steadyPeak = 0.0f;
+
+    float steadyFeatureRms = 0.0f;
+
+    uint16_t harmonicStart = 0;
+
+    uint16_t harmonicSamples = 0;
+
+    if (eventIsOn)
+    {
+        steadyFeatureRms =
+            afterRms;
+
+        steadyPeak =
+            calculatePeak(
+                postSteadyStart,
+                POST_STEADY_SAMPLES
+            );
+
+        harmonicSamples =
+            1600;
+
+        harmonicStart =
+            EVENT_BUFFER_SIZE -
+            harmonicSamples;
+    }
+    else
+    {
+        steadyFeatureRms =
+            beforeRms;
+
+        steadyPeak =
+            calculatePeak(
+                0,
+                PRE_STEADY_SAMPLES
+            );
+
+        harmonicStart = 0;
+
+        harmonicSamples =
+            PRE_STEADY_SAMPLES;
+    }
+
+    // -------------------------------------------------
+    // CREST FACTOR
+    // -------------------------------------------------
+
+    float crestFactor = 0.0f;
+
+    if (
+        steadyFeatureRms >
+        NOISE_FLOOR_A
+    )
+    {
+        crestFactor =
+            steadyPeak /
+            steadyFeatureRms;
+    }
+
+    // -------------------------------------------------
+    // HARMONICS
+    // -------------------------------------------------
+
+    float H1 =
+        goertzelMagnitude(
+            harmonicStart,
+            harmonicSamples,
+            50.0f
+        );
+
+    float H3 =
+        goertzelMagnitude(
+            harmonicStart,
+            harmonicSamples,
+            150.0f
+        );
+
+    float H5 =
+        goertzelMagnitude(
+            harmonicStart,
+            harmonicSamples,
+            250.0f
+        );
+
+    float H7 =
+        goertzelMagnitude(
+            harmonicStart,
+            harmonicSamples,
+            350.0f
+        );
+
+    float H3ratio = 0.0f;
+    float H5ratio = 0.0f;
+    float H7ratio = 0.0f;
+    float THD = 0.0f;
+
+    if (H1 > 0.001f)
+    {
+        H3ratio =
+            H3 / H1;
+
+        H5ratio =
+            H5 / H1;
+
+        H7ratio =
+            H7 / H1;
+
+        THD =
+            sqrtf(
+                H3 * H3 +
+                H5 * H5 +
+                H7 * H7
+            )
+            / H1;
+    }
+
+    // =================================================
+    // DISPLAY EVENT
+    // =================================================
+
+    Serial.println();
+    Serial.println("========================================");
+    Serial.println("             EVENT ANALYSIS");
+    Serial.println("========================================");
+
+    Serial.print("Event             : ");
+    Serial.println(
+        totalEventNumber
+    );
+
+    Serial.print("Type              : ");
+
+    if (eventIsOn)
+    {
+        Serial.println("ON");
+    }
+    else
+    {
+        Serial.println("OFF");
+    }
+
+    Serial.print("Before RMS        : ");
+    Serial.print(beforeRms, 3);
+    Serial.println(" A");
+
+    Serial.print("After RMS         : ");
+    Serial.print(afterRms, 3);
+    Serial.println(" A");
+
+    Serial.print("Delta RMS         : ");
+
+    if (deltaRms >= 0)
+    {
+        Serial.print("+");
+    }
+
+    Serial.print(deltaRms, 3);
+    Serial.println(" A");
+
+    Serial.print("Startup Peak      : ");
+    Serial.print(startupPeak, 3);
+    Serial.println(" A");
+
+    Serial.print("Startup Ratio     : ");
+    Serial.println(startupRatio, 3);
+
+    Serial.print("Startup Duration  : ");
+    Serial.print(startupDuration, 1);
+    Serial.println(" ms");
+
+    Serial.print("Steady Peak       : ");
+    Serial.print(steadyPeak, 3);
+    Serial.println(" A");
+
+    Serial.print("Steady Crest      : ");
+    Serial.println(crestFactor, 3);
+
+    Serial.print("H1                : ");
+    Serial.println(H1, 6);
+
+    Serial.print("H3/H1             : ");
+    Serial.println(H3ratio, 6);
+
+    Serial.print("H5/H1             : ");
+    Serial.println(H5ratio, 6);
+
+    Serial.print("H7/H1             : ");
+    Serial.println(H7ratio, 6);
+
+    Serial.print("Approx THD        : ");
+    Serial.print(
+        THD * 100.0f,
+        2
+    );
+    Serial.println(" %");
+
+    Serial.print("Sampling rate     : ");
+    Serial.print(
+        measuredSampleRate
+    );
+    Serial.println(" Hz");
+
+    Serial.println("========================================");
+
+    // =================================================
+    // STORE EVENT IN RAM
+    // =================================================
+
+    storeEvent(
+        totalEventNumber,
+        eventIsOn,
+        beforeRms,
+        afterRms,
+        deltaRms,
+        startupPeak,
+        startupRatio,
+        startupDuration,
+        steadyPeak,
+        crestFactor,
+        H1,
+        H3ratio,
+        H5ratio,
+        H7ratio,
+        THD
+    );
+
+    // -------------------------------------------------
+    // NEW BASELINE
+    // -------------------------------------------------
+
+    baselineIrms =
+        afterRms;
+
+    baselineValid = true;
+
+    detectionBlockedUntil =
+        millis() +
+        EVENT_COOLDOWN_MS;
+
+    resetCandidate();
+}
+
+// =====================================================
+// UPDATE CANDIDATE
+// =====================================================
+
+void updateCandidate(
+    float cycleIrms)
+{
+    float delta =
+        cycleIrms -
+        candidateBaseline;
+
+    bool sameDirection;
+
+    if (
+        candidateInitialDelta >
+        0.0f
+    )
+    {
+        sameDirection =
+            delta >
+            0.0f;
+    }
+    else
+    {
+        sameDirection =
+            delta <
+            0.0f;
+    }
+
+    if (
+        fabsf(delta) <=
+        EVENT_RELEASE_A
+    )
+    {
+        rejectCandidate();
+
+        return;
+    }
+
+    if (!sameDirection)
+    {
+        rejectCandidate();
+
+        return;
+    }
+
+    if (
+        fabsf(delta) >=
+        EVENT_THRESHOLD_A
+    )
+    {
+        candidateStrongCycles++;
+
+        candidateWeakCycles = 0;
+    }
+    else
+    {
+        candidateWeakCycles++;
+
+        if (
+            candidateWeakCycles >
+            MAX_WEAK_CYCLES
+        )
+        {
+            rejectCandidate();
+
+            return;
+        }
+    }
+
+    if (
+        !candidateConfirmed &&
+        candidateStrongCycles >=
+            EVENT_CONFIRM_CYCLES
+    )
+    {
+        confirmCandidate();
+    }
+}
+
+// =====================================================
+// FINISH 50 Hz CYCLE
+// =====================================================
+
+void finishCycle()
+{
+    float cycleIrms =
+        sqrt(
+            cycleSumSquares /
+            cycleSampleCounter
+        );
+
+    if (
+        cycleIrms <
+        NOISE_FLOOR_A
+    )
+    {
+        cycleIrms = 0.0f;
+    }
+
+    if (!baselineValid)
+    {
+        baselineIrms =
+            cycleIrms;
+
+        baselineValid = true;
+
+        cycleSumSquares = 0.0;
+
+        cycleSampleCounter = 0;
+
+        return;
+    }
+
+    if (candidateActive)
+    {
+        updateCandidate(
+            cycleIrms
+        );
+    }
+    else
+    {
+        bool detectionAllowed =
+            millis() >=
+            detectionBlockedUntil;
+
+        float delta =
+            cycleIrms -
+            baselineIrms;
+
+        if (
+            detectionAllowed &&
+            fabsf(delta) >=
+                EVENT_THRESHOLD_A
+        )
+        {
+            startCandidate(
+                cycleIrms,
+                delta
+            );
+        }
+        else
+        {
+            baselineIrms =
+                baselineIrms *
+                (1.0f - BASELINE_ALPHA)
+                +
+                cycleIrms *
+                BASELINE_ALPHA;
+        }
+    }
+
+    cycleSumSquares = 0.0;
+
+    cycleSampleCounter = 0;
+}
+
+// =====================================================
+// SAMPLE PROCESSING
+// =====================================================
+
+void processSample()
+{
+    uint16_t raw =
+        adc.readChannel(0);
+
+    samplesThisSecond++;
+
+    // -------------------------------------------------
+    // EVENT CAPTURE
+    // -------------------------------------------------
+
+    if (capturingEvent)
+    {
+        uint16_t destination =
+            PRE_EVENT_SAMPLES +
+            postCaptureIndex;
+
+        if (
+            destination <
+            EVENT_BUFFER_SIZE
+        )
+        {
+            eventBuffer[destination] =
+                raw;
+        }
+
+        postCaptureIndex++;
+
+        if (
+            postCaptureIndex >=
+            POST_EVENT_SAMPLES
+        )
+        {
+            capturingEvent = false;
+
+            if (candidateConfirmed)
+            {
+                analyseEvent();
+            }
+            else
+            {
+                rejectCandidate();
+            }
+        }
+    }
+
+    // -------------------------------------------------
+    // CIRCULAR BUFFER
+    // -------------------------------------------------
+
+    addToPreBuffer(raw);
+
+    // -------------------------------------------------
+    // RMS
+    // -------------------------------------------------
+
+    float current =
+        rawToCurrent(raw);
+
+    cycleSumSquares +=
+        (double)current *
+        (double)current;
+
+    cycleSampleCounter++;
+
+    if (
+        cycleSampleCounter >=
+        CYCLE_SAMPLES
+    )
+    {
+        finishCycle();
+    }
+}
+
+// =====================================================
+// SETUP
+// =====================================================
+
+void setup()
+{
+    Serial.begin(115200);
+
+    delay(500);
+
+    adc.begin();
+
+    // Explicit ESP32-C3 SPI pins
+    SPI.end();
+
+    SPI.begin(
+        PIN_SCK,
+        PIN_MISO,
+        PIN_MOSI,
+        PIN_CS
+    );
+
+    SPI.setBitOrder(
+        MSBFIRST
+    );
+
+    SPI.setDataMode(
+        SPI_MODE3
+    );
+
+    pinMode(
+        PIN_CS,
+        OUTPUT
+    );
+
+    digitalWrite(
+        PIN_CS,
+        HIGH
+    );
+
+    Serial.println();
+    Serial.println("========================================");
+    Serial.println("       ESP32-C3 NILM DATA LOGGER");
+    Serial.println("========================================");
+
+    Serial.print("Batch size         : ");
+    Serial.print(MAX_STORED_EVENTS);
+    Serial.println(" events");
+
+    Serial.print("Current calibration: ");
+    Serial.print(AMPS_PER_VOLT, 3);
+    Serial.println(" A/V");
+
+    Serial.print("Sampling rate      : ");
+    Serial.print(SAMPLE_RATE_HZ);
+    Serial.println(" Hz");
+
+    Serial.print("Event threshold    : ");
+    Serial.print(EVENT_THRESHOLD_A, 2);
+    Serial.println(" A");
+
+    calibrateADCOffset();
+
+    Serial.println(
+        "Monitoring started."
+    );
+
+    Serial.println(
+        "CSV will print after 20 confirmed events."
+    );
+
+    Serial.println();
+
+    lastSampleTime =
+        micros();
+
+    lastRateCheck =
+        millis();
+
+    detectionBlockedUntil =
+        millis() +
+        500;
+}
+
+// =====================================================
+// LOOP
+// =====================================================
+
+void loop()
+{
+    uint32_t now =
+        micros();
+
+    if (
+        (uint32_t)(
+            now -
+            lastSampleTime
+        )
+        >= SAMPLE_PERIOD_US
+    )
+    {
+        lastSampleTime +=
+            SAMPLE_PERIOD_US;
+
+        processSample();
+    }
+
+    // -------------------------------------------------
+    // SAMPLE RATE CHECK
+    // -------------------------------------------------
+
+    if (
+        millis() -
+        lastRateCheck >=
+        1000
+    )
+    {
+        measuredSampleRate =
+            samplesThisSecond;
+
+        samplesThisSecond = 0;
+
+        lastRateCheck =
+            millis();
+    }
+}

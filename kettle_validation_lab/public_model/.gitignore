@@ -1,0 +1,2 @@
+# Lossless source-model ZIP is tracked; restore its single .pkl member for Python use.
+reports/public_model.pkl

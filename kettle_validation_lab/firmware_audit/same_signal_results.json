@@ -1,0 +1,678 @@
+{
+  "recordings_verified_and_reproduced": 89,
+  "maximum_absolute_feature_difference_from_committed_table": 4.618527782440651e-14,
+  "source_sha256": "dc924328e477e20ec930fff15e5cfd00dd037e7103909fedad0c6c123352633c",
+  "scope": "Same DC-adjusted 200 ms WHITED samples; Python double precision; no ADC or timing emulation",
+  "group_medians": [
+    {
+      "instance": "1800W_r1_MK2",
+      "fixed_50_partial_thd": 0.009946919524442398,
+      "fitted_partial_thd": 0.010039041906505314
+    },
+    {
+      "instance": "2000W_r2_MK2",
+      "fixed_50_partial_thd": 0.012521096475999648,
+      "fitted_partial_thd": 0.013339234853819533
+    },
+    {
+      "instance": "AlaskaWK2209N_r3_MK2",
+      "fixed_50_partial_thd": 0.01581294096578812,
+      "fitted_partial_thd": 0.01584917325167742
+    },
+    {
+      "instance": "ClatronicWK3462_r7_MK1",
+      "fixed_50_partial_thd": 0.031737718233650035,
+      "fitted_partial_thd": 0.031755574275065895
+    },
+    {
+      "instance": "Clatronic_r3_MK2",
+      "fixed_50_partial_thd": 0.028218424778123575,
+      "fitted_partial_thd": 0.028357395875876313
+    },
+    {
+      "instance": "IdeenWelt_r1_MK2",
+      "fixed_50_partial_thd": 0.015133560996163791,
+      "fitted_partial_thd": 0.015102101270227465
+    },
+    {
+      "instance": "TCM_r6_MK1",
+      "fixed_50_partial_thd": 0.013757086600460697,
+      "fitted_partial_thd": 0.013751280703396167
+    },
+    {
+      "instance": "WIK9501_r9_MK2",
+      "fixed_50_partial_thd": 0.009993115312135616,
+      "fitted_partial_thd": 0.010086408313020703
+    },
+    {
+      "instance": "WKF-818B_r9_MK2",
+      "fixed_50_partial_thd": 0.009247895207597601,
+      "fitted_partial_thd": 0.009343727430533397
+    }
+  ],
+  "records": [
+    {
+      "source_file": "Kettle_1800W_r1_MK2_20151009173102.flac",
+      "instance": "1800W_r1_MK2",
+      "frequency_hz": 50.20201373870415,
+      "fixed_50_partial_thd": 0.0096894706400705,
+      "fitted_partial_thd": 0.0100227718493221
+    },
+    {
+      "source_file": "Kettle_1800W_r1_MK2_20151009173122.flac",
+      "instance": "1800W_r1_MK2",
+      "frequency_hz": 50.21882235476436,
+      "fixed_50_partial_thd": 0.008738419894106337,
+      "fitted_partial_thd": 0.009977477479510406
+    },
+    {
+      "source_file": "Kettle_1800W_r1_MK2_20151009173208.flac",
+      "instance": "1800W_r1_MK2",
+      "frequency_hz": 50.19121413853677,
+      "fixed_50_partial_thd": 0.009971428450030522,
+      "fitted_partial_thd": 0.010121717036537475
+    },
+    {
+      "source_file": "Kettle_1800W_r1_MK2_20151009173217.flac",
+      "instance": "1800W_r1_MK2",
+      "frequency_hz": 50.190320793349834,
+      "fixed_50_partial_thd": 0.009996376745512476,
+      "fitted_partial_thd": 0.010172240125038465
+    },
+    {
+      "source_file": "Kettle_1800W_r1_MK2_20151009173253.flac",
+      "instance": "1800W_r1_MK2",
+      "frequency_hz": 50.20480059618284,
+      "fixed_50_partial_thd": 0.009583073545457548,
+      "fitted_partial_thd": 0.0098995813580404
+    },
+    {
+      "source_file": "Kettle_1800W_r1_MK2_20151009173301.flac",
+      "instance": "1800W_r1_MK2",
+      "frequency_hz": 50.20014217695645,
+      "fixed_50_partial_thd": 0.009922410598854275,
+      "fitted_partial_thd": 0.009984601381912771
+    },
+    {
+      "source_file": "Kettle_1800W_r1_MK2_20151009173308.flac",
+      "instance": "1800W_r1_MK2",
+      "frequency_hz": 50.20320666056278,
+      "fixed_50_partial_thd": 0.010108153973162655,
+      "fitted_partial_thd": 0.010055311963688529
+    },
+    {
+      "source_file": "Kettle_1800W_r1_MK2_20151009173826.flac",
+      "instance": "1800W_r1_MK2",
+      "frequency_hz": 50.18992111188983,
+      "fixed_50_partial_thd": 0.010140593744419115,
+      "fitted_partial_thd": 0.010016566624795019
+    },
+    {
+      "source_file": "Kettle_1800W_r1_MK2_20151009173837.flac",
+      "instance": "1800W_r1_MK2",
+      "frequency_hz": 50.19559100188738,
+      "fixed_50_partial_thd": 0.010028806192464998,
+      "fitted_partial_thd": 0.010130958681390695
+    },
+    {
+      "source_file": "Kettle_1800W_r1_MK2_20151009173849.flac",
+      "instance": "1800W_r1_MK2",
+      "frequency_hz": 50.18849110323783,
+      "fixed_50_partial_thd": 0.009456319731918496,
+      "fitted_partial_thd": 0.010129880675508426
+    },
+    {
+      "source_file": "Kettle_2000W_r2_MK2_20151012112409.flac",
+      "instance": "2000W_r2_MK2",
+      "frequency_hz": 50.24195141558169,
+      "fixed_50_partial_thd": 0.012664642119503102,
+      "fitted_partial_thd": 0.013377211961489874
+    },
+    {
+      "source_file": "Kettle_2000W_r2_MK2_20151012112419.flac",
+      "instance": "2000W_r2_MK2",
+      "frequency_hz": 50.24467093953314,
+      "fixed_50_partial_thd": 0.011879983774311287,
+      "fitted_partial_thd": 0.013115149843806245
+    },
+    {
+      "source_file": "Kettle_2000W_r2_MK2_20151012112428.flac",
+      "instance": "2000W_r2_MK2",
+      "frequency_hz": 50.238039038057934,
+      "fixed_50_partial_thd": 0.012644620632235913,
+      "fitted_partial_thd": 0.013374430992102015
+    },
+    {
+      "source_file": "Kettle_2000W_r2_MK2_20151012112438.flac",
+      "instance": "2000W_r2_MK2",
+      "frequency_hz": 50.24685568910207,
+      "fixed_50_partial_thd": 0.012409806841396743,
+      "fitted_partial_thd": 0.013324491911513962
+    },
+    {
+      "source_file": "Kettle_2000W_r2_MK2_20151012112448.flac",
+      "instance": "2000W_r2_MK2",
+      "frequency_hz": 50.249311211419815,
+      "fixed_50_partial_thd": 0.012891455432014979,
+      "fitted_partial_thd": 0.013373502923661464
+    },
+    {
+      "source_file": "Kettle_2000W_r2_MK2_20151012112459.flac",
+      "instance": "2000W_r2_MK2",
+      "frequency_hz": 50.263912736214664,
+      "fixed_50_partial_thd": 0.01234152828708629,
+      "fitted_partial_thd": 0.013311518795154775
+    },
+    {
+      "source_file": "Kettle_2000W_r2_MK2_20151012112511.flac",
+      "instance": "2000W_r2_MK2",
+      "frequency_hz": 50.26649317366325,
+      "fixed_50_partial_thd": 0.012516746484567664,
+      "fitted_partial_thd": 0.013284366542326412
+    },
+    {
+      "source_file": "Kettle_2000W_r2_MK2_20151012112523.flac",
+      "instance": "2000W_r2_MK2",
+      "frequency_hz": 50.26121272899467,
+      "fixed_50_partial_thd": 0.012701138414418346,
+      "fitted_partial_thd": 0.013353977796125103
+    },
+    {
+      "source_file": "Kettle_2000W_r2_MK2_20151012112534.flac",
+      "instance": "2000W_r2_MK2",
+      "frequency_hz": 50.26568468779474,
+      "fixed_50_partial_thd": 0.01170192348011176,
+      "fitted_partial_thd": 0.013370426375183323
+    },
+    {
+      "source_file": "Kettle_2000W_r2_MK2_20151012112603.flac",
+      "instance": "2000W_r2_MK2",
+      "frequency_hz": 50.25264595346188,
+      "fixed_50_partial_thd": 0.01252544646743163,
+      "fitted_partial_thd": 0.01318913495865985
+    },
+    {
+      "source_file": "Kettle_AlaskaWK2209N_r3_MK2_20151122120437.flac",
+      "instance": "AlaskaWK2209N_r3_MK2",
+      "frequency_hz": 49.988879465385864,
+      "fixed_50_partial_thd": 0.015812550904309608,
+      "fitted_partial_thd": 0.01585684869506975
+    },
+    {
+      "source_file": "Kettle_AlaskaWK2209N_r3_MK2_20151122120449.flac",
+      "instance": "AlaskaWK2209N_r3_MK2",
+      "frequency_hz": 49.997272010245,
+      "fixed_50_partial_thd": 0.015950913249534297,
+      "fitted_partial_thd": 0.015958046352815034
+    },
+    {
+      "source_file": "Kettle_AlaskaWK2209N_r3_MK2_20151122120457.flac",
+      "instance": "AlaskaWK2209N_r3_MK2",
+      "frequency_hz": 49.98680146854297,
+      "fixed_50_partial_thd": 0.0157503440987977,
+      "fitted_partial_thd": 0.01571261876332266
+    },
+    {
+      "source_file": "Kettle_AlaskaWK2209N_r3_MK2_20151122120505.flac",
+      "instance": "AlaskaWK2209N_r3_MK2",
+      "frequency_hz": 49.980349692860436,
+      "fixed_50_partial_thd": 0.015639005375546574,
+      "fitted_partial_thd": 0.015601868082703377
+    },
+    {
+      "source_file": "Kettle_AlaskaWK2209N_r3_MK2_20151122120513.flac",
+      "instance": "AlaskaWK2209N_r3_MK2",
+      "frequency_hz": 49.982474560696595,
+      "fixed_50_partial_thd": 0.015571615962755882,
+      "fitted_partial_thd": 0.015622935124553712
+    },
+    {
+      "source_file": "Kettle_AlaskaWK2209N_r3_MK2_20151122120522.flac",
+      "instance": "AlaskaWK2209N_r3_MK2",
+      "frequency_hz": 49.991139735934226,
+      "fixed_50_partial_thd": 0.015813331027266637,
+      "fitted_partial_thd": 0.015841497808285088
+    },
+    {
+      "source_file": "Kettle_AlaskaWK2209N_r3_MK2_20151122120532.flac",
+      "instance": "AlaskaWK2209N_r3_MK2",
+      "frequency_hz": 50.0056741825507,
+      "fixed_50_partial_thd": 0.015755773792493273,
+      "fitted_partial_thd": 0.015739570009769686
+    },
+    {
+      "source_file": "Kettle_AlaskaWK2209N_r3_MK2_20151122120541.flac",
+      "instance": "AlaskaWK2209N_r3_MK2",
+      "frequency_hz": 49.99488576471955,
+      "fixed_50_partial_thd": 0.016075714994988898,
+      "fitted_partial_thd": 0.01609489052657026
+    },
+    {
+      "source_file": "Kettle_AlaskaWK2209N_r3_MK2_20151122120549.flac",
+      "instance": "AlaskaWK2209N_r3_MK2",
+      "frequency_hz": 49.99464259414155,
+      "fixed_50_partial_thd": 0.015975224477869945,
+      "fitted_partial_thd": 0.015971119274255936
+    },
+    {
+      "source_file": "Kettle_AlaskaWK2209N_r3_MK2_20151122120558.flac",
+      "instance": "AlaskaWK2209N_r3_MK2",
+      "frequency_hz": 50.001603291736224,
+      "fixed_50_partial_thd": 0.016070325550099088,
+      "fitted_partial_thd": 0.01607625631669217
+    },
+    {
+      "source_file": "Kettle_Clatronic_r3_MK2_20151017001448.flac",
+      "instance": "Clatronic_r3_MK2",
+      "frequency_hz": 49.99284688368925,
+      "fixed_50_partial_thd": 0.028357964802180228,
+      "fitted_partial_thd": 0.028408548977297273
+    },
+    {
+      "source_file": "Kettle_Clatronic_r3_MK2_20151017001538.flac",
+      "instance": "Clatronic_r3_MK2",
+      "frequency_hz": 49.98770512132696,
+      "fixed_50_partial_thd": 0.028588222980296105,
+      "fitted_partial_thd": 0.02849705697972504
+    },
+    {
+      "source_file": "Kettle_Clatronic_r3_MK2_20151017001548.flac",
+      "instance": "Clatronic_r3_MK2",
+      "frequency_hz": 49.98374591791519,
+      "fixed_50_partial_thd": 0.027721722014522974,
+      "fitted_partial_thd": 0.027762566036615272
+    },
+    {
+      "source_file": "Kettle_Clatronic_r3_MK2_20151017001604.flac",
+      "instance": "Clatronic_r3_MK2",
+      "frequency_hz": 49.981753183353845,
+      "fixed_50_partial_thd": 0.028218424778123575,
+      "fitted_partial_thd": 0.028357395875876313
+    },
+    {
+      "source_file": "Kettle_Clatronic_r3_MK2_20151017001615.flac",
+      "instance": "Clatronic_r3_MK2",
+      "frequency_hz": 49.98487440626356,
+      "fixed_50_partial_thd": 0.0285182680522218,
+      "fitted_partial_thd": 0.028517530281489394
+    },
+    {
+      "source_file": "Kettle_Clatronic_r3_MK2_20151017001624.flac",
+      "instance": "Clatronic_r3_MK2",
+      "frequency_hz": 49.98799693614378,
+      "fixed_50_partial_thd": 0.027748051104147894,
+      "fitted_partial_thd": 0.02777591267438933
+    },
+    {
+      "source_file": "Kettle_Clatronic_r3_MK2_20151017001633.flac",
+      "instance": "Clatronic_r3_MK2",
+      "frequency_hz": 49.99402630118748,
+      "fixed_50_partial_thd": 0.028165586633180077,
+      "fitted_partial_thd": 0.028158832933431556
+    },
+    {
+      "source_file": "Kettle_Clatronic_r3_MK2_20151017001642.flac",
+      "instance": "Clatronic_r3_MK2",
+      "frequency_hz": 49.981371965305115,
+      "fixed_50_partial_thd": 0.02866278742026951,
+      "fitted_partial_thd": 0.02880635154438531
+    },
+    {
+      "source_file": "Kettle_Clatronic_r3_MK2_20151017001651.flac",
+      "instance": "Clatronic_r3_MK2",
+      "frequency_hz": 49.97411515222882,
+      "fixed_50_partial_thd": 0.026869669906152225,
+      "fitted_partial_thd": 0.026780744885847814
+    },
+    {
+      "source_file": "Kettle_ClatronicWK3462_r7_MK1_20160506222437.flac",
+      "instance": "ClatronicWK3462_r7_MK1",
+      "frequency_hz": 49.99642949500484,
+      "fixed_50_partial_thd": 0.031634347327667484,
+      "fitted_partial_thd": 0.03164437706605499
+    },
+    {
+      "source_file": "Kettle_ClatronicWK3462_r7_MK1_20160506222444.flac",
+      "instance": "ClatronicWK3462_r7_MK1",
+      "frequency_hz": 49.99429132363941,
+      "fixed_50_partial_thd": 0.03150731602815742,
+      "fitted_partial_thd": 0.03148783608186881
+    },
+    {
+      "source_file": "Kettle_ClatronicWK3462_r7_MK1_20160506222451.flac",
+      "instance": "ClatronicWK3462_r7_MK1",
+      "frequency_hz": 49.99295824193844,
+      "fixed_50_partial_thd": 0.031228729556816888,
+      "fitted_partial_thd": 0.031160612712573435
+    },
+    {
+      "source_file": "Kettle_ClatronicWK3462_r7_MK1_20160506222458.flac",
+      "instance": "ClatronicWK3462_r7_MK1",
+      "frequency_hz": 49.97054182097713,
+      "fixed_50_partial_thd": 0.03135167409571774,
+      "fitted_partial_thd": 0.03146491535279501
+    },
+    {
+      "source_file": "Kettle_ClatronicWK3462_r7_MK1_20160506222505.flac",
+      "instance": "ClatronicWK3462_r7_MK1",
+      "frequency_hz": 49.94966977491324,
+      "fixed_50_partial_thd": 0.031534837529127654,
+      "fitted_partial_thd": 0.03164788376093983
+    },
+    {
+      "source_file": "Kettle_ClatronicWK3462_r7_MK1_20160506222512.flac",
+      "instance": "ClatronicWK3462_r7_MK1",
+      "frequency_hz": 49.960525571932536,
+      "fixed_50_partial_thd": 0.032066852613586876,
+      "fitted_partial_thd": 0.032156130913525406
+    },
+    {
+      "source_file": "Kettle_ClatronicWK3462_r7_MK1_20160506222520.flac",
+      "instance": "ClatronicWK3462_r7_MK1",
+      "frequency_hz": 49.96393476899637,
+      "fixed_50_partial_thd": 0.031841089139632586,
+      "fitted_partial_thd": 0.03186326478919197
+    },
+    {
+      "source_file": "Kettle_ClatronicWK3462_r7_MK1_20160506222527.flac",
+      "instance": "ClatronicWK3462_r7_MK1",
+      "frequency_hz": 49.96518730417091,
+      "fixed_50_partial_thd": 0.032406272837821576,
+      "fitted_partial_thd": 0.03248523226735571
+    },
+    {
+      "source_file": "Kettle_ClatronicWK3462_r7_MK1_20160506222534.flac",
+      "instance": "ClatronicWK3462_r7_MK1",
+      "frequency_hz": 49.96444025780197,
+      "fixed_50_partial_thd": 0.03246283608532098,
+      "fitted_partial_thd": 0.032763928697860614
+    },
+    {
+      "source_file": "Kettle_ClatronicWK3462_r7_MK1_20160506222543.flac",
+      "instance": "ClatronicWK3462_r7_MK1",
+      "frequency_hz": 49.975226851991714,
+      "fixed_50_partial_thd": 0.03243776393502892,
+      "fitted_partial_thd": 0.03250556291844367
+    },
+    {
+      "source_file": "Kettle_IdeenWelt_r1_MK2_20151214125743.flac",
+      "instance": "IdeenWelt_r1_MK2",
+      "frequency_hz": 50.01454663644292,
+      "fixed_50_partial_thd": 0.015388729642964276,
+      "fitted_partial_thd": 0.015392850136110787
+    },
+    {
+      "source_file": "Kettle_IdeenWelt_r1_MK2_20151214125751.flac",
+      "instance": "IdeenWelt_r1_MK2",
+      "frequency_hz": 50.01335395193329,
+      "fixed_50_partial_thd": 0.015390857711571528,
+      "fitted_partial_thd": 0.015336607611051378
+    },
+    {
+      "source_file": "Kettle_IdeenWelt_r1_MK2_20151214125800.flac",
+      "instance": "IdeenWelt_r1_MK2",
+      "frequency_hz": 50.01591484912621,
+      "fixed_50_partial_thd": 0.015105240819006568,
+      "fitted_partial_thd": 0.015095736951289294
+    },
+    {
+      "source_file": "Kettle_IdeenWelt_r1_MK2_20151214125808.flac",
+      "instance": "IdeenWelt_r1_MK2",
+      "frequency_hz": 50.00956445604286,
+      "fixed_50_partial_thd": 0.015226591684032564,
+      "fitted_partial_thd": 0.015332669106515847
+    },
+    {
+      "source_file": "Kettle_IdeenWelt_r1_MK2_20151214125816.flac",
+      "instance": "IdeenWelt_r1_MK2",
+      "frequency_hz": 50.011650305334314,
+      "fixed_50_partial_thd": 0.015230737176292532,
+      "fitted_partial_thd": 0.015184748158108058
+    },
+    {
+      "source_file": "Kettle_IdeenWelt_r1_MK2_20151214125826.flac",
+      "instance": "IdeenWelt_r1_MK2",
+      "frequency_hz": 50.02284754262821,
+      "fixed_50_partial_thd": 0.014971140229207768,
+      "fitted_partial_thd": 0.014891960342067372
+    },
+    {
+      "source_file": "Kettle_IdeenWelt_r1_MK2_20151214125836.flac",
+      "instance": "IdeenWelt_r1_MK2",
+      "frequency_hz": 50.02044576671305,
+      "fixed_50_partial_thd": 0.014919129200014203,
+      "fitted_partial_thd": 0.015092928910458011
+    },
+    {
+      "source_file": "Kettle_IdeenWelt_r1_MK2_20151214125845.flac",
+      "instance": "IdeenWelt_r1_MK2",
+      "frequency_hz": 50.013679264576034,
+      "fixed_50_partial_thd": 0.015110085311021796,
+      "fitted_partial_thd": 0.015069157356391034
+    },
+    {
+      "source_file": "Kettle_IdeenWelt_r1_MK2_20151214125854.flac",
+      "instance": "IdeenWelt_r1_MK2",
+      "frequency_hz": 50.01095638786484,
+      "fixed_50_partial_thd": 0.015157036681305787,
+      "fitted_partial_thd": 0.015108465589165636
+    },
+    {
+      "source_file": "Kettle_IdeenWelt_r1_MK2_20151214125903.flac",
+      "instance": "IdeenWelt_r1_MK2",
+      "frequency_hz": 50.01469170032562,
+      "fixed_50_partial_thd": 0.014962247345915012,
+      "fitted_partial_thd": 0.014908458390193361
+    },
+    {
+      "source_file": "Kettle_TCM_r6_MK1_20151229104155.flac",
+      "instance": "TCM_r6_MK1",
+      "frequency_hz": 50.022550821147846,
+      "fixed_50_partial_thd": 0.013144448158175183,
+      "fitted_partial_thd": 0.013281956642995994
+    },
+    {
+      "source_file": "Kettle_TCM_r6_MK1_20151229104205.flac",
+      "instance": "TCM_r6_MK1",
+      "frequency_hz": 50.02222898808312,
+      "fixed_50_partial_thd": 0.012895520181018874,
+      "fitted_partial_thd": 0.01295777671533427
+    },
+    {
+      "source_file": "Kettle_TCM_r6_MK1_20151229104215.flac",
+      "instance": "TCM_r6_MK1",
+      "frequency_hz": 50.016477423678296,
+      "fixed_50_partial_thd": 0.01373588105001267,
+      "fitted_partial_thd": 0.01368150729959212
+    },
+    {
+      "source_file": "Kettle_TCM_r6_MK1_20151229104225.flac",
+      "instance": "TCM_r6_MK1",
+      "frequency_hz": 50.01423066276113,
+      "fixed_50_partial_thd": 0.013778292150908722,
+      "fitted_partial_thd": 0.013862653144144999
+    },
+    {
+      "source_file": "Kettle_TCM_r6_MK1_20151229104234.flac",
+      "instance": "TCM_r6_MK1",
+      "frequency_hz": 50.01281966839306,
+      "fixed_50_partial_thd": 0.013693746958541794,
+      "fitted_partial_thd": 0.013710169429732206
+    },
+    {
+      "source_file": "Kettle_TCM_r6_MK1_20151229104245.flac",
+      "instance": "TCM_r6_MK1",
+      "frequency_hz": 50.01579876798412,
+      "fixed_50_partial_thd": 0.013862536920241362,
+      "fitted_partial_thd": 0.013792391977060128
+    },
+    {
+      "source_file": "Kettle_TCM_r6_MK1_20151229104254.flac",
+      "instance": "TCM_r6_MK1",
+      "frequency_hz": 50.010517062767875,
+      "fixed_50_partial_thd": 0.013390349281486658,
+      "fitted_partial_thd": 0.013373053551056592
+    },
+    {
+      "source_file": "Kettle_TCM_r6_MK1_20151229104303.flac",
+      "instance": "TCM_r6_MK1",
+      "frequency_hz": 50.01353576004487,
+      "fixed_50_partial_thd": 0.013844743802959351,
+      "fitted_partial_thd": 0.013934361630201442
+    },
+    {
+      "source_file": "Kettle_TCM_r6_MK1_20151229104310.flac",
+      "instance": "TCM_r6_MK1",
+      "frequency_hz": 50.019202489300746,
+      "fixed_50_partial_thd": 0.014509626588507287,
+      "fitted_partial_thd": 0.014490044708513002
+    },
+    {
+      "source_file": "Kettle_TCM_r6_MK1_20151229104317.flac",
+      "instance": "TCM_r6_MK1",
+      "frequency_hz": 50.019364783132794,
+      "fixed_50_partial_thd": 0.014372174152539087,
+      "fitted_partial_thd": 0.014297634105530655
+    },
+    {
+      "source_file": "Kettle_WIK9501_r9_MK2_20170513132440.flac",
+      "instance": "WIK9501_r9_MK2",
+      "frequency_hz": 50.03690731591439,
+      "fixed_50_partial_thd": 0.009873179926061348,
+      "fitted_partial_thd": 0.010190346822969452
+    },
+    {
+      "source_file": "Kettle_WIK9501_r9_MK2_20170513132448.flac",
+      "instance": "WIK9501_r9_MK2",
+      "frequency_hz": 50.026023520654284,
+      "fixed_50_partial_thd": 0.010186614850795361,
+      "fitted_partial_thd": 0.009986937476647991
+    },
+    {
+      "source_file": "Kettle_WIK9501_r9_MK2_20170513132611.flac",
+      "instance": "WIK9501_r9_MK2",
+      "frequency_hz": 50.02245046349792,
+      "fixed_50_partial_thd": 0.00913621947883813,
+      "fitted_partial_thd": 0.009063389744056483
+    },
+    {
+      "source_file": "Kettle_WIK9501_r9_MK2_20170513132618.flac",
+      "instance": "WIK9501_r9_MK2",
+      "frequency_hz": 50.02527480418901,
+      "fixed_50_partial_thd": 0.009976755880234039,
+      "fitted_partial_thd": 0.010185879149393414
+    },
+    {
+      "source_file": "Kettle_WIK9501_r9_MK2_20170513132626.flac",
+      "instance": "WIK9501_r9_MK2",
+      "frequency_hz": 50.025365607875756,
+      "fixed_50_partial_thd": 0.010160496375529432,
+      "fitted_partial_thd": 0.00994588932930032
+    },
+    {
+      "source_file": "Kettle_WIK9501_r9_MK2_20170513132635.flac",
+      "instance": "WIK9501_r9_MK2",
+      "frequency_hz": 50.02833019353566,
+      "fixed_50_partial_thd": 0.009530781676287136,
+      "fitted_partial_thd": 0.009678959888057717
+    },
+    {
+      "source_file": "Kettle_WIK9501_r9_MK2_20170513132643.flac",
+      "instance": "WIK9501_r9_MK2",
+      "frequency_hz": 50.02690512620472,
+      "fixed_50_partial_thd": 0.01122553205423304,
+      "fitted_partial_thd": 0.011091971379423752
+    },
+    {
+      "source_file": "Kettle_WIK9501_r9_MK2_20170513132722.flac",
+      "instance": "WIK9501_r9_MK2",
+      "frequency_hz": 50.03209554642262,
+      "fixed_50_partial_thd": 0.009946489053148187,
+      "fitted_partial_thd": 0.009738566909002004
+    },
+    {
+      "source_file": "Kettle_WIK9501_r9_MK2_20170513132734.flac",
+      "instance": "WIK9501_r9_MK2",
+      "frequency_hz": 50.029958103354126,
+      "fixed_50_partial_thd": 0.010009474744037194,
+      "fitted_partial_thd": 0.010283215758322457
+    },
+    {
+      "source_file": "Kettle_WIK9501_r9_MK2_20170513132745.flac",
+      "instance": "WIK9501_r9_MK2",
+      "frequency_hz": 50.02783946633811,
+      "fixed_50_partial_thd": 0.010653999352859609,
+      "fitted_partial_thd": 0.010715681186583573
+    },
+    {
+      "source_file": "Kettle_WKF-818B_r9_MK2_20170515232831.flac",
+      "instance": "WKF-818B_r9_MK2",
+      "frequency_hz": 49.984413494493566,
+      "fixed_50_partial_thd": 0.00940001773301929,
+      "fitted_partial_thd": 0.009503640977339184
+    },
+    {
+      "source_file": "Kettle_WKF-818B_r9_MK2_20170515232849.flac",
+      "instance": "WKF-818B_r9_MK2",
+      "frequency_hz": 50.010916945460046,
+      "fixed_50_partial_thd": 0.008849927601576282,
+      "fitted_partial_thd": 0.008678499182551477
+    },
+    {
+      "source_file": "Kettle_WKF-818B_r9_MK2_20170515232858.flac",
+      "instance": "WKF-818B_r9_MK2",
+      "frequency_hz": 50.01214487919125,
+      "fixed_50_partial_thd": 0.00910994832676979,
+      "fitted_partial_thd": 0.009159830528886439
+    },
+    {
+      "source_file": "Kettle_WKF-818B_r9_MK2_20170515232906.flac",
+      "instance": "WKF-818B_r9_MK2",
+      "frequency_hz": 50.01341695560432,
+      "fixed_50_partial_thd": 0.009291859361918857,
+      "fitted_partial_thd": 0.009335501359507474
+    },
+    {
+      "source_file": "Kettle_WKF-818B_r9_MK2_20170515232919.flac",
+      "instance": "WKF-818B_r9_MK2",
+      "frequency_hz": 50.028579068351505,
+      "fixed_50_partial_thd": 0.009934059615296592,
+      "fitted_partial_thd": 0.00946727596203766
+    },
+    {
+      "source_file": "Kettle_WKF-818B_r9_MK2_20170515232928.flac",
+      "instance": "WKF-818B_r9_MK2",
+      "frequency_hz": 50.017586611434226,
+      "fixed_50_partial_thd": 0.008959080611809873,
+      "fitted_partial_thd": 0.009012802083626764
+    },
+    {
+      "source_file": "Kettle_WKF-818B_r9_MK2_20170515232936.flac",
+      "instance": "WKF-818B_r9_MK2",
+      "frequency_hz": 50.0192267220905,
+      "fixed_50_partial_thd": 0.009203931053276345,
+      "fitted_partial_thd": 0.009351953501559322
+    },
+    {
+      "source_file": "Kettle_WKF-818B_r9_MK2_20170515232948.flac",
+      "instance": "WKF-818B_r9_MK2",
+      "frequency_hz": 50.03070466733762,
+      "fixed_50_partial_thd": 0.008953727513837613,
+      "fitted_partial_thd": 0.009076978689819461
+    },
+    {
+      "source_file": "Kettle_WKF-818B_r9_MK2_20170515233002.flac",
+      "instance": "WKF-818B_r9_MK2",
+      "frequency_hz": 50.0311975608086,
+      "fixed_50_partial_thd": 0.00932210947521407,
+      "fitted_partial_thd": 0.009375662522283138
+    },
+    {
+      "source_file": "Kettle_WKF-818B_r9_MK2_20170515233014.flac",
+      "instance": "WKF-818B_r9_MK2",
+      "frequency_hz": 50.01786767291721,
+      "fixed_50_partial_thd": 0.009303531356380013,
+      "fitted_partial_thd": 0.009418358198371782
+    }
+  ]
+}

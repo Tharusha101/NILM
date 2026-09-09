@@ -1,0 +1,470 @@
+recording_id,actual,predicted,correct
+1604,Air Conditioner,Incandescent Light Bulb,False
+1312,Laptop,Compact Fluorescent Lamp,False
+402,Air Conditioner,Air Conditioner,True
+1692,Laptop,Laptop,True
+138,Compact Fluorescent Lamp,Compact Fluorescent Lamp,True
+726,Compact Fluorescent Lamp,Compact Fluorescent Lamp,True
+430,Incandescent Light Bulb,Incandescent Light Bulb,True
+623,Incandescent Light Bulb,Incandescent Light Bulb,True
+1327,Vacuum,Vacuum,True
+1851,Laptop,Laptop,True
+1652,Fan,Fan,True
+1613,Air Conditioner,Air Conditioner,True
+1397,Microwave,Microwave,True
+710,Incandescent Light Bulb,Incandescent Light Bulb,True
+1496,Vacuum,Vacuum,True
+364,Fan,Fan,True
+1216,Fan,Fan,True
+1757,Vacuum,Vacuum,True
+39,Fridge,Fridge,True
+422,Hairdryer,Hairdryer,True
+443,Incandescent Light Bulb,Laptop,False
+1573,Microwave,Microwave,True
+187,Fridge,Hairdryer,False
+1626,Air Conditioner,Air Conditioner,True
+698,Compact Fluorescent Lamp,Compact Fluorescent Lamp,True
+1477,Fridge,Hairdryer,False
+1702,Microwave,Microwave,True
+813,Compact Fluorescent Lamp,Compact Fluorescent Lamp,True
+400,Microwave,Microwave,True
+1743,Washing Machine,Washing Machine,True
+227,Microwave,Microwave,True
+1841,Hair Iron,Hair Iron,True
+1124,Fan,Fan,True
+1053,Washing Machine,Microwave,False
+859,Laptop,Laptop,True
+612,Hairdryer,Hairdryer,True
+1793,Compact Fluorescent Lamp,Compact Fluorescent Lamp,True
+392,Laptop,Laptop,True
+614,Laptop,Laptop,True
+373,Air Conditioner,Air Conditioner,True
+1173,Heater,Heater,True
+1213,Fan,Fan,True
+1494,Vacuum,Vacuum,True
+862,Laptop,Laptop,True
+31,Microwave,Microwave,True
+565,Incandescent Light Bulb,Incandescent Light Bulb,True
+1403,Vacuum,Vacuum,True
+1638,Compact Fluorescent Lamp,Compact Fluorescent Lamp,True
+578,Hairdryer,Hairdryer,True
+1385,Laptop,Laptop,True
+767,Hairdryer,Hairdryer,True
+1868,Soldering Iron,Soldering Iron,True
+1658,Fan,Fan,True
+1323,Vacuum,Hairdryer,False
+636,Heater,Washing Machine,False
+1782,Fridge,Fridge,True
+1347,Fan,Fan,True
+765,Compact Fluorescent Lamp,Compact Fluorescent Lamp,True
+1393,Microwave,Microwave,True
+1686,Hairdryer,Hairdryer,True
+506,Washing Machine,Washing Machine,True
+1389,Laptop,Laptop,True
+1152,Heater,Heater,True
+236,Incandescent Light Bulb,Fan,False
+1620,Air Conditioner,Air Conditioner,True
+78,Compact Fluorescent Lamp,Compact Fluorescent Lamp,True
+1199,Washing Machine,Fan,False
+1667,Fridge,Washing Machine,False
+189,Hairdryer,Hairdryer,True
+655,Fan,Fan,True
+1596,Air Conditioner,Air Conditioner,True
+995,Hairdryer,Hairdryer,True
+1265,Washing Machine,Laptop,False
+906,Compact Fluorescent Lamp,Compact Fluorescent Lamp,True
+160,Fan,Fan,True
+1649,Fan,Fan,True
+590,Microwave,Microwave,True
+630,Hairdryer,Hairdryer,True
+1578,Microwave,Microwave,True
+935,Hairdryer,Hairdryer,True
+1346,Fan,Air Conditioner,False
+1392,Microwave,Microwave,True
+1537,Hairdryer,Hairdryer,True
+1798,Incandescent Light Bulb,Incandescent Light Bulb,True
+298,Fan,Fan,True
+1625,Air Conditioner,Air Conditioner,True
+1828,Air Conditioner,Air Conditioner,True
+936,Hairdryer,Hairdryer,True
+347,Fan,Fan,True
+603,Incandescent Light Bulb,Incandescent Light Bulb,True
+1083,Air Conditioner,Air Conditioner,True
+992,Fan,Fan,True
+532,Microwave,Microwave,True
+901,Laptop,Laptop,True
+64,Hairdryer,Hairdryer,True
+541,Incandescent Light Bulb,Incandescent Light Bulb,True
+1134,Hairdryer,Hairdryer,True
+11,Air Conditioner,Air Conditioner,True
+600,Incandescent Light Bulb,Incandescent Light Bulb,True
+658,Fridge,Air Conditioner,False
+1182,Microwave,Fan,False
+1076,Air Conditioner,Air Conditioner,True
+1268,Air Conditioner,Air Conditioner,True
+1005,Vacuum,Vacuum,True
+1853,Laptop,Laptop,True
+1242,Hairdryer,Hairdryer,True
+399,Microwave,Microwave,True
+557,Laptop,Laptop,True
+437,Microwave,Microwave,True
+882,Incandescent Light Bulb,Incandescent Light Bulb,True
+1278,Air Conditioner,Air Conditioner,True
+1510,Air Conditioner,Air Conditioner,True
+68,Laptop,Laptop,True
+141,Compact Fluorescent Lamp,Compact Fluorescent Lamp,True
+223,Laptop,Laptop,True
+748,Microwave,Microwave,True
+690,Heater,Heater,True
+1439,Compact Fluorescent Lamp,Compact Fluorescent Lamp,True
+838,Vacuum,Vacuum,True
+337,Laptop,Laptop,True
+477,Hairdryer,Hairdryer,True
+1789,Compact Fluorescent Lamp,Compact Fluorescent Lamp,True
+322,Incandescent Light Bulb,Incandescent Light Bulb,True
+1308,Laptop,Laptop,True
+25,Laptop,Laptop,True
+1215,Fan,Fan,True
+641,Laptop,Laptop,True
+1594,Air Conditioner,Air Conditioner,True
+1042,Microwave,Microwave,True
+1413,Washing Machine,Washing Machine,True
+134,Incandescent Light Bulb,Compact Fluorescent Lamp,False
+744,Laptop,Laptop,True
+1424,Air Conditioner,Air Conditioner,True
+1855,Soldering Iron,Soldering Iron,True
+860,Laptop,Laptop,True
+693,Vacuum,Vacuum,True
+889,Hairdryer,Hairdryer,True
+1563,Heater,Heater,True
+661,Hairdryer,Hairdryer,True
+473,Fan,Compact Fluorescent Lamp,False
+546,Fan,Fan,True
+1859,Soldering Iron,Soldering Iron,True
+1191,Microwave,Microwave,True
+663,Laptop,Laptop,True
+1666,Fridge,Fridge,True
+1012,Compact Fluorescent Lamp,Compact Fluorescent Lamp,True
+1805,Water kettle,Water kettle,True
+367,Laptop,Laptop,True
+1261,Vacuum,Vacuum,True
+485,Laptop,Laptop,True
+1374,Hairdryer,Fridge,False
+593,Microwave,Microwave,True
+313,Fridge,Incandescent Light Bulb,False
+811,Compact Fluorescent Lamp,Compact Fluorescent Lamp,True
+342,Microwave,Microwave,True
+881,Incandescent Light Bulb,Incandescent Light Bulb,True
+986,Incandescent Light Bulb,Incandescent Light Bulb,True
+512,Compact Fluorescent Lamp,Compact Fluorescent Lamp,True
+1286,Air Conditioner,Air Conditioner,True
+32,Air Conditioner,Air Conditioner,True
+358,Incandescent Light Bulb,Incandescent Light Bulb,True
+952,Hairdryer,Hairdryer,True
+961,Laptop,Laptop,True
+172,Laptop,Laptop,True
+1116,Fan,Fridge,False
+429,Incandescent Light Bulb,Incandescent Light Bulb,True
+1243,Hairdryer,Hairdryer,True
+1427,Air Conditioner,Air Conditioner,True
+1642,Fan,Fan,True
+465,Washing Machine,Washing Machine,True
+1693,Laptop,Laptop,True
+1362,Fridge,Fridge,True
+1138,Hairdryer,Hairdryer,True
+1790,Compact Fluorescent Lamp,Compact Fluorescent Lamp,True
+697,Vacuum,Vacuum,True
+1299,Heater,Heater,True
+1543,Hairdryer,Hairdryer,True
+1823,Fan,Fan,True
+987,Incandescent Light Bulb,Incandescent Light Bulb,True
+559,Microwave,Microwave,True
+1688,Hairdryer,Hairdryer,True
+1073,Air Conditioner,Air Conditioner,True
+1643,Fan,Fan,True
+391,Laptop,Laptop,True
+550,Hairdryer,Hairdryer,True
+1107,Compact Fluorescent Lamp,Compact Fluorescent Lamp,True
+118,Hairdryer,Hairdryer,True
+1052,Washing Machine,Washing Machine,True
+574,Hairdryer,Hairdryer,True
+609,Hairdryer,Hairdryer,True
+869,Compact Fluorescent Lamp,Compact Fluorescent Lamp,True
+1065,Air Conditioner,Air Conditioner,True
+447,Fan,Fan,True
+1244,Hairdryer,Hairdryer,True
+1049,Microwave,Microwave,True
+112,Fan,Fan,True
+395,Laptop,Laptop,True
+1046,Microwave,Microwave,True
+1874,Soldering Iron,Soldering Iron,True
+243,Laptop,Laptop,True
+691,Heater,Heater,True
+1189,Microwave,Fan,False
+1605,Air Conditioner,Incandescent Light Bulb,False
+1352,Fan,Fan,True
+314,Fridge,Soldering Iron,False
+306,Heater,Heater,True
+835,Compact Fluorescent Lamp,Compact Fluorescent Lamp,True
+1467,Fan,Air Conditioner,False
+1811,Water kettle,Water kettle,True
+1509,Air Conditioner,Air Conditioner,True
+1508,Air Conditioner,Air Conditioner,True
+80,Compact Fluorescent Lamp,Compact Fluorescent Lamp,True
+1784,Fridge,Fridge,True
+1203,Washing Machine,Washing Machine,True
+155,Compact Fluorescent Lamp,Compact Fluorescent Lamp,True
+1095,Air Conditioner,Air Conditioner,True
+790,Compact Fluorescent Lamp,Compact Fluorescent Lamp,True
+1637,Compact Fluorescent Lamp,Compact Fluorescent Lamp,True
+1463,Fan,Fan,True
+707,Compact Fluorescent Lamp,Compact Fluorescent Lamp,True
+30,Microwave,Microwave,True
+800,Laptop,Laptop,True
+1014,Compact Fluorescent Lamp,Compact Fluorescent Lamp,True
+339,Laptop,Laptop,True
+1774,Coffee maker,Coffee maker,True
+1493,Vacuum,Vacuum,True
+1735,Microwave,Microwave,True
+553,Laptop,Laptop,True
+1234,Hairdryer,Hairdryer,True
+1198,Washing Machine,Washing Machine,True
+760,Incandescent Light Bulb,Incandescent Light Bulb,True
+897,Hairdryer,Hairdryer,True
+695,Vacuum,Vacuum,True
+1368,Hairdryer,Hairdryer,True
+1353,Fan,Fan,True
+515,Compact Fluorescent Lamp,Compact Fluorescent Lamp,True
+258,Fan,Compact Fluorescent Lamp,False
+47,Vacuum,Vacuum,True
+66,Hairdryer,Hairdryer,True
+1380,Laptop,Laptop,True
+248,Microwave,Microwave,True
+540,Incandescent Light Bulb,Incandescent Light Bulb,True
+1609,Air Conditioner,Incandescent Light Bulb,False
+1119,Fan,Fan,True
+1569,Laptop,Fridge,False
+1331,Washing Machine,Washing Machine,True
+494,Incandescent Light Bulb,Incandescent Light Bulb,True
+455,Laptop,Laptop,True
+161,Fan,Fan,True
+560,Microwave,Microwave,True
+434,Fridge,Fridge,True
+1099,Incandescent Light Bulb,Incandescent Light Bulb,True
+1592,Air Conditioner,Air Conditioner,True
+170,Laptop,Laptop,True
+1608,Air Conditioner,Air Conditioner,True
+799,Laptop,Laptop,True
+527,Laptop,Laptop,True
+1577,Microwave,Microwave,True
+356,Air Conditioner,Air Conditioner,True
+776,Microwave,Microwave,True
+988,Incandescent Light Bulb,Incandescent Light Bulb,True
+1062,Air Conditioner,Air Conditioner,True
+6,Fridge,Fridge,True
+1048,Microwave,Microwave,True
+1709,Vacuum,Vacuum,True
+149,Air Conditioner,Air Conditioner,True
+719,Hairdryer,Hairdryer,True
+1773,Coffee maker,Coffee maker,True
+114,Fan,Fan,True
+33,Air Conditioner,Air Conditioner,True
+1481,Heater,Heater,True
+1111,Compact Fluorescent Lamp,Compact Fluorescent Lamp,True
+631,Hairdryer,Hairdryer,True
+1570,Laptop,Microwave,False
+1128,Fridge,Fridge,True
+1154,Heater,Heater,True
+1115,Fan,Fridge,False
+175,Washing Machine,Washing Machine,True
+638,Laptop,Laptop,True
+910,Compact Fluorescent Lamp,Compact Fluorescent Lamp,True
+1376,Hairdryer,Hairdryer,True
+890,Laptop,Laptop,True
+1856,Soldering Iron,Soldering Iron,True
+282,Incandescent Light Bulb,Incandescent Light Bulb,True
+95,Fridge,Fridge,True
+1622,Air Conditioner,Air Conditioner,True
+384,Compact Fluorescent Lamp,Compact Fluorescent Lamp,True
+194,Heater,Heater,True
+1228,Fridge,Fridge,True
+932,Compact Fluorescent Lamp,Compact Fluorescent Lamp,True
+492,Incandescent Light Bulb,Incandescent Light Bulb,True
+664,Laptop,Laptop,True
+1201,Washing Machine,Washing Machine,True
+1251,Microwave,Microwave,True
+1264,Washing Machine,Laptop,False
+963,Air Conditioner,Air Conditioner,True
+570,Compact Fluorescent Lamp,Compact Fluorescent Lamp,True
+717,Compact Fluorescent Lamp,Compact Fluorescent Lamp,True
+1325,Vacuum,Vacuum,True
+1444,Fan,Fan,True
+1781,Fridge,Fridge,True
+1498,Washing Machine,Washing Machine,True
+262,Hairdryer,Hairdryer,True
+1449,Fan,Fan,True
+388,Fan,Fan,True
+1147,Hairdryer,Hairdryer,True
+280,Incandescent Light Bulb,Incandescent Light Bulb,True
+17,Fridge,Microwave,False
+331,Heater,Heater,True
+1029,Incandescent Light Bulb,Incandescent Light Bulb,True
+656,Fan,Fan,True
+1298,Heater,Hairdryer,False
+348,Fan,Fan,True
+294,Microwave,Microwave,True
+1576,Microwave,Microwave,True
+152,Air Conditioner,Air Conditioner,True
+931,Compact Fluorescent Lamp,Compact Fluorescent Lamp,True
+1697,Microwave,Microwave,True
+865,Microwave,Microwave,True
+1799,Incandescent Light Bulb,Incandescent Light Bulb,True
+1078,Air Conditioner,Air Conditioner,True
+255,Compact Fluorescent Lamp,Compact Fluorescent Lamp,True
+670,Vacuum,Vacuum,True
+1567,Laptop,Laptop,True
+1145,Hairdryer,Hairdryer,True
+1165,Heater,Heater,True
+234,Incandescent Light Bulb,Incandescent Light Bulb,True
+1279,Air Conditioner,Air Conditioner,True
+261,Fan,Hairdryer,False
+925,Vacuum,Vacuum,True
+65,Hairdryer,Hairdryer,True
+1721,Fridge,Fridge,True
+1462,Fan,Fan,True
+1238,Hairdryer,Vacuum,False
+71,Washing Machine,Washing Machine,True
+671,Compact Fluorescent Lamp,Compact Fluorescent Lamp,True
+1294,Fridge,Fridge,True
+739,Hairdryer,Hairdryer,True
+1158,Heater,Heater,True
+489,Air Conditioner,Air Conditioner,True
+319,Microwave,Microwave,True
+1120,Fan,Fan,True
+884,Fridge,Fridge,True
+1301,Heater,Heater,True
+837,Compact Fluorescent Lamp,Compact Fluorescent Lamp,True
+253,Compact Fluorescent Lamp,Compact Fluorescent Lamp,True
+147,Hairdryer,Hairdryer,True
+1022,Laptop,Laptop,True
+979,Laptop,Laptop,True
+385,Compact Fluorescent Lamp,Compact Fluorescent Lamp,True
+1761,Vacuum,Vacuum,True
+1132,Hairdryer,Hairdryer,True
+1176,Heater,Heater,True
+182,Compact Fluorescent Lamp,Compact Fluorescent Lamp,True
+1184,Microwave,Fan,False
+517,Compact Fluorescent Lamp,Compact Fluorescent Lamp,True
+1751,Fridge,Fridge,True
+619,Microwave,Air Conditioner,False
+1531,Compact Fluorescent Lamp,Compact Fluorescent Lamp,True
+224,Laptop,Laptop,True
+922,Laptop,Laptop,True
+856,Hairdryer,Hairdryer,True
+1364,Fridge,Fridge,True
+1157,Heater,Heater,True
+1395,Microwave,Microwave,True
+642,Laptop,Laptop,True
+1676,Hairdryer,Hairdryer,True
+1718,Compact Fluorescent Lamp,Compact Fluorescent Lamp,True
+564,Incandescent Light Bulb,Incandescent Light Bulb,True
+757,Incandescent Light Bulb,Incandescent Light Bulb,True
+444,Incandescent Light Bulb,Incandescent Light Bulb,True
+1684,Hairdryer,Hairdryer,True
+231,Microwave,Microwave,True
+1489,Microwave,Microwave,True
+1464,Fan,Fan,True
+55,Compact Fluorescent Lamp,Compact Fluorescent Lamp,True
+1818,Fan,Fan,True
+594,Washing Machine,Washing Machine,True
+1254,Microwave,Microwave,True
+310,Laptop,Laptop,True
+672,Compact Fluorescent Lamp,Compact Fluorescent Lamp,True
+836,Compact Fluorescent Lamp,Compact Fluorescent Lamp,True
+35,Compact Fluorescent Lamp,Compact Fluorescent Lamp,True
+381,Incandescent Light Bulb,Incandescent Light Bulb,True
+415,Fan,Fan,True
+817,Compact Fluorescent Lamp,Compact Fluorescent Lamp,True
+57,Fan,Fan,True
+453,Laptop,Laptop,True
+1843,Hair Iron,Hair Iron,True
+1616,Air Conditioner,Air Conditioner,True
+1412,Washing Machine,Washing Machine,True
+37,Compact Fluorescent Lamp,Compact Fluorescent Lamp,True
+1532,Fridge,Laptop,False
+1209,Compact Fluorescent Lamp,Compact Fluorescent Lamp,True
+1123,Fan,Fan,True
+460,Microwave,Microwave,True
+1313,Microwave,Microwave,True
+1008,Vacuum,Vacuum,True
+452,Laptop,Laptop,True
+1432,Air Conditioner,Air Conditioner,True
+549,Hairdryer,Hairdryer,True
+678,Fan,Fan,True
+1044,Microwave,Microwave,True
+389,Fan,Fan,True
+681,Fridge,Fridge,True
+140,Compact Fluorescent Lamp,Compact Fluorescent Lamp,True
+207,Compact Fluorescent Lamp,Compact Fluorescent Lamp,True
+1550,Hairdryer,Air Conditioner,False
+943,Air Conditioner,Air Conditioner,True
+1017,Hairdryer,Hairdryer,True
+610,Hairdryer,Hairdryer,True
+1229,Fridge,Fridge,True
+1296,Fridge,Fridge,True
+442,Incandescent Light Bulb,Incandescent Light Bulb,True
+1526,Incandescent Light Bulb,Incandescent Light Bulb,True
+633,Heater,Fridge,False
+85,Compact Fluorescent Lamp,Compact Fluorescent Lamp,True
+1333,Incandescent Light Bulb,Incandescent Light Bulb,True
+1087,Air Conditioner,Fan,False
+913,Hairdryer,Hairdryer,True
+1699,Microwave,Incandescent Light Bulb,False
+379,Incandescent Light Bulb,Air Conditioner,False
+1538,Hairdryer,Hairdryer,True
+1074,Air Conditioner,Air Conditioner,True
+1487,Microwave,Microwave,True
+591,Microwave,Microwave,True
+1248,Microwave,Microwave,True
+849,Fan,Fan,True
+56,Fan,Fan,True
+1834,Air Conditioner,Air Conditioner,True
+257,Fan,Fan,True
+792,Hairdryer,Hairdryer,True
+721,Laptop,Laptop,True
+1591,Air Conditioner,Fridge,False
+265,Hairdryer,Hairdryer,True
+796,Hairdryer,Hairdryer,True
+1505,Air Conditioner,Air Conditioner,True
+1175,Heater,Heater,True
+283,Fan,Fan,True
+771,Hairdryer,Hairdryer,True
+60,Fan,Fan,True
+1771,Coffee maker,Coffee maker,True
+514,Compact Fluorescent Lamp,Compact Fluorescent Lamp,True
+1136,Hairdryer,Hairdryer,True
+90,Fan,Fan,True
+1149,Hairdryer,Hairdryer,True
+1332,Washing Machine,Washing Machine,True
+1442,Compact Fluorescent Lamp,Compact Fluorescent Lamp,True
+1682,Hairdryer,Hairdryer,True
+855,Hairdryer,Hairdryer,True
+1028,Incandescent Light Bulb,Incandescent Light Bulb,True
+333,Heater,Heater,True
+516,Compact Fluorescent Lamp,Compact Fluorescent Lamp,True
+1069,Air Conditioner,Air Conditioner,True
+713,Compact Fluorescent Lamp,Compact Fluorescent Lamp,True
+797,Laptop,Laptop,True
+1272,Air Conditioner,Air Conditioner,True
+810,Compact Fluorescent Lamp,Compact Fluorescent Lamp,True
+668,Vacuum,Vacuum,True
+345,Air Conditioner,Washing Machine,False
+877,Microwave,Microwave,True
+327,Fan,Fan,True
+26,Laptop,Laptop,True
+965,Air Conditioner,Air Conditioner,True
+1110,Compact Fluorescent Lamp,Compact Fluorescent Lamp,True
+328,Fan,Fan,True
+1804,Incandescent Light Bulb,Incandescent Light Bulb,True
+997,Hairdryer,Hairdryer,True
+219,Hairdryer,Hairdryer,True
