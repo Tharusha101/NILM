@@ -1,0 +1,161 @@
+{
+  "features": [
+    "steady_rms_a",
+    "steady_peak_a",
+    "crest_factor",
+    "h1_peak_a",
+    "h3_ratio",
+    "h5_ratio",
+    "h7_ratio",
+    "thd_h3_h5_h7"
+  ],
+  "classes": [
+    "HairDryer",
+    "Iron",
+    "Kettle",
+    "LEDLight",
+    "Mixer",
+    "PowerSupply",
+    "Toaster",
+    "VacuumCleaner",
+    "WaterHeater"
+  ],
+  "selected_spec": {
+    "kind": "extra",
+    "trees": 64,
+    "depth": 8,
+    "leaf": 1,
+    "max_features": 1.0,
+    "features": "base"
+  },
+  "development_rows": 339,
+  "old_holdout_rows": 80,
+  "grouped_cv_baseline": {
+    "spec": {
+      "kind": "extra",
+      "trees": 16,
+      "depth": 10,
+      "leaf": 2,
+      "max_features": "sqrt",
+      "features": "base"
+    },
+    "folds": [
+      {
+        "macro_f1": 0.38352157102157103,
+        "accuracy": 0.4125
+      },
+      {
+        "macro_f1": 0.5747755331088664,
+        "accuracy": 0.6144578313253012
+      },
+      {
+        "macro_f1": 0.5899531715623669,
+        "accuracy": 0.6625
+      }
+    ],
+    "mean_macro_f1": 0.5160834252309349,
+    "mean_accuracy": 0.563152610441767
+  },
+  "grouped_cv_selected": {
+    "spec": {
+      "kind": "extra",
+      "trees": 64,
+      "depth": 8,
+      "leaf": 1,
+      "max_features": 1.0,
+      "features": "base"
+    },
+    "folds": [
+      {
+        "macro_f1": 0.37280669373692626,
+        "accuracy": 0.3875
+      },
+      {
+        "macro_f1": 0.755331088664422,
+        "accuracy": 0.7349397590361446
+      },
+      {
+        "macro_f1": 0.7222222222222222,
+        "accuracy": 0.725
+      }
+    ],
+    "mean_macro_f1": 0.6167866682078569,
+    "mean_accuracy": 0.6158132530120483
+  },
+  "old_holdout_accuracy": 0.475,
+  "old_holdout_macro_f1": 0.39171683999270207,
+  "accepted": 32,
+  "accepted_correct": 26,
+  "unknown": 48,
+  "classification_report": {
+    "HairDryer": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1-score": 0.0,
+      "support": 9.0
+    },
+    "Iron": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1-score": 0.0,
+      "support": 10.0
+    },
+    "Kettle": {
+      "precision": 0.45,
+      "recall": 1.0,
+      "f1-score": 0.6206896551724138,
+      "support": 9.0
+    },
+    "LEDLight": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1-score": 0.0,
+      "support": 4.0
+    },
+    "Mixer": {
+      "precision": 0.7142857142857143,
+      "recall": 1.0,
+      "f1-score": 0.8333333333333334,
+      "support": 10.0
+    },
+    "PowerSupply": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 8.0
+    },
+    "Toaster": {
+      "precision": 0.05555555555555555,
+      "recall": 0.1,
+      "f1-score": 0.07142857142857142,
+      "support": 10.0
+    },
+    "VacuumCleaner": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 10.0
+    },
+    "WaterHeater": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1-score": 0.0,
+      "support": 10.0
+    },
+    "accuracy": 0.475,
+    "macro avg": {
+      "precision": 0.3577601410934744,
+      "recall": 0.4555555555555555,
+      "f1-score": 0.39171683999270207,
+      "support": 80.0
+    },
+    "weighted avg": {
+      "precision": 0.37185515873015873,
+      "recall": 0.475,
+      "f1-score": 0.40792282430213467,
+      "support": 80.0
+    }
+  },
+  "model_sha256": "e045683d9535068a16eba1ea15005fdf30091b8cda9bc87e7df5c90d2529dadf",
+  "caveat": "Old holdout already inspected; descriptive comparison only. CV used for selection is not an unbiased final estimate. No fresh independent test or hardware test."
+}

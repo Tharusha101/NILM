@@ -1,0 +1,355 @@
+{
+  "seed": 20260917,
+  "source_recordings": 1339,
+  "usable_recordings": 781,
+  "included_recordings": 419,
+  "classes": [
+    "HairDryer",
+    "Iron",
+    "Kettle",
+    "LEDLight",
+    "Mixer",
+    "PowerSupply",
+    "Toaster",
+    "VacuumCleaner",
+    "WaterHeater"
+  ],
+  "features": [
+    "steady_rms_a",
+    "steady_peak_a",
+    "crest_factor",
+    "h1_peak_a",
+    "h3_ratio",
+    "h5_ratio",
+    "h7_ratio",
+    "thd_h3_h5_h7"
+  ],
+  "split_counts": {
+    "train": 260,
+    "validation": 79,
+    "test": 80
+  },
+  "split_groups": {
+    "train": [
+      "HairDryer_BaBylissPro",
+      "HairDryer_BraunSatinHair",
+      "HairDryer_PhilipsSalonDryTravel",
+      "HairDryer_RemingtonD5000",
+      "HairDryer_Valera54206",
+      "Iron_AFK1800W",
+      "Iron_Philips-GC1990",
+      "Iron_PhilipsFeatherLight",
+      "Kettle_1800W",
+      "Kettle_2000W",
+      "Kettle_AlaskaWK2209N",
+      "Kettle_ClatronicWK3462",
+      "Kettle_TCM",
+      "Kettle_WIK9501",
+      "Kettle_WKF-818B",
+      "LEDLight_MH300",
+      "Mixer_IdeenWelt-500W",
+      "Mixer_KenwoodCH580W",
+      "PowerSupply_BaseTechBT305",
+      "PowerSupply_UHS401-1",
+      "Toaster_Electrolux",
+      "Toaster_PhilipsHD2567",
+      "Toaster_Powertec-900W",
+      "VacuumCleaner_Nilfisk",
+      "VacuumCleaner_Siemens2500W",
+      "WaterHeater_AustriaEmailKRU052-A",
+      "WaterHeater_StiebelEltronSNU5S"
+    ],
+    "validation": [
+      "HairDryer_Tedi",
+      "Iron_PanasonicNIB36TS",
+      "Kettle_IdeenWelt",
+      "LEDLight_FL0301M",
+      "Mixer_OK-200W",
+      "PowerSupply_HaoxinRXN3010d",
+      "Toaster_TeamKalorik",
+      "VacuumCleaner_Maximus",
+      "WaterHeater_StiebelEltronSN10S"
+    ],
+    "test": [
+      "HairDryer_RemingtonD3090",
+      "Iron_Clatronic1200W",
+      "Kettle_Clatronic",
+      "LEDLight_EcoBay",
+      "Mixer_VEB-rg5",
+      "PowerSupply_AlincoDM340MV",
+      "Toaster_750W",
+      "VacuumCleaner_Vento",
+      "WaterHeater_Daalderop"
+    ]
+  },
+  "excluded_class_groups": {
+    "AirPump": 1,
+    "BenchGrinder": 1,
+    "Charger": 1,
+    "CoffeeMachine": 2,
+    "DeepFryer": 1,
+    "DesktopPC": 1,
+    "Desoldering": 1,
+    "DrillingMachine": 2,
+    "Fan": 2,
+    "FanHeater": 1,
+    "FlatIron": 2,
+    "GuitarAmp": 1,
+    "HIFI": 1,
+    "HalogenFluter": 1,
+    "Heater": 1,
+    "JigSaw": 1,
+    "JuiceMaker": 1,
+    "KitchenHood": 1,
+    "Laptop": 1,
+    "LaserPrinter": 1,
+    "LightBulb": 1,
+    "Microwave": 2,
+    "MultiTool": 1,
+    "RiceCooker": 2,
+    "SandwichMaker": 1,
+    "SewingMachine": 1,
+    "ShoeWarmer": 1,
+    "Shredder": 2,
+    "SolderingIron": 1,
+    "Stove": 1,
+    "TV": 1,
+    "Treadmill": 1,
+    "WashingMachine": 1,
+    "WaterPump": 1
+  },
+  "selection": "Highest validation macro F1; test used once after selection; exported model not refit on test",
+  "trials": [
+    {
+      "trees": 16,
+      "max_depth": 6,
+      "validation_macro_f1": 0.4393734920050709
+    },
+    {
+      "trees": 16,
+      "max_depth": 10,
+      "validation_macro_f1": 0.5382137990833643
+    },
+    {
+      "trees": 32,
+      "max_depth": 6,
+      "validation_macro_f1": 0.43475572047000616
+    },
+    {
+      "trees": 32,
+      "max_depth": 10,
+      "validation_macro_f1": 0.5000180375180375
+    }
+  ],
+  "selected_parameters": {
+    "bootstrap": false,
+    "ccp_alpha": 0.0,
+    "class_weight": "balanced",
+    "criterion": "gini",
+    "max_depth": 10,
+    "max_features": "sqrt",
+    "max_leaf_nodes": null,
+    "max_samples": null,
+    "min_impurity_decrease": 0.0,
+    "min_samples_leaf": 2,
+    "min_samples_split": 2,
+    "min_weight_fraction_leaf": 0.0,
+    "monotonic_cst": null,
+    "n_estimators": 16,
+    "n_jobs": 1,
+    "oob_score": false,
+    "random_state": 20260917,
+    "verbose": 0,
+    "warm_start": false
+  },
+  "test_accuracy": 0.4625,
+  "test_balanced_accuracy": 0.4444444444444444,
+  "test_macro_f1": 0.3326923076923077,
+  "classification_report": {
+    "HairDryer": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1-score": 0.0,
+      "support": 9.0
+    },
+    "Iron": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1-score": 0.0,
+      "support": 10.0
+    },
+    "Kettle": {
+      "precision": 0.42857142857142855,
+      "recall": 1.0,
+      "f1-score": 0.6,
+      "support": 9.0
+    },
+    "LEDLight": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1-score": 0.0,
+      "support": 4.0
+    },
+    "Mixer": {
+      "precision": 0.45454545454545453,
+      "recall": 1.0,
+      "f1-score": 0.625,
+      "support": 10.0
+    },
+    "PowerSupply": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 8.0
+    },
+    "Toaster": {
+      "precision": 0.625,
+      "recall": 1.0,
+      "f1-score": 0.7692307692307693,
+      "support": 10.0
+    },
+    "VacuumCleaner": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1-score": 0.0,
+      "support": 10.0
+    },
+    "WaterHeater": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1-score": 0.0,
+      "support": 10.0
+    },
+    "accuracy": 0.4625,
+    "macro avg": {
+      "precision": 0.27867965367965364,
+      "recall": 0.4444444444444444,
+      "f1-score": 0.3326923076923077,
+      "support": 80.0
+    },
+    "weighted avg": {
+      "precision": 0.28315746753246757,
+      "recall": 0.4625,
+      "f1-score": 0.3417788461538461,
+      "support": 80.0
+    }
+  },
+  "confusion_matrix": [
+    [
+      0,
+      0,
+      2,
+      0,
+      0,
+      0,
+      0,
+      0,
+      7
+    ],
+    [
+      6,
+      0,
+      0,
+      0,
+      0,
+      0,
+      4,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      9,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      4,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      10,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      8,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      10,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      2,
+      0,
+      8,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      8,
+      0,
+      0,
+      0,
+      2,
+      0,
+      0
+    ]
+  ],
+  "test_accepted_count": 30,
+  "test_rejected_count": 50,
+  "test_accepted_accuracy": 0.9333333333333333,
+  "limitations": [
+    "Groups are filename appliance-model proxies, not independently verified physical-device IDs",
+    "Only isolated 50 Hz ON events above logger threshold; no mixed loads or OFF accuracy",
+    "Scores and rejection thresholds are uncalibrated; unseen-class rejection unvalidated",
+    "Native feature arithmetic shared; analog front end, onset alignment and local accuracy unverified"
+  ],
+  "model_sha256": "b34c8fde3c8fbf65e634ca7e2ef46a421a88a0963141882b3a038f1da3d215fc",
+  "export": {
+    "internal_nodes": 587,
+    "leaves": 603,
+    "approximate_model_array_bytes": 52872,
+    "header_sha256": "ede5297a7665aa0e122d806d5fe7f17a45a5578aa803745e255067e71e12d6bb",
+    "native_parity_vectors": 1319
+  }
+}

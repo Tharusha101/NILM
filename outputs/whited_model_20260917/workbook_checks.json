@@ -1,0 +1,22 @@
+[
+  {
+    "sheet": "TrainingData",
+    "rows": 419,
+    "columns": 22
+  },
+  {
+    "sheet": "AllRecordings",
+    "rows": 1339,
+    "columns": 21
+  },
+  {
+    "sheet": "Predictions",
+    "rows": 419,
+    "columns": 9
+  },
+  {
+    "sheet": "KettleSummary",
+    "rows": 89,
+    "columns": 27
+  }
+]

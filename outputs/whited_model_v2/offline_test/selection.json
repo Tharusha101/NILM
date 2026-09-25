@@ -1,0 +1,274 @@
+{
+  "trials": [
+    {
+      "spec": {
+        "kind": "extra",
+        "trees": 16,
+        "depth": 10,
+        "leaf": 2,
+        "max_features": "sqrt",
+        "features": "base"
+      },
+      "folds": [
+        {
+          "macro_f1": 0.38352157102157103,
+          "accuracy": 0.4125
+        },
+        {
+          "macro_f1": 0.5747755331088664,
+          "accuracy": 0.6144578313253012
+        },
+        {
+          "macro_f1": 0.5899531715623669,
+          "accuracy": 0.6625
+        }
+      ],
+      "mean_macro_f1": 0.5160834252309349,
+      "mean_accuracy": 0.563152610441767
+    },
+    {
+      "spec": {
+        "kind": "extra",
+        "trees": 64,
+        "depth": 8,
+        "leaf": 1,
+        "max_features": 1.0,
+        "features": "base"
+      },
+      "folds": [
+        {
+          "macro_f1": 0.37280669373692626,
+          "accuracy": 0.3875
+        },
+        {
+          "macro_f1": 0.755331088664422,
+          "accuracy": 0.7349397590361446
+        },
+        {
+          "macro_f1": 0.7222222222222222,
+          "accuracy": 0.725
+        }
+      ],
+      "mean_macro_f1": 0.6167866682078569,
+      "mean_accuracy": 0.6158132530120483
+    },
+    {
+      "spec": {
+        "kind": "extra",
+        "trees": 64,
+        "depth": 14,
+        "leaf": 1,
+        "max_features": 1.0,
+        "features": "base"
+      },
+      "folds": [
+        {
+          "macro_f1": 0.3431784921146623,
+          "accuracy": 0.4125
+        },
+        {
+          "macro_f1": 0.7185185185185186,
+          "accuracy": 0.6987951807228916
+        },
+        {
+          "macro_f1": 0.7001513248977751,
+          "accuracy": 0.6875
+        }
+      ],
+      "mean_macro_f1": 0.5872827785103186,
+      "mean_accuracy": 0.5995983935742971
+    },
+    {
+      "spec": {
+        "kind": "extra",
+        "trees": 64,
+        "depth": 8,
+        "leaf": 1,
+        "max_features": 1.0,
+        "features": "extended"
+      },
+      "folds": [
+        {
+          "macro_f1": 0.3709150326797385,
+          "accuracy": 0.4625
+        },
+        {
+          "macro_f1": 0.5683698981753902,
+          "accuracy": 0.6385542168674698
+        },
+        {
+          "macro_f1": 0.45293148880105405,
+          "accuracy": 0.4375
+        }
+      ],
+      "mean_macro_f1": 0.46407213988539425,
+      "mean_accuracy": 0.5128514056224899
+    },
+    {
+      "spec": {
+        "kind": "extra",
+        "trees": 64,
+        "depth": 14,
+        "leaf": 1,
+        "max_features": 1.0,
+        "features": "extended"
+      },
+      "folds": [
+        {
+          "macro_f1": 0.38256268691051293,
+          "accuracy": 0.4625
+        },
+        {
+          "macro_f1": 0.5439376698451108,
+          "accuracy": 0.6144578313253012
+        },
+        {
+          "macro_f1": 0.45308286484757077,
+          "accuracy": 0.4375
+        }
+      ],
+      "mean_macro_f1": 0.45986107386773156,
+      "mean_accuracy": 0.5048192771084338
+    },
+    {
+      "spec": {
+        "kind": "forest",
+        "trees": 64,
+        "depth": 8,
+        "leaf": 1,
+        "max_features": 1.0,
+        "features": "base"
+      },
+      "folds": [
+        {
+          "macro_f1": 0.21659349318923787,
+          "accuracy": 0.2875
+        },
+        {
+          "macro_f1": 0.4519626464070908,
+          "accuracy": 0.43373493975903615
+        },
+        {
+          "macro_f1": 0.6058201058201058,
+          "accuracy": 0.6875
+        }
+      ],
+      "mean_macro_f1": 0.42479208180547817,
+      "mean_accuracy": 0.469578313253012
+    },
+    {
+      "spec": {
+        "kind": "forest",
+        "trees": 64,
+        "depth": 14,
+        "leaf": 1,
+        "max_features": 1.0,
+        "features": "base"
+      },
+      "folds": [
+        {
+          "macro_f1": 0.327704604300349,
+          "accuracy": 0.4125
+        },
+        {
+          "macro_f1": 0.45766065210509654,
+          "accuracy": 0.4457831325301205
+        },
+        {
+          "macro_f1": 0.6021164021164022,
+          "accuracy": 0.6875
+        }
+      ],
+      "mean_macro_f1": 0.4624938861739492,
+      "mean_accuracy": 0.5152610441767068
+    },
+    {
+      "spec": {
+        "kind": "forest",
+        "trees": 64,
+        "depth": 8,
+        "leaf": 1,
+        "max_features": 1.0,
+        "features": "extended"
+      },
+      "folds": [
+        {
+          "macro_f1": 0.4059792228950101,
+          "accuracy": 0.55
+        },
+        {
+          "macro_f1": 0.7423482949798739,
+          "accuracy": 0.7831325301204819
+        },
+        {
+          "macro_f1": 0.4581699346405228,
+          "accuracy": 0.475
+        }
+      ],
+      "mean_macro_f1": 0.5354991508384689,
+      "mean_accuracy": 0.6027108433734939
+    },
+    {
+      "spec": {
+        "kind": "forest",
+        "trees": 64,
+        "depth": 14,
+        "leaf": 1,
+        "max_features": 1.0,
+        "features": "extended"
+      },
+      "folds": [
+        {
+          "macro_f1": 0.3062212499818611,
+          "accuracy": 0.45
+        },
+        {
+          "macro_f1": 0.665555738876973,
+          "accuracy": 0.7349397590361446
+        },
+        {
+          "macro_f1": 0.4581699346405228,
+          "accuracy": 0.475
+        }
+      ],
+      "mean_macro_f1": 0.47664897449978566,
+      "mean_accuracy": 0.5533132530120483
+    }
+  ],
+  "selected": 1,
+  "heldout_groups": [
+    [
+      "HairDryer_Tedi",
+      "Iron_PanasonicNIB36TS",
+      "Kettle_IdeenWelt",
+      "LEDLight_MH300",
+      "Mixer_OK-200W",
+      "PowerSupply_BaseTechBT305",
+      "Toaster_Electrolux",
+      "VacuumCleaner_Maximus",
+      "WaterHeater_AustriaEmailKRU052-A"
+    ],
+    [
+      "HairDryer_BraunSatinHair",
+      "Iron_Philips-GC1990",
+      "Kettle_TCM",
+      "LEDLight_FL0301M",
+      "Mixer_IdeenWelt-500W",
+      "PowerSupply_UHS401-1",
+      "Toaster_TeamKalorik",
+      "VacuumCleaner_Nilfisk",
+      "WaterHeater_StiebelEltronSN10S"
+    ],
+    [
+      "HairDryer_BaBylissPro",
+      "Iron_AFK1800W",
+      "Kettle_WIK9501",
+      "LEDLight_MH300",
+      "Mixer_KenwoodCH580W",
+      "PowerSupply_HaoxinRXN3010d",
+      "Toaster_Powertec-900W",
+      "VacuumCleaner_Siemens2500W",
+      "WaterHeater_StiebelEltronSNU5S"
+    ]
+  ]
+}

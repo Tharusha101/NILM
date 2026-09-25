@@ -21,3 +21,12 @@ htmlcov/
 *.key
 Thumbs.db
 .DS_Store
+
+# Raw public datasets (multi-GB; download scripts and manifests are tracked instead)
+datasets_pulic/
+
+# Compiled host tools and regenerated test data
+*.exe
+firmware/nilm_monitor/tests/mix.bin
+firmware/nilm_monitor/tests/mix_cases.csv
+*.inspect.ndjson

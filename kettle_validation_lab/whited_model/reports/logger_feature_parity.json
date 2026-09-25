@@ -1,0 +1,7 @@
+{
+  "waveforms": 200,
+  "features_per_waveform": 8,
+  "maximum_absolute_difference": 0.0,
+  "frequency_estimates_equal": true,
+  "scope": "Actual supplied logger math vs feature_core; same current samples on host, not analog/detector equivalence"
+}
