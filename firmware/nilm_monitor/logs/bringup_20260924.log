@@ -1,0 +1,17 @@
+# recording started 2026-09-24T12:33:40 port=COM12
+2026-09-24T12:33:44.436 {"type":"boot","dev":"nilm-01","t_ms":3842,"fw":"nilm-monitor-0.1","model":"whited-v3-1d26fa3e641f","self_test":"pass","adc_mid":2059.58,"adc_range":[1926,2191],"boot_current_a":0.386,"amps_per_volt":13.1800,"mains_v_nominal":230,"fs_hz":4000,"classes":["HairDryer","Heater","LEDLight","Mixer","PowerSupply","VacuumCleaner"]}
+2026-09-24T12:33:44.436 # MODEL_SELF_TEST=PASS
+2026-09-24T12:33:44.436 # note: current flowing at boot; tracked as an unknown device
+2026-09-24T12:33:44.436 # monitoring started
+2026-09-24T12:33:44.436 # time set
+2026-09-24T12:33:44.639 # time set
+2026-09-24T12:33:54.372 {"type":"status","dev":"nilm-01","t_ms":13844,"ts":1790233434.309,"total_a":0.404,"now_a":0.394,"max_cycle_a":0.504,"est_power_va":93,"tracked_a":0.386,"sample_rate_hz":4000.2,"clipped":0,"late":0,"running":[{"device_id":1,"label":"unknown_at_boot","confident":false,"current_a":0.386,"on_for_s":10,"energy_vah":0.2466}]}
+2026-09-24T12:34:04.500 {"type":"status","dev":"nilm-01","t_ms":23844,"ts":1790233444.309,"total_a":0.401,"now_a":0.394,"max_cycle_a":0.486,"est_power_va":92,"tracked_a":0.386,"sample_rate_hz":4000.0,"clipped":0,"late":0,"running":[{"device_id":1,"label":"unknown_at_boot","confident":false,"current_a":0.386,"on_for_s":20,"energy_vah":0.4931}]}
+# recording ended 2026-09-24T12:34:05
+# recording started 2026-09-24T12:46:47 port=COM12
+2026-09-24T12:46:51.017 {"type":"boot","dev":"nilm-01","t_ms":3841,"fw":"nilm-monitor-0.1","model":"whited-v3-1d26fa3e641f","self_test":"pass","adc_mid":2059.60,"adc_range":[2058,2061],"boot_current_a":0.007,"amps_per_volt":13.1800,"mains_v_nominal":230,"fs_hz":4000,"classes":["HairDryer","Heater","LEDLight","Mixer","PowerSupply","VacuumCleaner"]}
+2026-09-24T12:46:51.017 # MODEL_SELF_TEST=PASS
+2026-09-24T12:46:51.017 # monitoring started
+2026-09-24T12:46:51.017 # time set
+2026-09-24T12:46:51.221 # time set
+2026-09-24T12:47:00.950 {"type":"status","dev":"nilm-01","t_ms":13843,"ts":1790234220.877,"total_a":0.000,"now_a":0.000,"max_cycle_a":0.000,"est_power_va":0,"tracked_a":0.000,"sample_rate_hz":4000.1,"clipped":0,"late":0,"running":[]}
