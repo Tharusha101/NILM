@@ -1,0 +1,18 @@
+Hairdryer_1stSpeedCoolWind.zip: 9 members, reading first 120 MB of Hairdryer_1stSpeedCoolWind/Hairdryer_1st-speed_cool-wind_1.csv (411 MB compressed)
+  123 s
+Hairdryer_1stSpeedCoolWind: 61 ON events saved, pre 0.003 A, post 0.918 A, V 234.8
+Hairdryer_1stSpeedLowTemperatureWind.zip: 9 members, reading first 120 MB of Hairdryer_1stSpeedLowTemperatureWind/Hairdryer_1st-speed_low-temperature-wind_1.csv (513 MB compressed)
+  104 s
+Hairdryer_1stSpeedLowTemperatureWind: 110 ON events saved, pre 1.407 A, post 2.816 A, V 235.3
+LargeHumidifierMaxPower.zip: 9 members, reading first 120 MB of LargeHumidifierMaxPower/Large-humidifier_max-power_1.csv (449 MB compressed)
+  111 s
+LargeHumidifierMaxPower: 57 ON events saved, pre 0.038 A, post 0.631 A, V 223.4
+SmallHumidifierMaxPower.zip: 9 members, reading first 120 MB of SmallHumidifierMaxPower/Small-humidifier_max-power_1.csv (507 MB compressed)
+  116 s
+SmallHumidifierMaxPower: 55 ON events saved, pre 0.003 A, post 0.166 A, V 228.0
+LargeHumidifierHalfPower.zip: 9 members, reading first 120 MB of LargeHumidifierHalfPower/Large-humidifier_half-power_1.csv (656 MB compressed)
+  93 s
+LargeHumidifierHalfPower: 56 ON events saved, pre 0.037 A, post 0.458 A, V 236.8
+SmallHumidifierHalfPower.zip: 9 members, reading first 120 MB of SmallHumidifierHalfPower/Small-humidifier_half-power_1.csv (585 MB compressed)
+  117 s
+SmallHumidifierHalfPower: no events
