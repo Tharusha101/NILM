@@ -36,6 +36,8 @@ def load_snippets():
         if path.stem.startswith('tdha_local'):continue
         d=np.load(path);m=json.loads(str(d['meta']))
         for x,info in zip(d['x'],m):
+            if path.stem=='local':   # real device captures: already the device's own buffers and trigger
+                info['dataset']='LOCAL';xs.append(x);meta.append(info);continue
             # TDHA steps that start with the appliance already drawing current are internal
             # stages (e.g. a hair dryer's heater cycling while its fan runs), not switch-ons.
             if path.stem!='whited' and info['pre_a']>0.15:continue

@@ -87,9 +87,34 @@ Design decisions made during this run (all in the code):
 - Stability gate 0.3 -> 0.6 (0.3 rejected flat irons, projectors and burst-fired heaters).
 - Sample weights make every appliance group count equally.
 
+## Local data (2026-09-27): model `v4-10ac6b5f79bc`
+
+`sources/local.py` adds the ESP32-C3's own raw event captures (`firmware/nilm_monitor/logs`),
+labelled only from what the user reported switching (kettle, heater, toaster, two fans,
+blender -> Mixer). Charger events, unidentified devices and late triggers are excluded.
+Each local event is its own group, so these rows are evaluated leave-one-event-out.
+
+| Appliance | Events | Top choice correct | Accepted and correct | Mean best score |
+| --- | ---: | ---: | ---: | ---: |
+| blender | 5 | 4 | 4 | 0.79 |
+| fan | 6 | 6 | 5 | 0.81 |
+| fan2 | 1 | 1 | 1 | 0.74 |
+| heater | 5 | 5 | 5 | 0.99 |
+| kettle | 7 | 7 | 6 | 0.92 |
+| toaster | 2 | 2 | 2 | 0.73 |
+
+26 local events: top choice correct 96%, accepted and correct 88%
+(the previous v4 model accepted 14 of these 26 when they were recorded). Events of one
+session resemble each other, so this is optimistic; the live retest on 2026-09-27 10:17
+gave the blender Mixer 0.91-0.98 (4/4, one with a fan running) and the heater 1.00, while
+a fan stayed below the gate (Fan 0.44).
+Public data only: accuracy 84.2%, group-balanced 77.3%
+(before: 82.1% / 76.2%). Regression: WHITED TVs now get a confident label 39% of the time.
+
 ## Files
 
 - `sources/whited.py` — WHITED snippets from `../whited_model_v3/cache`.
+- `sources/local.py` - the board's own raw captures, labelled from the user's reports.
 - `sources/tdha.py` — reads TDHA zips remotely (central directory + first N MB of the
   first data member, streamed), finds relay switch-ons, writes snippets.
 - `feature_v4.h`, `native_extract.cpp` — device path on the PC: firmware
@@ -104,6 +129,7 @@ cd kettle_validation_lab/model_v4
 python sources/whited.py                                      # needs ../whited_model_v3/cache
 ..\.venv_compare\Scripts\python.exe sources/tdha.py fetch --mb 150
 & "C:/Program Files/LLVM/bin/clang++.exe" -std=c++17 -O2 -ffp-contract=off -D_CRT_SECURE_NO_WARNINGS native_extract.cpp -o native_extract.exe
+python sources/local.py         # the board's captures in firmware/nilm_monitor/logs
 python extract_features.py
 python train.py
 python verify.py        # copies feature_v4.h + model_v4.h into firmware/nilm_monitor

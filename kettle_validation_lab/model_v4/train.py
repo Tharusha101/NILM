@@ -38,6 +38,8 @@ CLASS_MAP={
  'DrillingMachine':'PowerTool','JigSaw':'PowerTool','BenchGrinder':'PowerTool','MultiTool':'PowerTool',
  # small switch-mode chargers
  'PhoneCharger':'Charger',
+ # local recordings (sources/local.py): blender = universal-motor kitchen appliance
+ 'Blender':'Mixer',
  # TVs / monitors / displays are left as separate labels: their power electronics differ
  # too much (3 units, 0% recall when merged), so they serve as unknown-appliance tests.
 }
@@ -112,6 +114,16 @@ def main():
                          coverage=float(acc[v==vv].mean()),accepted_accuracy=float(np.mean(pred[(v==vv)&acc]==y[(v==vv)&acc])))
                  for vv in ('clean','background','gain')}
     per_group={grp:float(np.mean(pred[g==grp]==y[g==grp])) for grp in sorted(set(g))}
+    ds=np.array([r['dataset'] for r in kr]);loc=(ds=='LOCAL')&(v=='clean')
+    local_eval=None
+    if loc.any():
+        app=np.array([r['mode'] for r in kr])
+        local_eval=dict(n=int(loc.sum()),accuracy=float(np.mean(pred[loc]==y[loc])),accepted=float(acc[loc].mean()),
+                        accepted_correct=float(np.mean(acc[loc]&(pred[loc]==y[loc]))),
+                        per_appliance={a:dict(n=int(((app==a)&loc).sum()),correct=int(((pred==y)&(app==a)&loc).sum()),
+                                              accepted_correct=int((acc&(pred==y)&(app==a)&loc).sum()),
+                                              mean_score=float(prob[(app==a)&loc].max(1).mean()))
+                                       for a in sorted(set(app[loc]))})
     report=dict(seed=SEED,classes=known,class_map=CLASS_MAP,unknown_test_classes=unknown,features=names,selected=spec,
         candidates=[dict(spec=s,logo_macro_f1=float(f)) for f,s,_ in trials],
         rows=dict(known=len(kr),unknown=len(ur),per_class=dict(Counter(y.tolist())),groups={c:sorted(groups[c]) for c in known},
@@ -127,7 +139,9 @@ def main():
                   by_class={c:dict(n=int(sum(r['cls']==c for r in ur)),accepted=float(np.mean(au[[r['cls']==c for r in ur]])),
                                    labelled_as=dict(Counter(np.array(known)[pu[[r['cls']==c for r in ur]].argmax(1)].tolist())))
                             for c in unknown}),
-        per_group_accuracy=per_group,
+        per_group_accuracy=per_group,local_events=local_eval,
+        excluding_local=dict(accuracy=float(np.mean(pred[ds!='LOCAL']==y[ds!='LOCAL'])),
+                             group_balanced_accuracy=float(np.sum(sw*(pred==y)*(ds!='LOCAL'))/np.sum(sw*(ds!='LOCAL')))),
         caveats=['Configuration chosen by the same LOGO evaluation (slightly optimistic)',
                  'TDHA has one physical unit per appliance type; WHITED groups are filename appliance models',
                  'Variants of one recording share a group, so they never cross the train/test split',
@@ -138,6 +152,10 @@ def main():
     for vv,d in per_variant.items():print(f"  {vv:10s} n={d['n']:5d} acc {d['accuracy']:.3f} coverage {d['coverage']:.3f} accepted-acc {d['accepted_accuracy']:.3f}")
     print('per class, each appliance group weighted equally:')
     print(classification_report(y,pred,digits=3,zero_division=0,sample_weight=sw))
+    if local_eval:
+        print(f"\nYOUR appliances (leave-one-event-out, clean variant): {local_eval['n']} events, top-choice correct {local_eval['accuracy']:.0%}, accepted AND correct {local_eval['accepted_correct']:.0%}")
+        for a,d in local_eval['per_appliance'].items():print(f"  {a:8s} {d['n']:2d} events: top-choice correct {d['correct']}, accepted+correct {d['accepted_correct']}, mean best score {d['mean_score']:.2f}")
+    print(f"public data only: accuracy {report['excluding_local']['accuracy']:.3f}, group-balanced {report['excluding_local']['group_balanced_accuracy']:.3f}")
     if len(au):print(f"unknown appliances accepted as a known class: {au.mean():.3f} of {len(au)}")
     for c,d in report['unknown_appliances']['by_class'].items():print(f"  {c:18s} n={d['n']:3d} accepted {d['accepted']:.2f} -> {d['labelled_as']}")
     blob=pickle.dumps(dict(model=model,features=names,classes=known,class_map=CLASS_MAP),protocol=4)

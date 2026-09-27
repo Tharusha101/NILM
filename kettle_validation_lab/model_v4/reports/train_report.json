@@ -35,14 +35,14 @@
     "JigSaw": "PowerTool",
     "BenchGrinder": "PowerTool",
     "MultiTool": "PowerTool",
-    "PhoneCharger": "Charger"
+    "PhoneCharger": "Charger",
+    "Blender": "Mixer"
   },
   "unknown_test_classes": [
     "AC",
     "AirPump",
     "Charger",
     "DesktopPC",
-    "GameConsole",
     "HIFI",
     "Humidifier",
     "JuiceMaker",
@@ -107,7 +107,7 @@
         "max_features": "sqrt",
         "min_samples_leaf": 1
       },
-      "logo_macro_f1": 0.7219239729606226
+      "logo_macro_f1": 0.7373671564278603
     },
     {
       "spec": {
@@ -117,7 +117,7 @@
         "max_features": "sqrt",
         "min_samples_leaf": 2
       },
-      "logo_macro_f1": 0.7347250355439818
+      "logo_macro_f1": 0.7239631169136151
     },
     {
       "spec": {
@@ -127,21 +127,21 @@
         "max_features": 0.5,
         "min_samples_leaf": 2
       },
-      "logo_macro_f1": 0.7556148024805639
+      "logo_macro_f1": 0.7949332801136301
     }
   ],
   "rows": {
-    "known": 3387,
-    "unknown": 946,
+    "known": 3466,
+    "unknown": 945,
     "per_class": {
-      "Heater": 1413,
-      "Fan": 558,
-      "HairDryer": 375,
+      "Heater": 1455,
+      "Fan": 579,
+      "Mixer": 135,
+      "HairDryer": 376,
       "Microwave": 396,
       "PowerTool": 150,
       "IncandescentLamp": 150,
       "LEDLight": 105,
-      "Mixer": 120,
       "VacuumCleaner": 120
     },
     "groups": {
@@ -151,6 +151,13 @@
         "Fan_HoneywellCL25AE",
         "Fan_Krisbow50W",
         "Fan_VOV-50W",
+        "LOCAL_fan2_viewer_20260927_095116_28",
+        "LOCAL_fan_session_20260927_1",
+        "LOCAL_fan_viewer_20260927_094024_1",
+        "LOCAL_fan_viewer_20260927_094024_13",
+        "LOCAL_fan_viewer_20260927_094024_18",
+        "LOCAL_fan_viewer_20260927_094024_22",
+        "LOCAL_fan_viewer_20260927_095116_24",
         "TDHA_Fan_Fan"
       ],
       "HairDryer": [
@@ -186,6 +193,20 @@
         "Kettle_TCM",
         "Kettle_WIK9501",
         "Kettle_WKF-818B",
+        "LOCAL_heater_viewer_20260927_094024_12",
+        "LOCAL_heater_viewer_20260927_094024_16",
+        "LOCAL_heater_viewer_20260927_094024_19",
+        "LOCAL_heater_viewer_20260927_095116_25",
+        "LOCAL_heater_viewer_20260927_095116_27",
+        "LOCAL_kettle_session_20260924_1",
+        "LOCAL_kettle_session_20260924_12",
+        "LOCAL_kettle_session_20260924_14",
+        "LOCAL_kettle_session_20260924_16",
+        "LOCAL_kettle_session_20260924_3",
+        "LOCAL_kettle_session_20260924_5",
+        "LOCAL_kettle_session_20260924_7",
+        "LOCAL_toaster_viewer_20260927_095116_32",
+        "LOCAL_toaster_viewer_20260927_095116_34",
         "RiceCooker_PanasonicSRG06",
         "RiceCooker_arendo301224",
         "SandwichMaker_ClatronicST3011",
@@ -226,6 +247,11 @@
         "TDHA_Microwave_Microwave"
       ],
       "Mixer": [
+        "LOCAL_blender_viewer_20260927_095116_36",
+        "LOCAL_blender_viewer_20260927_095116_39",
+        "LOCAL_blender_viewer_20260927_095116_42",
+        "LOCAL_blender_viewer_20260927_095116_46",
+        "LOCAL_blender_viewer_20260927_095116_49",
         "Mixer_IdeenWelt-500W",
         "Mixer_KenwoodCH580W",
         "Mixer_OK-200W",
@@ -246,106 +272,107 @@
       ]
     },
     "per_dataset": {
-      "TDHA": 1266,
+      "LOCAL": 78,
+      "TDHA": 1267,
       "WHITED": 2121
     }
   },
   "logo": {
-    "accuracy": 0.8207853557720697,
-    "group_balanced_accuracy": 0.7615815302854285,
-    "balanced_accuracy": 0.7731033112012496,
-    "macro_f1": 0.7556148024805639,
-    "coverage": 0.6551520519633894,
-    "accepted_accuracy": 0.9148264984227129,
-    "group_balanced_coverage": 0.6138473783656158,
-    "group_balanced_accepted_accuracy": 0.8711927885421787,
+    "accuracy": 0.845066358915176,
+    "group_balanced_accuracy": 0.7947028898380198,
+    "balanced_accuracy": 0.7917619565949048,
+    "macro_f1": 0.7949332801136301,
+    "coverage": 0.6552221581073283,
+    "accepted_accuracy": 0.9154557463672391,
+    "group_balanced_coverage": 0.6229394425631083,
+    "group_balanced_accepted_accuracy": 0.8739935534266855,
     "per_variant": {
       "clean": {
-        "n": 1130,
-        "accuracy": 0.827433628318584,
-        "coverage": 0.6654867256637168,
-        "accepted_accuracy": 0.9162234042553191
+        "n": 1156,
+        "accuracy": 0.8581314878892734,
+        "coverage": 0.6608996539792388,
+        "accepted_accuracy": 0.9136125654450262
       },
       "background": {
-        "n": 1127,
-        "accuracy": 0.8110026619343389,
-        "coverage": 0.6379769299023957,
-        "accepted_accuracy": 0.9109874826147427
+        "n": 1154,
+        "accuracy": 0.8249566724436742,
+        "coverage": 0.6429809358752167,
+        "accepted_accuracy": 0.9204851752021563
       },
       "gain": {
-        "n": 1130,
-        "accuracy": 0.8238938053097346,
-        "coverage": 0.6619469026548672,
-        "accepted_accuracy": 0.9171122994652406
+        "n": 1156,
+        "accuracy": 0.8520761245674741,
+        "coverage": 0.6617647058823529,
+        "accepted_accuracy": 0.9124183006535947
       }
     },
     "classification_report": {
       "Fan": {
-        "precision": 0.6111882073852033,
-        "recall": 0.4825163398692825,
-        "f1-score": 0.5392832964607879,
-        "support": 376.33333333333206
+        "precision": 0.8458032024175802,
+        "recall": 0.8010558069381585,
+        "f1-score": 0.8228215809300511,
+        "support": 385.11111111111296
       },
       "HairDryer": {
-        "precision": 0.8759626778551178,
-        "recall": 0.6346395502645537,
-        "f1-score": 0.7360250760578985,
-        "support": 376.33333333333195
+        "precision": 0.8957313309169439,
+        "recall": 0.5470551172474247,
+        "f1-score": 0.6792611739324238,
+        "support": 385.1111111111124
       },
       "Heater": {
-        "precision": 0.49801460228001376,
-        "recall": 0.9000000000000008,
-        "f1-score": 0.6412138204007659,
-        "support": 376.3333333333299
+        "precision": 0.5294221496815504,
+        "recall": 0.9230907457322562,
+        "f1-score": 0.6729092574665086,
+        "support": 385.1111111111083
       },
       "IncandescentLamp": {
-        "precision": 0.8989119115165017,
-        "recall": 0.9933333333333334,
-        "f1-score": 0.9437668482666319,
-        "support": 376.3333333333322
+        "precision": 0.9080747168701276,
+        "recall": 0.98,
+        "f1-score": 0.9426673791892509,
+        "support": 385.11111111111177
       },
       "LEDLight": {
-        "precision": 0.9405037434111436,
-        "recall": 0.45703819989534183,
-        "f1-score": 0.6151459567166535,
-        "support": 376.33333333333405
+        "precision": 0.9483261310513451,
+        "recall": 0.6402116402116406,
+        "f1-score": 0.7643877769846611,
+        "support": 385.1111111111107
       },
       "Microwave": {
-        "precision": 0.7627413463210996,
-        "recall": 0.8700396825396844,
-        "f1-score": 0.8128649550468079,
-        "support": 376.3333333333321
+        "precision": 0.7417611717444624,
+        "recall": 0.9553571428571428,
+        "f1-score": 0.8351177730192716,
+        "support": 385.11111111111126
       },
       "Mixer": {
-        "precision": 0.8119895295292937,
-        "recall": 0.9583333333333333,
-        "f1-score": 0.8791126735010214,
-        "support": 376.33333333333394
+        "precision": 0.7536425064649673,
+        "recall": 0.8555555555555576,
+        "f1-score": 0.8013718740119811,
+        "support": 385.11111111110944
       },
       "PowerTool": {
-        "precision": 0.8591237645670446,
-        "recall": 0.6000000000000021,
-        "f1-score": 0.7065531673979428,
-        "support": 376.3333333333322
+        "precision": 0.9220277335758126,
+        "recall": 0.5999999999999995,
+        "f1-score": 0.7269468590375477,
+        "support": 385.11111111111177
       },
       "VacuumCleaner": {
-        "precision": 0.8968398500267808,
-        "recall": 0.9583333333333333,
-        "f1-score": 0.9265674284765645,
-        "support": 376.33333333333394
+        "precision": 0.9766071865013672,
+        "recall": 0.8499999999999992,
+        "f1-score": 0.9089158464509746,
+        "support": 385.1111111111119
       },
-      "accuracy": 0.761581530285432,
+      "accuracy": 0.7947028898380195,
       "macro avg": {
-        "precision": 0.7950306258769111,
-        "recall": 0.7615815302854295,
-        "f1-score": 0.7556148024805639,
-        "support": 3386.9999999999923
+        "precision": 0.8357106810249064,
+        "recall": 0.7947028898380198,
+        "f1-score": 0.7949332801136301,
+        "support": 3466.0000000000005
       },
       "weighted avg": {
-        "precision": 0.7950306258769113,
-        "recall": 0.7615815302854295,
-        "f1-score": 0.7556148024805639,
-        "support": 3386.9999999999923
+        "precision": 0.8357106810249068,
+        "recall": 0.7947028898380198,
+        "f1-score": 0.7949332801136301,
+        "support": 3466.0000000000005
       }
     },
     "confusion": {
@@ -362,43 +389,43 @@
       ],
       "matrix": [
         [
-          463,
-          0,
-          69,
+          494,
           1,
-          2,
-          23,
+          54,
+          0,
+          8,
+          22,
           0,
           0,
           0
         ],
         [
-          3,
-          198,
-          135,
           0,
-          15,
+          185,
+          94,
           0,
-          3,
-          3,
-          18
+          19,
+          0,
+          62,
+          1,
+          15
         ],
         [
-          46,
-          3,
-          1335,
+          40,
+          0,
+          1373,
           0,
           0,
           0,
-          4,
-          15,
+          32,
+          0,
           10
         ],
         [
+          2,
           0,
           0,
-          0,
-          149,
+          147,
           1,
           0,
           0,
@@ -406,36 +433,36 @@
           0
         ],
         [
-          14,
-          4,
+          3,
+          3,
           0,
-          5,
-          50,
+          4,
+          64,
           30,
-          2,
+          1,
           0,
           0
         ],
         [
-          36,
+          35,
           0,
           0,
+          4,
+          0,
+          351,
           3,
           0,
-          265,
-          3,
-          0,
-          89
+          3
         ],
         [
           0,
           0,
+          3,
           0,
           0,
           0,
-          0,
-          115,
-          5,
+          123,
+          9,
           0
         ],
         [
@@ -455,26 +482,24 @@
           0,
           0,
           0,
+          16,
           0,
-          0,
-          5,
-          115
+          2,
+          102
         ]
       ]
     }
   },
   "unknown_appliances": {
-    "n": 946,
-    "accepted_as_known": 0.540169133192389,
+    "n": 945,
+    "accepted_as_known": 0.5544973544973545,
     "by_class": {
       "AC": {
         "n": 30,
         "accepted": 0.0,
         "labelled_as": {
-          "Mixer": 17,
-          "HairDryer": 1,
-          "PowerTool": 2,
-          "LEDLight": 10
+          "Mixer": 27,
+          "LEDLight": 3
         }
       },
       "AirPump": {
@@ -488,9 +513,8 @@
         "n": 30,
         "accepted": 0.0,
         "labelled_as": {
-          "HairDryer": 2,
-          "LEDLight": 18,
-          "Fan": 10
+          "LEDLight": 2,
+          "Fan": 28
         }
       },
       "DesktopPC": {
@@ -500,23 +524,17 @@
           "Mixer": 3
         }
       },
-      "GameConsole": {
-        "n": 1,
-        "accepted": 0.0,
-        "labelled_as": {
-          "LEDLight": 1
-        }
-      },
       "HIFI": {
         "n": 30,
         "accepted": 0.0,
         "labelled_as": {
-          "LEDLight": 30
+          "PowerTool": 23,
+          "LEDLight": 7
         }
       },
       "Humidifier": {
         "n": 447,
-        "accepted": 0.9955257270693513,
+        "accepted": 0.9977628635346756,
         "labelled_as": {
           "LEDLight": 447
         }
@@ -525,15 +543,16 @@
         "n": 30,
         "accepted": 0.0,
         "labelled_as": {
-          "VacuumCleaner": 30
+          "VacuumCleaner": 27,
+          "Heater": 3
         }
       },
       "KitchenHood": {
         "n": 30,
         "accepted": 0.0,
         "labelled_as": {
-          "Fan": 28,
-          "Heater": 2
+          "Fan": 16,
+          "Heater": 14
         }
       },
       "LaserPrinter": {
@@ -547,12 +566,13 @@
         "n": 3,
         "accepted": 0.0,
         "labelled_as": {
-          "Fan": 3
+          "Fan": 2,
+          "Heater": 1
         }
       },
       "Monitor": {
         "n": 30,
-        "accepted": 1.0,
+        "accepted": 0.9333333333333333,
         "labelled_as": {
           "LEDLight": 30
         }
@@ -561,33 +581,35 @@
         "n": 60,
         "accepted": 0.0,
         "labelled_as": {
-          "LEDLight": 35,
-          "Mixer": 12,
-          "PowerTool": 10,
-          "Fan": 3
+          "LEDLight": 39,
+          "Mixer": 15,
+          "PowerTool": 2,
+          "Fan": 4
         }
       },
       "SewingMachine": {
         "n": 30,
         "accepted": 0.0,
         "labelled_as": {
-          "Fan": 25,
-          "Mixer": 4,
-          "Heater": 1
+          "Fan": 11,
+          "LEDLight": 11,
+          "Mixer": 8
         }
       },
       "Shredder": {
         "n": 60,
         "accepted": 0.0,
         "labelled_as": {
-          "PowerTool": 26,
-          "LEDLight": 11,
-          "Mixer": 23
+          "HairDryer": 11,
+          "LEDLight": 15,
+          "Mixer": 20,
+          "PowerTool": 11,
+          "Fan": 3
         }
       },
       "TV": {
         "n": 54,
-        "accepted": 0.018518518518518517,
+        "accepted": 0.3888888888888889,
         "labelled_as": {
           "LEDLight": 24,
           "Fan": 30
@@ -595,7 +617,7 @@
       },
       "Treadmill": {
         "n": 18,
-        "accepted": 0.3333333333333333,
+        "accepted": 0.0,
         "labelled_as": {
           "LEDLight": 18
         }
@@ -604,8 +626,10 @@
         "n": 30,
         "accepted": 0.0,
         "labelled_as": {
-          "PowerTool": 26,
-          "Heater": 4
+          "PowerTool": 9,
+          "Mixer": 14,
+          "Heater": 6,
+          "Fan": 1
         }
       }
     }
@@ -615,26 +639,26 @@
     "CoffeeMachine_AlaskaCM2209m": 1.0,
     "CoffeeMachine_SIEMENS": 1.0,
     "DeepFryer_Kueche1500W": 1.0,
-    "Desoldering_Dekko850AD": 0.03333333333333333,
+    "Desoldering_Dekko850AD": 0.0,
     "DrillingMachine_Pattfield-E-SB550E": 1.0,
     "DrillingMachine_ProWorkSMJ500e": 1.0,
     "FanHeater_Zhongshan": 1.0,
-    "Fan_ChingHai35W": 0.2,
+    "Fan_ChingHai35W": 0.26666666666666666,
     "Fan_Cyclone3000": 0.0,
-    "Fan_HoneywellCL25AE": 0.1,
+    "Fan_HoneywellCL25AE": 0.16666666666666666,
     "Fan_Krisbow50W": 1.0,
-    "Fan_VOV-50W": 0.6,
-    "FlatIron_PhilipsA": 0.16666666666666666,
-    "FlatIron_PhilipsB": 1.0,
+    "Fan_VOV-50W": 1.0,
+    "FlatIron_PhilipsA": 0.06666666666666667,
+    "FlatIron_PhilipsB": 0.8571428571428571,
     "HairDryer_BaBylissPro": 1.0,
     "HairDryer_BraunSatinHair": 0.0,
-    "HairDryer_PhilipsSalonDryTravel": 1.0,
-    "HairDryer_RemingtonD3090": 0.9259259259259259,
-    "HairDryer_RemingtonD5000": 0.8333333333333334,
-    "HairDryer_Tedi": 0.9666666666666667,
+    "HairDryer_PhilipsSalonDryTravel": 0.3333333333333333,
+    "HairDryer_RemingtonD3090": 0.7407407407407407,
+    "HairDryer_RemingtonD5000": 0.9,
+    "HairDryer_Tedi": 1.0,
     "HairDryer_Valera54206": 0.0,
-    "HalogenFluter_300W": 1.0,
-    "Heater_Heller": 0.9,
+    "HalogenFluter_300W": 0.9666666666666667,
+    "Heater_Heller": 1.0,
     "Iron_AFK1800W": 1.0,
     "Iron_Clatronic1200W": 1.0,
     "Iron_PanasonicNIB36TS": 1.0,
@@ -650,22 +674,48 @@
     "Kettle_TCM": 1.0,
     "Kettle_WIK9501": 1.0,
     "Kettle_WKF-818B": 1.0,
-    "LEDLight_A": 0.6666666666666666,
-    "LEDLight_EcoBay": 0.9230769230769231,
-    "LEDLight_EcoBayHB100": 0.14285714285714285,
+    "LEDLight_A": 0.8888888888888888,
+    "LEDLight_EcoBay": 0.9259259259259259,
+    "LEDLight_EcoBayHB100": 0.6666666666666666,
     "LEDLight_FL0301M": 1.0,
     "LEDLight_FLRGB": 0.0,
-    "LEDLight_HighBay": 0.4666666666666667,
+    "LEDLight_HighBay": 1.0,
     "LEDLight_MH300": 0.0,
+    "LOCAL_blender_viewer_20260927_095116_36": 1.0,
+    "LOCAL_blender_viewer_20260927_095116_39": 1.0,
+    "LOCAL_blender_viewer_20260927_095116_42": 1.0,
+    "LOCAL_blender_viewer_20260927_095116_46": 0.0,
+    "LOCAL_blender_viewer_20260927_095116_49": 1.0,
+    "LOCAL_fan2_viewer_20260927_095116_28": 1.0,
+    "LOCAL_fan_session_20260927_1": 1.0,
+    "LOCAL_fan_viewer_20260927_094024_1": 1.0,
+    "LOCAL_fan_viewer_20260927_094024_13": 1.0,
+    "LOCAL_fan_viewer_20260927_094024_18": 1.0,
+    "LOCAL_fan_viewer_20260927_094024_22": 1.0,
+    "LOCAL_fan_viewer_20260927_095116_24": 1.0,
+    "LOCAL_heater_viewer_20260927_094024_12": 1.0,
+    "LOCAL_heater_viewer_20260927_094024_16": 1.0,
+    "LOCAL_heater_viewer_20260927_094024_19": 1.0,
+    "LOCAL_heater_viewer_20260927_095116_25": 1.0,
+    "LOCAL_heater_viewer_20260927_095116_27": 1.0,
+    "LOCAL_kettle_session_20260924_1": 1.0,
+    "LOCAL_kettle_session_20260924_12": 1.0,
+    "LOCAL_kettle_session_20260924_14": 1.0,
+    "LOCAL_kettle_session_20260924_16": 1.0,
+    "LOCAL_kettle_session_20260924_3": 1.0,
+    "LOCAL_kettle_session_20260924_5": 1.0,
+    "LOCAL_kettle_session_20260924_7": 1.0,
+    "LOCAL_toaster_viewer_20260927_095116_32": 1.0,
+    "LOCAL_toaster_viewer_20260927_095116_34": 1.0,
     "LightBulb_Osram-100W": 1.0,
-    "LightBulb_PhilipsClassicTone40W": 1.0,
-    "LightBulb_Tungsten-40W": 0.9666666666666667,
+    "LightBulb_PhilipsClassicTone40W": 0.9333333333333333,
+    "LightBulb_Tungsten-40W": 1.0,
     "LightBulb_Vintage-40W": 1.0,
     "Microwave_Privileg8020": 1.0,
     "Microwave_Sharp": 1.0,
     "Mixer_IdeenWelt-500W": 1.0,
     "Mixer_KenwoodCH580W": 1.0,
-    "Mixer_OK-200W": 0.8333333333333334,
+    "Mixer_OK-200W": 0.7,
     "Mixer_VEB-rg5": 1.0,
     "MultiTool_Mannesmann-135W": 0.0,
     "RiceCooker_PanasonicSRG06": 1.0,
@@ -674,24 +724,72 @@
     "ShoeWarmer_Enka": 0.0,
     "SolderingIron_80W": 0.0,
     "Stove_sOlac": 1.0,
-    "TDHA_Fan_Fan": 0.9950980392156863,
-    "TDHA_HairDryer_Hairdryer": 0.35119047619047616,
+    "TDHA_Fan_Fan": 0.9803921568627451,
+    "TDHA_HairDryer_Hairdryer": 0.40236686390532544,
     "TDHA_Heater_EggBoiler": 1.0,
     "TDHA_Heater_WaterHeater": 1.0,
-    "TDHA_Microwave_Microwave": 0.6101190476190477,
+    "TDHA_Microwave_Microwave": 0.8660714285714286,
     "Toaster_750W": 1.0,
     "Toaster_Electrolux": 1.0,
     "Toaster_PhilipsHD2567": 1.0,
     "Toaster_Powertec-900W": 1.0,
     "Toaster_TeamKalorik": 1.0,
-    "VacuumCleaner_Maximus": 0.8333333333333334,
+    "VacuumCleaner_Maximus": 0.9333333333333333,
     "VacuumCleaner_Nilfisk": 1.0,
-    "VacuumCleaner_Siemens2500W": 1.0,
+    "VacuumCleaner_Siemens2500W": 0.4666666666666667,
     "VacuumCleaner_Vento": 1.0,
     "WaterHeater_AustriaEmailKRU052-A": 1.0,
     "WaterHeater_Daalderop": 1.0,
     "WaterHeater_StiebelEltronSN10S": 1.0,
     "WaterHeater_StiebelEltronSNU5S": 1.0
+  },
+  "local_events": {
+    "n": 26,
+    "accuracy": 0.9615384615384616,
+    "accepted": 0.8846153846153846,
+    "accepted_correct": 0.8846153846153846,
+    "per_appliance": {
+      "blender": {
+        "n": 5,
+        "correct": 4,
+        "accepted_correct": 4,
+        "mean_score": 0.7928472044475509
+      },
+      "fan": {
+        "n": 6,
+        "correct": 6,
+        "accepted_correct": 5,
+        "mean_score": 0.8098331901715561
+      },
+      "fan2": {
+        "n": 1,
+        "correct": 1,
+        "accepted_correct": 1,
+        "mean_score": 0.7372075781247102
+      },
+      "heater": {
+        "n": 5,
+        "correct": 5,
+        "accepted_correct": 5,
+        "mean_score": 0.9894858924411964
+      },
+      "kettle": {
+        "n": 7,
+        "correct": 7,
+        "accepted_correct": 6,
+        "mean_score": 0.9159907710735665
+      },
+      "toaster": {
+        "n": 2,
+        "correct": 2,
+        "accepted_correct": 2,
+        "mean_score": 0.7317764986619582
+      }
+    }
+  },
+  "excluding_local": {
+    "accuracy": 0.8423848878394333,
+    "group_balanced_accuracy": 0.772755683604576
   },
   "caveats": [
     "Configuration chosen by the same LOGO evaluation (slightly optimistic)",

@@ -1,6 +1,6 @@
 {
   "self_test": true,
-  "vectors": 5787,
+  "vectors": 5866,
   "max_abs_score_diff": 2.220446049250313e-16,
   "argmax_mismatches": 0
 }
