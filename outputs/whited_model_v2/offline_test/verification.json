@@ -1,0 +1,8 @@
+{
+  "native_vectors": 1919,
+  "matching_predictions": 1919,
+  "maximum_probability_error": 1.1102230246251565e-16,
+  "model_arrays_bytes": 186056,
+  "header_sha256": "c7722a4db10dc9a444eb0cad34fa00618237dc8a1bb11f4cbf19aafea985c43a",
+  "hardware_tested": false
+}

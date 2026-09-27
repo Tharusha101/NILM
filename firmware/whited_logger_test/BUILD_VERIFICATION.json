@@ -1,0 +1,31 @@
+{
+  "build": "SUCCESS",
+  "target": "ESP32-C3 SuperMini (generic C3 DevKitM target, DIO, native USB)",
+  "platform": "espressif32@6.13.0",
+  "arduino_core": "2.0.17",
+  "program_bytes": 341806,
+  "static_ram_bytes": 26996,
+  "hardware_flashed": false,
+  "application_binary_sha256": "9b2f81d1fa5dd5905b36b834ebf0aabe5391c679a4ebc965a6144bd10ac5124f",
+  "source_sha256": {
+    "MCP3202.h": "d3b13ffedb11e57472217b5363c11113c5acd93b5c405e713272e5fac6a35705",
+    "WHITED_Logger_Model.ino": "d804964f9fc2bd1dd7ea59ce9ef4a38a39066e3809546bb6476cc872ec505d4b",
+    "whited_model.h": "ede5297a7665aa0e122d806d5fe7f17a45a5578aa803745e255067e71e12d6bb"
+  },
+  "model_verification": {
+    "vectors": 1319,
+    "matching_predictions": 1319,
+    "maximum_probability_error": 2.220446049250313e-16,
+    "golden_vectors": 3,
+    "feature_sanity_checks": "pure sine, invalid rate, nonfinite input",
+    "disjoint_groups": true,
+    "hardware_executed": false
+  },
+  "logger_feature_parity": {
+    "waveforms": 200,
+    "features_per_waveform": 8,
+    "maximum_absolute_difference": 0.0,
+    "frequency_estimates_equal": true,
+    "scope": "Actual supplied logger math vs feature_core; same current samples on host, not analog/detector equivalence"
+  }
+}

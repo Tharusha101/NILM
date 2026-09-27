@@ -1,0 +1,271 @@
+{
+  "seed": 20260924,
+  "classes": [
+    "HairDryer",
+    "Heater",
+    "LEDLight",
+    "Mixer",
+    "PowerSupply",
+    "VacuumCleaner"
+  ],
+  "heater_members": [
+    "Iron",
+    "Kettle",
+    "Toaster",
+    "WaterHeater"
+  ],
+  "features": [
+    "steady_rms_a",
+    "steady_peak_a",
+    "crest_factor",
+    "h1_peak_a",
+    "h3_ratio",
+    "h5_ratio",
+    "h7_ratio",
+    "thd_h3_h5_h7",
+    "h2_ratio",
+    "h4_ratio",
+    "h6_ratio",
+    "h9_ratio",
+    "h11_ratio",
+    "h13_ratio",
+    "thd_h2_h13",
+    "h3_cos",
+    "h3_sin",
+    "h5_cos",
+    "h5_sin",
+    "h7_cos",
+    "h7_sin",
+    "dc_ratio",
+    "form_factor",
+    "half_asymmetry",
+    "conduction_fraction",
+    "startup_peak_ratio",
+    "cycle1_ratio",
+    "cycle2_ratio",
+    "cycle3_ratio",
+    "cycle5_ratio",
+    "cycle10_ratio",
+    "settle_cycles"
+  ],
+  "params": {
+    "n_estimators": 64,
+    "max_depth": 10,
+    "max_features": "sqrt",
+    "min_samples_leaf": 1,
+    "class_weight": "balanced",
+    "random_state": 20260924
+  },
+  "evaluation": "leave-one-appliance-model-out; configuration chosen on the same recordings during exploration (slightly optimistic)",
+  "recordings": {
+    "total": 1339,
+    "usable_any_class": 838,
+    "included": 460,
+    "per_class": {
+      "HairDryer": 69,
+      "Heater": 229,
+      "LEDLight": 54,
+      "Mixer": 40,
+      "PowerSupply": 28,
+      "VacuumCleaner": 40
+    },
+    "groups": 48,
+    "exclusions": {
+      "pre_event_current_above_0.1A": 74,
+      "outside_50hz": 70,
+      "no_confirmed_onset": 329,
+      "unstable_steady_window": 28
+    }
+  },
+  "oof_accuracy": 0.9195652173913044,
+  "oof_balanced_accuracy": 0.895707282273006,
+  "oof_macro_f1": 0.883312281892309,
+  "oof_mean_group_accuracy": 0.9229166666666666,
+  "gate": {
+    "score": 0.6,
+    "margin": 0.1,
+    "coverage": 0.7913043478260869,
+    "accepted_accuracy": 0.9752747252747253
+  },
+  "classification_report": {
+    "HairDryer": {
+      "precision": 0.8082191780821918,
+      "recall": 0.855072463768116,
+      "f1-score": 0.8309859154929577,
+      "support": 69.0
+    },
+    "Heater": {
+      "precision": 1.0,
+      "recall": 0.9781659388646288,
+      "f1-score": 0.9889624724061811,
+      "support": 229.0
+    },
+    "LEDLight": {
+      "precision": 0.7291666666666666,
+      "recall": 0.6481481481481481,
+      "f1-score": 0.6862745098039216,
+      "support": 54.0
+    },
+    "Mixer": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 40.0
+    },
+    "PowerSupply": {
+      "precision": 0.7142857142857143,
+      "recall": 0.8928571428571429,
+      "f1-score": 0.7936507936507936,
+      "support": 28.0
+    },
+    "VacuumCleaner": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 40.0
+    },
+    "accuracy": 0.9195652173913044,
+    "macro avg": {
+      "precision": 0.8752785931724287,
+      "recall": 0.895707282273006,
+      "f1-score": 0.883312281892309,
+      "support": 460.0
+    },
+    "weighted avg": {
+      "precision": 0.9220480941036331,
+      "recall": 0.9195652173913044,
+      "f1-score": 0.9197640871775294,
+      "support": 460.0
+    }
+  },
+  "confusion_matrix": {
+    "labels": [
+      "HairDryer",
+      "Heater",
+      "LEDLight",
+      "Mixer",
+      "PowerSupply",
+      "VacuumCleaner"
+    ],
+    "matrix": [
+      [
+        59,
+        0,
+        10,
+        0,
+        0,
+        0
+      ],
+      [
+        5,
+        224,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        9,
+        0,
+        35,
+        0,
+        10,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        40,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        3,
+        0,
+        25,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        40
+      ]
+    ]
+  },
+  "per_group_accuracy": {
+    "HairDryer_BaBylissPro": 0.1,
+    "HairDryer_BraunSatinHair": 1.0,
+    "HairDryer_PhilipsSalonDryTravel": 1.0,
+    "HairDryer_RemingtonD3090": 1.0,
+    "HairDryer_RemingtonD5000": 0.9,
+    "HairDryer_Tedi": 1.0,
+    "HairDryer_Valera54206": 1.0,
+    "Iron_AFK1800W": 1.0,
+    "Iron_Clatronic1200W": 1.0,
+    "Iron_PanasonicNIB36TS": 1.0,
+    "Iron_Philips-GC1990": 1.0,
+    "Iron_PhilipsFeatherLight": 1.0,
+    "Kettle_1800W": 1.0,
+    "Kettle_2000W": 1.0,
+    "Kettle_AlaskaWK2209N": 1.0,
+    "Kettle_Clatronic": 1.0,
+    "Kettle_ClatronicWK3462": 1.0,
+    "Kettle_IdeenWelt": 1.0,
+    "Kettle_TCM": 1.0,
+    "Kettle_WIK9501": 1.0,
+    "Kettle_WKF-818B": 1.0,
+    "LEDLight_EcoBay": 1.0,
+    "LEDLight_EcoBayHB100": 1.0,
+    "LEDLight_FL0301M": 1.0,
+    "LEDLight_FLRGB": 0.0,
+    "LEDLight_HighBay": 1.0,
+    "LEDLight_MH300": 0.1,
+    "Mixer_IdeenWelt-500W": 1.0,
+    "Mixer_KenwoodCH580W": 1.0,
+    "Mixer_OK-200W": 1.0,
+    "Mixer_VEB-rg5": 1.0,
+    "PowerSupply_AlincoDM340MV": 1.0,
+    "PowerSupply_BaseTechBT305": 1.0,
+    "PowerSupply_HaoxinRXN3010d": 1.0,
+    "PowerSupply_UHS401-1": 0.7,
+    "Toaster_750W": 0.8,
+    "Toaster_Electrolux": 1.0,
+    "Toaster_PhilipsHD2567": 1.0,
+    "Toaster_Powertec-900W": 1.0,
+    "Toaster_TeamKalorik": 1.0,
+    "VacuumCleaner_Maximus": 1.0,
+    "VacuumCleaner_Nilfisk": 1.0,
+    "VacuumCleaner_Siemens2500W": 1.0,
+    "VacuumCleaner_Vento": 1.0,
+    "WaterHeater_AustriaEmailKRU052-A": 1.0,
+    "WaterHeater_Daalderop": 1.0,
+    "WaterHeater_StiebelEltronSN10S": 1.0,
+    "WaterHeater_StiebelEltronSNU5S": 0.7
+  },
+  "golden": [
+    "HairDryer_BaBylissPro_r6_MK1_20151229103034.flac",
+    "Iron_AFK1800W_r3_MK2_20151017124918.flac",
+    "LEDLight_EcoBay_r4_MK2_20151102032135.flac",
+    "Mixer_IdeenWelt-500W_r2_MK2_20151012111315.flac",
+    "PowerSupply_AlincoDM340MV_r4_MK2_20151102041158.flac",
+    "VacuumCleaner_Maximus_r5_MK2_20151029045214.flac"
+  ],
+  "model_sha256": "1d26fa3e641feab2c6fb64b1fce1c5babbe90efe77d593626190fb567a013a76",
+  "export": {
+    "internal_nodes": 933,
+    "leaves": 997,
+    "model_bytes": 35252
+  },
+  "limitations": [
+    "WHITED-to-WHITED only; the local CT/MCP3202 chain has not been tested",
+    "Isolated 50 Hz ON events from an idle baseline; no OFF events or overlapping loads",
+    "Closed set of 6 classes; unseen appliances can be confidently mislabelled",
+    "Heater = kettle, iron, water heater and toaster: indistinguishable with current-only features"
+  ]
+}

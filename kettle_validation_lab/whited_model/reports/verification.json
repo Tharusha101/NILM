@@ -1,0 +1,9 @@
+{
+  "vectors": 1319,
+  "matching_predictions": 1319,
+  "maximum_probability_error": 2.220446049250313e-16,
+  "golden_vectors": 3,
+  "feature_sanity_checks": "pure sine, invalid rate, nonfinite input",
+  "disjoint_groups": true,
+  "hardware_executed": false
+}

@@ -1,0 +1,27 @@
+{
+  "model_id": "whited-v2-e045683d9535",
+  "classes": [
+    "HairDryer",
+    "Iron",
+    "Kettle",
+    "LEDLight",
+    "Mixer",
+    "PowerSupply",
+    "Toaster",
+    "VacuumCleaner",
+    "WaterHeater"
+  ],
+  "features": [
+    "steady_rms_a",
+    "steady_peak_a",
+    "crest_factor",
+    "h1_peak_a",
+    "h3_ratio",
+    "h5_ratio",
+    "h7_ratio",
+    "thd_h3_h5_h7"
+  ],
+  "header_sha256": "c7722a4db10dc9a444eb0cad34fa00618237dc8a1bb11f4cbf19aafea985c43a",
+  "test_inputs_sha256": "25cfe45270b2b992cf8f5bc89589af1057b312456f83be3ddde55006a8753318",
+  "windows_executable_sha256": "a280589a0eb123cb7fb1ec8096345374d91dc5679e2cab3d43df9392663cc5c0"
+}

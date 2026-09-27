@@ -1,0 +1,5 @@
+*.exe
+*.obj
+*.bin
+reports/*.pkl
+reports/native_*.csv

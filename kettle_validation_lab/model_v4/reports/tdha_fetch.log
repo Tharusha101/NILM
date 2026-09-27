@@ -1,0 +1,47 @@
+Fan_1stSpeed.zip: 9 members, reading first 150 MB of Fan_1stSpeed/Fan_1st-speed_1.csv (458 MB compressed)
+  169 s
+Fan_1stSpeed: 67 ON events saved, pre 0.002 A, post 0.286 A, V 232.8
+Fan_3rdSpeed.zip: 9 members, reading first 150 MB of Fan_3rdSpeed/Fan_3rd-speed_1.csv (434 MB compressed)
+  159 s
+Fan_3rdSpeed: 69 ON events saved, pre 0.002 A, post 0.184 A, V 232.5
+MobilePhone.zip: 9 members, reading first 150 MB of MobilePhone/Mobilephone_1.csv (408 MB compressed)
+  176 s
+MobilePhone: 131 ON events saved, pre 0.020 A, post 0.110 A, V 223.7
+TableLamp.zip: 9 members, reading first 150 MB of TableLamp/Table-lamp_1.csv (436 MB compressed)
+  209 s
+TableLamp: 69 ON events saved, pre 0.003 A, post 0.113 A, V 231.3
+Displayer.zip: 9 members, reading first 150 MB of Displayer/Displayer_1.csv (363 MB compressed)
+  238 s
+Displayer: 145 ON events saved, pre 0.074 A, post 0.155 A, V 232.1
+Hairdryer_1stSpeedCoolWind.zip: 9 members, reading first 150 MB of Hairdryer_1stSpeedCoolWind/Hairdryer_1st-speed_cool-wind_1.csv (411 MB compressed)
+  277 s
+Hairdryer_1stSpeedCoolWind: 103 ON events saved, pre 0.003 A, post 0.977 A, V 234.7
+Hairdryer_1stSpeedLowTemperatureWind.zip: 9 members, reading first 150 MB of Hairdryer_1stSpeedLowTemperatureWind/Hairdryer_1st-speed_low-temperature-wind_1.csv (513 MB compressed)
+  171 s
+Hairdryer_1stSpeedLowTemperatureWind: 162 ON events saved, pre 1.594 A, post 2.812 A, V 235.1
+WaterHeater.zip: 9 members, reading first 150 MB of WaterHeater/Water-heater_1.csv (548 MB compressed)
+  215 s
+WaterHeater: 56 ON events saved, pre 0.002 A, post 8.366 A, V 231.8
+EggBoiler.zip: 9 members, reading first 150 MB of EggBoiler/Egg-boiler_1.csv (515 MB compressed)
+  197 s
+EggBoiler: 62 ON events saved, pre 0.003 A, post 1.629 A, V 233.8
+MicrowaveHighHeat.zip: 9 members, reading first 150 MB of MicrowaveHighHeat/Microwave_high-heat_1.csv (657 MB compressed)
+  191 s
+MicrowaveHighHeat: 57 ON events saved, pre 0.003 A, post 4.953 A, V 240.3
+MicrowaveMediumHeat.zip: 9 members, reading first 150 MB of MicrowaveMediumHeat/Microwave_medium-heat_1.csv (500 MB compressed)
+  126 s
+MicrowaveMediumHeat: 71 ON events saved, pre 0.003 A, post 4.224 A, V 235.1
+MicrowaveLowHeat.zip: 9 members, reading first 150 MB of MicrowaveLowHeat/Microwave_low-heat_1.csv (472 MB compressed)
+  114 s
+MicrowaveLowHeat: 83 ON events saved, pre 0.003 A, post 0.229 A, V 237.7
+MicrowaveDefrosting.zip: 9 members, reading first 150 MB of MicrowaveDefrosting/Microwave_defrosting_1.csv (732 MB compressed)
+  96 s
+MicrowaveDefrosting: 79 ON events saved, pre 0.003 A, post 0.225 A, V 234.0
+LargeHumidifierMaxPower.zip: 9 members, reading first 150 MB of LargeHumidifierMaxPower/Large-humidifier_max-power_1.csv (449 MB compressed)
+LargeHumidifierMaxPower.zip: FAILED range 113246348-117440651 failed
+LargeHumidifierThreeQuartersPower.zip: 9 members, reading first 150 MB of LargeHumidifierThreeQuartersPower/Large-humidifier_three-quarters_power_1.csv (459 MB compressed)
+LargeHumidifierThreeQuartersPower.zip: FAILED range 29360299-33554602 failed
+LargeHumidifierHalfPower.zip: FAILED range 2113962809-2115011384 failed
+LargeHumidifierQuarterPower.zip: FAILED range 1877303356-1878351931 failed
+SmallHumidifierMaxPower.zip: FAILED range 1879562371-1880610946 failed
+SmallHumidifierHalfPower.zip: FAILED range 2126511891-2127560466 failed

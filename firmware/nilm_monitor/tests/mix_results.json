@@ -1,0 +1,83 @@
+{
+  "none": {
+    "n": 460,
+    "bg_a": 0.0,
+    "no_subtraction_classifiable": 0.9586956521739131,
+    "same_as_clean": 1.0,
+    "accepted": 0.9565217391304348,
+    "accepted_correct": 0.9565217391304348,
+    "residual_a": 0
+  },
+  "Charger": {
+    "n": 460,
+    "bg_a": 0.34102879879905024,
+    "no_subtraction_classifiable": 0.0,
+    "same_as_clean": 0.9956521739130435,
+    "accepted": 0.9391304347826087,
+    "accepted_correct": 0.9391304347826087,
+    "residual_a": 0.005485
+  },
+  "DesktopPC": {
+    "n": 460,
+    "bg_a": 0.42584178558084224,
+    "no_subtraction_classifiable": 0.0,
+    "same_as_clean": 0.9891304347826086,
+    "accepted": 0.9369565217391305,
+    "accepted_correct": 0.9369565217391305,
+    "residual_a": 0.005515
+  },
+  "Fan": {
+    "n": 460,
+    "bg_a": 2.1237236100988555,
+    "no_subtraction_classifiable": 0.0,
+    "same_as_clean": 0.9826086956521739,
+    "accepted": 0.9173913043478261,
+    "accepted_correct": 0.9130434782608695,
+    "residual_a": 0.00714
+  },
+  "GameConsole": {
+    "n": 460,
+    "bg_a": 0.33482865141556106,
+    "no_subtraction_classifiable": 0.0,
+    "same_as_clean": 0.9956521739130435,
+    "accepted": 0.941304347826087,
+    "accepted_correct": 0.941304347826087,
+    "residual_a": 0.00583
+  },
+  "Kettle": {
+    "n": 460,
+    "bg_a": 7.46286815286785,
+    "no_subtraction_classifiable": 0.0,
+    "same_as_clean": 0.9260869565217391,
+    "accepted": 0.841304347826087,
+    "accepted_correct": 0.7956521739130434,
+    "residual_a": 0.01542
+  },
+  "LEDLight": {
+    "n": 460,
+    "bg_a": 0.472227054347375,
+    "no_subtraction_classifiable": 0.0,
+    "same_as_clean": 0.9956521739130435,
+    "accepted": 0.9434782608695652,
+    "accepted_correct": 0.9434782608695652,
+    "residual_a": 0.0056500000000000005
+  },
+  "PowerSupply": {
+    "n": 460,
+    "bg_a": 0.22306787556448454,
+    "no_subtraction_classifiable": 0.0,
+    "same_as_clean": 0.9934782608695653,
+    "accepted": 0.941304347826087,
+    "accepted_correct": 0.941304347826087,
+    "residual_a": 0.00543
+  },
+  "Kettle_steady": {
+    "n": 458,
+    "bg_a": 7.457223713454479,
+    "no_subtraction_classifiable": 0.0,
+    "same_as_clean": 0.9912663755458515,
+    "accepted": 0.9323144104803494,
+    "accepted_correct": 0.9301310043668122,
+    "residual_a": 0.007535
+  }
+}
