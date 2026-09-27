@@ -39,7 +39,7 @@ CLASS_MAP={
  # small switch-mode chargers
  'PhoneCharger':'Charger',
  # local recordings (sources/local.py): blender = universal-motor kitchen appliance
- 'Blender':'Mixer',
+ 'Blender':'Mixer','WaffleMaker':'Heater',
  # TVs / monitors / displays are left as separate labels: their power electronics differ
  # too much (3 units, 0% recall when merged), so they serve as unknown-appliance tests.
 }

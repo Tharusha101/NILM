@@ -35,6 +35,10 @@ LABELS={
  ('viewer_20260927_095116.log',36):('Blender','blender'),('viewer_20260927_095116.log',39):('Blender','blender'),
  ('viewer_20260927_095116.log',42):('Blender','blender'),('viewer_20260927_095116.log',46):('Blender','blender'),
  ('viewer_20260927_095116.log',49):('Blender','blender'),
+ # 2026-09-27 10:17-10:21 retest: blender x4 (one with a fan running); 10:21 waffle maker (3.74 A).
+ ('viewer_20260927_101731.log',1):('Blender','blender'),('viewer_20260927_101731.log',3):('Blender','blender'),
+ ('viewer_20260927_101731.log',7):('Blender','blender'),('viewer_20260927_101731.log',10):('Blender','blender'),
+ ('viewer_20260927_101731.log',15):('WaffleMaker','waffle_maker'),
 }
 
 def events_with_raw(path):
