@@ -9,7 +9,7 @@
 //     -> JSON lines on USB serial                 ready to forward to a cloud dashboard
 //
 // Output: one JSON object per line ("boot", "event", "device_off", "status",
-// "transient", "raw"). Lines starting with '#' are human notes.
+// "raw"). Rejected spikes are counted in status.transients. Lines starting with '#' are human notes.
 // Serial commands: "time <unix_seconds>", "status", "raw on", "raw off", "help".
 //
 // Board: ESP32C3 Dev Module, Arduino-ESP32 2.0.17, 160 MHz, USB CDC On Boot enabled.
@@ -22,6 +22,7 @@
 #include "MCP3202.h"
 #include "background.h"
 #include "tracker.h"
+#include "detector.h"
 #include "nilm_model.h"
 
 MCP3202 adc(PIN_CS);
@@ -38,22 +39,23 @@ uint16_t eventBuffer[EVENT_BUFFER_SIZE];
 uint16_t preBufferIndex = 0;
 bool preBufferFilled = false;
 
-volatile bool candidateActive = false;
-volatile bool candidateConfirmed = false;
+// Detection logic lives in detector.h (unit-tested on the PC); the sampling task
+// owns the capture buffers. detMux guards detector state shared with loop().
+Detector::CycleDetector detector({EVENT_THRESHOLD_MIN_A, NOISE_MULTIPLIER, NOISE_ALPHA, NOISE_CAP_A,
+                                  EVENT_RELEASE_RATIO, BASELINE_ALPHA, EVENT_CONFIRM_CYCLES, MAX_WEAK_CYCLES,
+                                  EVENT_COOLDOWN_MS, REJECT_COOLDOWN_MS, NOISE_FREEZE_MS,
+                                  LEVEL_ALPHA, LEVEL_HOLD_MS, LEVEL_RECENT_MS});
+portMUX_TYPE detMux = portMUX_INITIALIZER_UNLOCKED;
 volatile bool capturingEvent = false;
 volatile bool analysisPending = false;
-volatile bool transientPending = false;
 volatile bool eventIsOn = false;
-uint8_t candidateStrongCycles = 0;
-uint8_t candidateWeakCycles = 0;
-float candidateBaseline = 0.0f;
-float candidateInitialDelta = 0.0f;
 float candidateThreshold = EVENT_THRESHOLD_MIN_A;
-volatile float detectorNoiseA = 0.0f;
-volatile float detectorThresholdA = EVENT_THRESHOLD_MIN_A;
 uint16_t postCaptureIndex = 0;
-volatile uint32_t detectionBlockedUntil = 0;
 volatile uint32_t eventTriggerMs = 0;
+volatile uint32_t transientCount = 0;          // rejected candidates (reported in status)
+volatile bool levelChangePending = false;      // level change found by the detector
+volatile float levelChangeDeltaA = 0.0f, levelChangeLevelA = 0.0f;
+volatile uint32_t levelChangeMs = 0;
 
 volatile uint32_t eventPostStartUs = 0, eventPostEndUs = 0, eventLastSampleUs = 0;
 volatile uint32_t eventMaxGapUs = 0, eventLateSampleCount = 0;
@@ -62,8 +64,6 @@ uint32_t previousPhysicalSampleUs = 0;
 
 double cycleSum = 0.0, cycleSumSquares = 0.0;
 uint16_t cycleSampleCounter = 0;
-volatile float baselineIrms = 0.0f;
-volatile bool baselineValid = false;
 
 // Continuous statistics for status reports (written by the sampling task).
 portMUX_TYPE statMux = portMUX_INITIALIZER_UNLOCKED;
@@ -85,38 +85,16 @@ void copyPreEventBuffer() {
   if (preBufferIndex > 0) memcpy(&eventBuffer[firstPart], &preBuffer[0], preBufferIndex * sizeof(uint16_t));
 }
 
-void resetCandidate() {
-  candidateActive = false; candidateConfirmed = false; capturingEvent = false;
-  candidateStrongCycles = 0; candidateWeakCycles = 0; postCaptureIndex = 0;
-}
-
-void rejectCandidateDeferred() {
-  resetCandidate();
-  detectionBlockedUntil = millis() + REJECT_COOLDOWN_MS;
-  transientPending = true;
-}
-
-void startCandidate(float delta) {
-  if (!preBufferFilled || analysisPending) return;
-  candidateActive = true; candidateConfirmed = false;
-  candidateBaseline = baselineIrms; candidateInitialDelta = delta; candidateThreshold = detectorThresholdA;
-  eventIsOn = delta > 0.0f;
-  candidateStrongCycles = 1; candidateWeakCycles = 0;
+// (Re)start a capture: the last 400 ms become the pre-event part of the buffer.
+void startCapture() {
+  eventIsOn = detector.isOn();
+  candidateThreshold = detector.candidateThreshold();
   eventTriggerMs = millis();
   copyPreEventBuffer();
   postCaptureIndex = 0;
   eventPostStartUs = eventPostEndUs = eventLastSampleUs = 0;
   eventMaxGapUs = 0; eventLateSampleCount = 0;
   capturingEvent = true;
-}
-
-void updateCandidate(float cycleIrms) {
-  const float delta = cycleIrms - candidateBaseline;
-  const bool sameDirection = candidateInitialDelta > 0.0f ? delta > 0.0f : delta < 0.0f;
-  if (fabsf(delta) <= EVENT_RELEASE_RATIO * candidateThreshold || !sameDirection) { rejectCandidateDeferred(); return; }
-  if (fabsf(delta) >= candidateThreshold) { candidateStrongCycles++; candidateWeakCycles = 0; }
-  else if (++candidateWeakCycles > MAX_WEAK_CYCLES) { rejectCandidateDeferred(); return; }
-  if (!candidateConfirmed && candidateStrongCycles >= EVENT_CONFIRM_CYCLES) candidateConfirmed = true;
 }
 
 void finishCycle() {
@@ -133,16 +111,18 @@ void finishCycle() {
   if (cycleIrms > statMaxCycleA) statMaxCycleA = cycleIrms;
   portEXIT_CRITICAL(&statMux);
 
-  if (analysisPending) return;
-  if (!baselineValid) { baselineIrms = cycleIrms; baselineValid = true; return; }
-  if (candidateActive) { updateCandidate(cycleIrms); return; }
-  const float delta = cycleIrms - baselineIrms;
-  if (millis() >= detectionBlockedUntil && fabsf(delta) >= detectorThresholdA) { startCandidate(delta); return; }
-  if (fabsf(delta) < detectorThresholdA) {  // learn the line's normal wander (not real steps)
-    detectorNoiseA = detectorNoiseA * (1.0f - NOISE_ALPHA) + fminf(fabsf(delta), NOISE_CAP_A) * NOISE_ALPHA;
-    detectorThresholdA = fmaxf(EVENT_THRESHOLD_MIN_A, NOISE_MULTIPLIER * detectorNoiseA);
+  const uint32_t now = millis();
+  portENTER_CRITICAL(&detMux);
+  const Detector::Action action = detector.onCycle(cycleIrms, now, analysisPending || levelChangePending, preBufferFilled);
+  const float levelDelta = detector.levelChangeDelta(), level = detector.level();
+  portEXIT_CRITICAL(&detMux);
+  switch (action) {
+    case Detector::START: startCapture(); break;
+    case Detector::REJECT: capturingEvent = false; postCaptureIndex = 0; transientCount++; break;
+    case Detector::LEVEL_CHANGE:
+      levelChangeDeltaA = levelDelta; levelChangeLevelA = level; levelChangeMs = now; levelChangePending = true; break;
+    default: break;
   }
-  baselineIrms = baselineIrms * (1.0f - BASELINE_ALPHA) + cycleIrms * BASELINE_ALPHA;
 }
 
 void processSample(uint32_t missedTimerTicks) {
@@ -171,7 +151,10 @@ void processSample(uint32_t missedTimerTicks) {
       eventPostEndUs = sampleUs; capturingEvent = false;
       const uint32_t elapsed = (uint32_t)(eventPostEndUs - eventPostStartUs);
       eventMeasuredSampleRate = elapsed > 0 ? ((POST_EVENT_SAMPLES - 1) * 1000000.0f) / elapsed : (float)SAMPLE_RATE_HZ;
-      if (candidateConfirmed) analysisPending = true; else rejectCandidateDeferred();
+      portENTER_CRITICAL(&detMux);
+      const bool confirmed = detector.captureDone(millis());
+      portEXIT_CRITICAL(&detMux);
+      if (confirmed) analysisPending = true; else transientCount++;
     }
   }
   addToPreBuffer(raw);
@@ -198,13 +181,14 @@ void samplingTask(void *) {
 // Monitoring state
 // ---------------------------------------------------------------------
 Tracker::DeviceTracker tracker({STAGED_MERGE_MS, IDLE_CLOSE_ALL_MS, OFF_MATCH_MAX_REL_ERR,
-                                OFF_MATCH_MIN_ABS_A, IDLE_CURRENT_A, MAINS_NOMINAL_V});
+                                OFF_MATCH_MIN_ABS_A, IDLE_CURRENT_A, MAINS_NOMINAL_V,
+                                RAMP_WINDOW_MS, RAMP_HOLD_MS, RECONCILE_MARGIN_A});
 static float eventAmps[EVENT_BUFFER_SIZE];   // captured current (A)
 static float eventDelta[EVENT_BUFFER_SIZE];  // after background removal (A)
 uint32_t eventNumber = 0;
 bool dumpRaw = DUMP_RAW_DEFAULT;
 double epochAtBoot = 0;          // set by the "time" command; 0 = unknown
-uint32_t lastTickMs = 0, lastStatusMs = 0;
+uint32_t lastTickMs = 0, lastStatusMs = 0, transientsAtLastStatus = 0;
 double intervalSumSquares = 0;   // status interval accumulators
 uint32_t intervalCycles = 0;
 float intervalMaxA = 0, lastSecondA = 0;
@@ -250,9 +234,10 @@ void printStatus(uint32_t now) {
   const float seconds = (now - lastStatusMs) / 1000.0f;
   printHeader("status", now);
   Serial.printf(",\"total_a\":%.3f,\"now_a\":%.3f,\"max_cycle_a\":%.3f,\"est_power_va\":%.0f,"
-                "\"tracked_a\":%.3f,\"threshold_a\":%.3f,\"noise_a\":%.3f,\"sample_rate_hz\":%.1f,\"clipped\":%lu,\"late\":%lu,\"running\":[",
-                totalA, lastSecondA, intervalMaxA, totalA * MAINS_NOMINAL_V, tracker.trackedCurrent(), detectorThresholdA, detectorNoiseA,
-                seconds > 0 ? intervalSamples / seconds : 0.0f, (unsigned long)intervalClipped, (unsigned long)intervalLate);
+                "\"tracked_a\":%.3f,\"threshold_a\":%.3f,\"noise_a\":%.3f,\"sample_rate_hz\":%.1f,\"clipped\":%lu,\"late\":%lu,\"transients\":%lu,\"running\":[",
+                totalA, lastSecondA, intervalMaxA, totalA * MAINS_NOMINAL_V, tracker.trackedCurrent(), detector.threshold(), detector.noise(),
+                seconds > 0 ? intervalSamples / seconds : 0.0f, (unsigned long)intervalClipped, (unsigned long)intervalLate,
+                (unsigned long)(transientCount - transientsAtLastStatus));
   bool first = true;
   for (unsigned i = 0; i < Tracker::MAX_DEVICES; ++i) {
     const Tracker::Device &d = tracker.device(i);
@@ -265,6 +250,7 @@ void printStatus(uint32_t now) {
   Serial.print("]}\n");
   intervalSumSquares = 0; intervalCycles = 0; intervalMaxA = 0;
   intervalSamples = intervalClipped = intervalLate = 0;
+  transientsAtLastStatus = transientCount;
   lastStatusMs = now;
 }
 
@@ -297,6 +283,9 @@ void analyseEvent() {
   const float earlyA = Background::windowRms(eventAmps, 0, 640);
   const float refA = Background::windowRms(eventAmps, ONSET_SEARCH_START - 320, 320);
   const bool lateTrigger = fabsf(refA - earlyA) >= LATE_TRIGGER_STEP_A;
+  // A late trigger puts the step inside the reference window, so subtraction is wrong:
+  // measure the change from the level at the start of the buffer instead.
+  const float stepA = lateTrigger ? fabsf(afterA - earlyA) : deviceA;
 
   NilmModel::Result r;
   const uint32_t t0 = micros();
@@ -305,16 +294,17 @@ void analyseEvent() {
   const char *reason;
   if (on) {
     if (!captureOk) reason = clipped ? "clipped" : "timing";
+    else if (lateTrigger) reason = "late_trigger";
     else {
       NilmModel::classify(eventDelta, EVENT_BUFFER_SIZE, ONSET_SEARCH_START, ONSET_SEARCH_END, fs, r);
       reason = r.reason;
       if (r.accepted) label = NilmModel::label(r.best);
     }
-    const float currentA = r.status == NilmModel::STATUS_OK ? r.features[0] : deviceA;
+    const float currentA = r.status == NilmModel::STATUS_OK ? r.features[0] : stepA;
     deviceIndex = tracker.onEvent(label, r.accepted, currentA, eventMs, merged);
   } else {
     reason = "off_matched_by_current";
-    deviceIndex = tracker.offEvent(deviceA, afterA, eventMs, matchErr);
+    deviceIndex = tracker.offEvent(stepA, afterA, eventMs, matchErr);
     if (deviceIndex < 0) reason = afterA < IDLE_CURRENT_A ? "off_all_idle" : "off_unmatched";
   }
   const uint32_t inferenceUs = micros() - t0;
@@ -322,7 +312,7 @@ void analyseEvent() {
   printHeader("event", eventMs);
   Serial.printf(",\"event\":%lu,\"dir\":\"%s\",\"device_a\":%.3f,\"before_a\":%.3f,\"after_a\":%.3f,"
                 "\"bg_removed\":%s,\"bg_residual_a\":%.3f,\"mains_hz\":%.3f,\"label\":\"%s\",\"reason\":\"%s\"",
-                (unsigned long)eventNumber, on ? "on" : "off", deviceA, beforeA, afterA, bg.applied ? "true" : "false",
+                (unsigned long)eventNumber, on ? "on" : "off", stepA, beforeA, afterA, bg.applied ? "true" : "false",
                 bg.residualRms, bg.applied ? fs / bg.period : (r.status == 0 ? r.diag.mains_hz : 0.0f), label, reason);
   if (on && r.best >= 0) {
     Serial.printf(",\"candidate\":\"%s\",\"score\":%.3f,\"margin\":%.3f,\"scores\":{", NilmModel::label(r.best), r.score, r.margin);
@@ -360,11 +350,35 @@ void analyseEvent() {
   }
 
   // Resume detection from the new level (same rule as the tested logger).
-  baselineIrms = afterA;
-  baselineValid = true;
-  detectionBlockedUntil = millis() + EVENT_COOLDOWN_MS;
-  resetCandidate();
+  portENTER_CRITICAL(&detMux);
+  detector.eventAnalysed(afterA, millis());
+  portEXIT_CRITICAL(&detMux);
   analysisPending = false;
+}
+
+// A new level that held without a clean capture (e.g. a rejected switching spike
+// followed by a real change): no waveform, so no model label, but tracking and
+// energy stay correct.
+void reportLevelChange() {
+  ++eventNumber;
+  const float delta = levelChangeDeltaA, level = levelChangeLevelA;
+  const uint32_t ms = levelChangeMs;
+  levelChangePending = false;
+  const bool on = delta > 0;
+  int deviceIndex = -1; bool merged = false; float matchErr = NAN;
+  const char *reason = "level_change_no_capture";
+  if (on) deviceIndex = tracker.onEvent("unknown", false, delta, ms, merged);
+  else {
+    deviceIndex = tracker.offEvent(-delta, level, ms, matchErr);
+    if (deviceIndex < 0) reason = level < IDLE_CURRENT_A ? "level_change_all_idle" : "level_change_unmatched";
+  }
+  printHeader("event", ms);
+  Serial.printf(",\"event\":%lu,\"dir\":\"%s\",\"kind\":\"level_change\",\"device_a\":%.3f,\"after_a\":%.3f,\"label\":\"unknown\",\"reason\":\"%s\"",
+                (unsigned long)eventNumber, on ? "on" : "off", fabsf(delta), level, reason);
+  if (on && deviceIndex >= 0) Serial.printf(",\"device_id\":%lu,\"merged\":%s", (unsigned long)tracker.device(deviceIndex).id, merged ? "true" : "false");
+  if (!on && !isnan(matchErr) && matchErr < 1e8f) Serial.printf(",\"match_err\":%.3f", matchErr);
+  Serial.print("}\n");
+  reportClosedDevices();
 }
 
 // ---------------------------------------------------------------------
@@ -455,18 +469,14 @@ void setup() {
   timerAttachInterrupt(sampleTimer, &onSampleTimer, true);
   timerAlarmWrite(sampleTimer, SAMPLE_PERIOD_US, true);
   timerAlarmEnable(sampleTimer);
-  detectionBlockedUntil = millis() + 500;
+  detector.block(millis() + 500);
   lastTickMs = lastStatusMs = millis();
   Serial.println("# monitoring started");
 }
 
 void loop() {
   if (analysisPending) analyseEvent();
-  if (transientPending) {
-    transientPending = false;
-    printHeader("transient", millis());
-    Serial.print("}\n");
-  }
+  if (levelChangePending && !analysisPending) reportLevelChange();
   const uint32_t now = millis();
   if (now - lastTickMs >= 1000) {
     lastTickMs = now;

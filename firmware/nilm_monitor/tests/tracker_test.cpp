@@ -5,7 +5,7 @@
 #include <cstring>
 #include "../NILM_Monitor/tracker.h"
 using namespace Tracker;
-static const Config CFG{6000, 3000, 0.35f, 0.20f, 0.10f, 230.0f};
+static const Config CFG{6000, 3000, 0.35f, 0.20f, 0.10f, 230.0f, 30000, 3000, 0.15f};
 static int failures = 0;
 #define CHECK(c) do { if (!(c)) { std::printf("FAIL line %d: %s\n", __LINE__, #c); ++failures; } } while (0)
 
@@ -51,6 +51,34 @@ int main() {
     CHECK(t.offEvent(0.8f, 0.0f, 4000, err) >= 0);
     Device d; uint32_t off; CloseReason why;
     CHECK(t.nextClosed(d, off, why) && std::fabs(d.energyVAh - 230.0 * (0.4 * 1.5 + 0.8 * 2.5) / 3600) < 1e-4);
+  }
+  {  // 2026-09-27 09:29: fan 0.17 A; charger ON measured 0.095 A mid-ramp, really ~0.40 A;
+     // ramp reconciliation raises it, then the 0.39 A OFF matches it by size.
+    DeviceTracker t(CFG); bool merged; float err;
+    const int fan = t.onEvent("unknown", false, 0.172f, 0, merged);
+    for (uint32_t ms = 1000; ms <= 60000; ms += 1000) t.tick(ms, 0.176f);
+    const int charger = t.onEvent("unknown", false, 0.095f, 60000, merged);
+    for (uint32_t ms = 61000; ms <= 90000; ms += 1000) t.tick(ms, ms < 63000 ? 0.46f : 0.55f);
+    CHECK(std::fabs(t.device(charger).currentA - (0.55f - 0.172f)) < 0.03f);   // ~0.38 A
+    CHECK(std::fabs(t.device(fan).currentA - 0.172f) < 1e-6);                  // fan untouched
+    CHECK(t.offEvent(0.387f, 0.177f, 90000, err) == charger);
+    CHECK(t.activeCount() == 1 && t.device(fan).active);
+  }
+  {  // Same day without reconciliation (ramp outside the window): the OFF still closes the
+     // charger because removing it explains the remaining 0.177 A, removing the fan does not.
+    DeviceTracker t(CFG); bool merged; float err;
+    const int fan = t.onEvent("unknown", false, 0.172f, 0, merged);
+    const int charger = t.onEvent("unknown", false, 0.095f, 60000, merged);
+    CHECK(t.offEvent(0.387f, 0.177f, 200000, err) == charger);
+    Device d; uint32_t off; CloseReason why;
+    CHECK(t.nextClosed(d, off, why) && why == OFF_MATCHED_BY_LEVEL);
+    CHECK(t.device(fan).active && t.activeCount() == 1);
+  }
+  {  // Reconciliation must not grow an old device: after the ramp window nothing changes.
+    DeviceTracker t(CFG); bool merged;
+    const int k = t.onEvent("Heater", true, 6.0f, 0, merged);
+    for (uint32_t ms = 31000; ms <= 60000; ms += 1000) t.tick(ms, 6.5f);   // e.g. an unseen small load
+    CHECK(std::fabs(t.device(k).currentA - 6.0f) < 1e-6);
   }
   {  // Two confident, different devices within the merge window stay separate
     DeviceTracker t(CFG); bool merged;

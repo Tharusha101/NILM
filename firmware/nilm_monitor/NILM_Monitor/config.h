@@ -55,11 +55,18 @@ constexpr uint16_t STEADY_WINDOW_LEN   = 800;
 // Adaptive threshold (2026-09-24 session): a 0.17 A fan was invisible at a fixed
 // 0.25 A, but a fixed 0.15 A fires on a laptop charger's wandering current.
 // Threshold = max(MIN, MULTIPLIER x average distance of cycle RMS from baseline).
-constexpr float    EVENT_THRESHOLD_MIN_A  = 0.15f;
+// 0.15 -> 0.10 A (2026-09-27): the fan on speed 1 draws 0.14 A and was never detected.
+// Idle cycle noise is < 0.01 A; the model's own onset rule is 0.10 A.
+constexpr float    EVENT_THRESHOLD_MIN_A  = 0.10f;
 constexpr float    NOISE_MULTIPLIER       = 4.0f;
 constexpr float    NOISE_ALPHA            = 0.02f;  // ~1 s averaging
 constexpr float    NOISE_CAP_A            = 0.5f;   // one odd cycle cannot inflate the noise much
 constexpr float    EVENT_RELEASE_RATIO    = 0.4f;   // candidate dropped below ratio x threshold
+// 2026-09-27 (fan speed change / laptop charger missed): see detector.h.
+constexpr uint32_t NOISE_FREEZE_MS        = 2000;   // no noise learning after spikes/events
+constexpr float    LEVEL_ALPHA            = 0.2f;   // fast level average per cycle (~100 ms)
+constexpr uint32_t LEVEL_HOLD_MS          = 1000;   // a new level must hold this long ...
+constexpr uint32_t LEVEL_RECENT_MS        = 5000;   // ... and have changed within this window
 constexpr uint8_t  EVENT_CONFIRM_CYCLES   = 4;
 constexpr uint8_t  MAX_WEAK_CYCLES        = 2;
 // 2026-09-24 session: two switches landed in the ~2.7 s blind time after an event.
@@ -80,6 +87,10 @@ constexpr uint32_t IDLE_CLOSE_ALL_MS     = 3000;   // idle this long closes all 
 constexpr uint32_t STAGED_MERGE_MS       = 6000;   // ON steps this close = one device
 constexpr float    OFF_MATCH_MAX_REL_ERR = 0.35f;  // OFF size vs device current
 constexpr float    OFF_MATCH_MIN_ABS_A   = 0.20f;  // tolerance floor for small devices
+// 2026-09-27 (laptop charger ramps 0.17 -> 0.4 A after switch-on): see tracker.h.
+constexpr uint32_t RAMP_WINDOW_MS        = 30000;  // follow a ramping device this long after its ON
+constexpr uint32_t RAMP_HOLD_MS          = 3000;   // untracked current must persist this long
+constexpr float    RECONCILE_MARGIN_A    = 0.15f;  // tracked-vs-measured mismatch ignored below this
 
 // ---- Output ----
 constexpr uint32_t STATUS_INTERVAL_MS = 10000;

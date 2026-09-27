@@ -20,6 +20,7 @@ struct Device {
   uint32_t onMs = 0;          // uptime when it started
   uint32_t lastOnEventMs = 0; // last ON step merged into it
   uint8_t steps = 0;          // ON steps merged (staged start-up)
+  uint8_t reconciled = 0;     // times its current was raised by ramp reconciliation
   double energyVAh = 0;       // estimated apparent energy
   uint32_t accountedMs = 0;   // energy counted up to this time
 };
@@ -27,11 +28,15 @@ struct Device {
 struct Config {
   uint32_t stagedMergeMs, idleCloseMs;
   float offMaxRelErr, offMinAbsA, idleA, mainsV;
+  uint32_t rampWindowMs;   // after an ON, keep reconciling a ramping device this long
+  uint32_t rampHoldMs;     // measured total must exceed tracked this long first
+  float reconcileMarginA;  // mismatch smaller than this is ignored
 };
 
-enum CloseReason { OFF_MATCHED, OFF_IDLE, OFF_IDLE_TIMEOUT };
+enum CloseReason { OFF_MATCHED, OFF_IDLE, OFF_IDLE_TIMEOUT, OFF_MATCHED_BY_LEVEL };
 inline const char *closeReasonName(CloseReason r) {
-  return r == OFF_MATCHED ? "off_event" : r == OFF_IDLE ? "off_event_idle" : "idle_timeout";
+  return r == OFF_MATCHED ? "off_event" : r == OFF_MATCHED_BY_LEVEL ? "off_event_by_level"
+       : r == OFF_IDLE ? "off_event_idle" : "idle_timeout";
 }
 
 class DeviceTracker {
@@ -73,13 +78,35 @@ class DeviceTracker {
       if (err < relErr) { relErr = err; best = (int)i; }
     }
     if (best >= 0 && relErr <= cfg.offMaxRelErr) { close(best, nowMs, OFF_MATCHED); return best; }
+    // No device has the right size (e.g. one that ramped up after its ON was measured):
+    // close the device whose removal best explains the level left afterwards.
+    if (totalAfterA >= cfg.idleA) {
+      const float tracked = trackedCurrent();
+      int pick = -1; float bestFit = cfg.reconcileMarginA;
+      for (unsigned i = 0; i < MAX_DEVICES; ++i) {
+        if (!dev[i].active || offA < 0.5f * dev[i].currentA) continue;   // drop too small for this device
+        const float fit = std::fabs(totalAfterA - (tracked - dev[i].currentA));
+        if (fit < bestFit) { bestFit = fit; pick = (int)i; }
+      }
+      if (pick >= 0) { close(pick, nowMs, OFF_MATCHED_BY_LEVEL); return pick; }
+    }
     if (totalAfterA < cfg.idleA) closeAll(nowMs, OFF_IDLE);
     return -1;
   }
 
-  // Call regularly: integrates energy and closes devices missed while idle.
+  // Call regularly: integrates energy, follows devices that ramp up after their ON,
+  // and closes devices missed while idle.
   void tick(uint32_t nowMs, float totalA) {
     for (auto &d : dev) if (d.active) accrue(d, nowMs);
+    // A device that keeps ramping after its ON (laptop charger: 0.17 -> 0.4 A over
+    // ~2 s) is under-counted by the ON event; add the untracked current to it.
+    const float under = totalA - trackedCurrent();
+    if (lastOn >= 0 && dev[lastOn].active && nowMs - dev[lastOn].onMs <= cfg.rampWindowMs && under >= cfg.reconcileMarginA) {
+      if (!underSinceMs) underSinceMs = nowMs ? nowMs : 1;
+      if (nowMs - underSinceMs >= cfg.rampHoldMs) { dev[lastOn].currentA += under; ++dev[lastOn].reconciled; underSinceMs = 0; }
+    } else {
+      underSinceMs = 0;
+    }
     if (totalA < cfg.idleA) {
       if (!idleSinceMs) idleSinceMs = nowMs ? nowMs : 1;
       if (nowMs - idleSinceMs >= cfg.idleCloseMs) closeAll(nowMs, OFF_IDLE_TIMEOUT);
@@ -105,7 +132,7 @@ class DeviceTracker {
   Device dev[MAX_DEVICES];
   Closed closed[MAX_DEVICES];
   unsigned closedCount = 0;
-  uint32_t nextId = 0, idleSinceMs = 0;
+  uint32_t nextId = 0, idleSinceMs = 0, underSinceMs = 0;
   int lastOn = -1;
 
   // Events are processed ~1 s after they happen, while ticks keep running, so

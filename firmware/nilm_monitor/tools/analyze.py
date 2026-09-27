@@ -20,14 +20,15 @@ def timeline(recs):
     for j in recs:
         t=j['_clock'];ty=j['type']
         if ty=='event':
-            s=f"{t} {j['dir'].upper():3s} #{j['event']:<3d} device={j['device_a']:6.3f}A  before={j['before_a']:5.2f} after={j['after_a']:5.2f}"
+            s=f"{t} {j['dir'].upper():3s} #{j['event']:<3d} device={j['device_a']:6.3f}A  before={j.get('before_a',float('nan')):5.2f} after={j['after_a']:5.2f}"
+            if j.get('kind')=='level_change':s+='  LEVEL_CHANGE'
             if j['dir']=='on':
                 s+=f"  label={j['label']:<13s} cand={j.get('candidate','-'):<13s} score={j.get('score',float('nan')):.2f} margin={j.get('margin',float('nan')):.2f} reason={j['reason']}"
                 if j.get('merged'):s+=' MERGED'
             else:s+=f"  {j['reason']}"+(f" match_err={j['match_err']:.2f}" if 'match_err' in j else '')
             if j.get('late_trigger'):s+='  LATE_TRIGGER'
             if 'analysis_ms' in j:s+=f"  ({j['analysis_ms']} ms)"
-            if not j['capture']['ok']:s+=f"  CAPTURE:{j['capture']}"
+            if not j.get('capture',{'ok':True})['ok']:s+=f"  CAPTURE:{j['capture']}"
             print(s)
         elif ty=='device_off':
             print(f"{t}     device {j['device_id']} {j['label']} {j['current_a']:.2f}A ran {j['duration_s']}s, {j['energy_vah']:.2f} VAh ({j['closed_by']})")
@@ -46,7 +47,7 @@ def summary(recs):
     for c,v in sorted(cands.items()):print(f"  candidate {c:<13s} n={len(v):3d} score min/median/max = {min(v):.2f}/{sorted(v)[len(v)//2]:.2f}/{max(v):.2f}")
     print('OFF results:',dict(Counter(j['reason'] for j in off)))
     print('Devices closed by:',dict(Counter(j['closed_by'] for j in offs)))
-    bad=[j for j in ev if not j['capture']['ok']]
+    bad=[j for j in ev if not j.get('capture',{'ok':True})['ok']]
     print(f"Capture problems: {len(bad)}; status clipped={sum(j['clipped'] for j in st)} late={sum(j['late'] for j in st)}")
     if st:
         rates=[j['sample_rate_hz'] for j in st if j['sample_rate_hz']>0]
@@ -61,7 +62,7 @@ def summary(recs):
     if c['background_not_removed']/n>0.1:notes.append(f"{c['background_not_removed']} ON events refused: background left over >0.1 A (unsteady load before the switch). Model-side gate (next model version).")
     if c['low_score']/n>0.2:notes.append(f"{c['low_score']} ON events below the score/margin gate: device likely outside the 6 classes, or needs retraining on local data.")
     if c['unstable_steady_window']:notes.append(f"{c['unstable_steady_window']} ON events with an unsteady current 300-500 ms after switching (motors, chargers ramping).")
-    tr=sum(j['type']=='transient' for j in recs)
+    tr=sum(j['type']=='transient' for j in recs)+sum(j.get('transients',0) for j in st)
     if tr>len(ev):notes.append(f"{tr} transients vs {len(ev)} events: many short spikes or loads that settle below EVENT_THRESHOLD_A (0.25 A).")
     uo=sum(j['reason']=='off_unmatched' for j in off)
     if uo:notes.append(f"{uo} OFF events matched no running device: consider OFF_MATCH_MAX_REL_ERR, or the device's current changed while running.")
