@@ -33,6 +33,20 @@ sampling task, 4 kHz hardware timer --> cycle-RMS event detector (0.25 A)
 **Upgrading the model:** generate new headers, copy them into `NILM_Monitor/`,
 adjust `nilm_model.h` if names changed, rebuild. The boot self-test must still pass.
 
+## NILM Viewer (live window)
+
+Double-click **`Start NILM Viewer.bat`** (also on the Desktop as *NILM Viewer*). It connects to
+the board and shows, live: total current and estimated power, detection threshold, sample rate,
+clipping/late samples/spikes, a 5-minute current chart with ON/OFF markers, the **model's class
+scores for the last ON event**, running devices, finished devices (duration, energy) and the event
+log. Everything is saved to `logs/viewer_YYYYMMDD_HHMMSS.log` (readable by `tools/analyze.py`).
+
+- Only one program can use the serial port: close the Arduino/PlatformIO serial monitor first.
+- **Reset board** restarts the C3 (shows model, self-test and boot current in the header).
+- **Save raw waveforms** keeps each event's full capture in the log, for later retraining.
+- Runs from its own Python environment (`tools/.venv_viewer`: Python 3.11 + tkinter + pyserial).
+  To recreate it: `python -m venv tools/.venv_viewer` then `tools/.venv_viewer/Scripts/pip install pyserial`.
+
 ## Build and upload
 
 ```sh
