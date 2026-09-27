@@ -100,10 +100,19 @@ class DeviceTracker {
     for (auto &d : dev) if (d.active) accrue(d, nowMs);
     // A device that keeps ramping after its ON (laptop charger: 0.17 -> 0.4 A over
     // ~2 s) is under-counted by the ON event; add the untracked current to it.
+    // A device that settles lower after its ON (blender: measured 1.55 A while its motor
+    // was still speeding up, runs at 1.08 A) is corrected down, but only when it is the
+    // only device running: with several loads, RMS currents do not add linearly.
     const float under = totalA - trackedCurrent();
-    if (lastOn >= 0 && dev[lastOn].active && nowMs - dev[lastOn].onMs <= cfg.rampWindowMs && under >= cfg.reconcileMarginA) {
+    const bool recent = lastOn >= 0 && dev[lastOn].active && nowMs - dev[lastOn].onMs <= cfg.rampWindowMs;
+    const bool raise = recent && under >= cfg.reconcileMarginA;
+    const bool lower = recent && activeCount() == 1 && -under >= cfg.reconcileMarginA && totalA >= cfg.idleA;
+    if (raise || lower) {
       if (!underSinceMs) underSinceMs = nowMs ? nowMs : 1;
-      if (nowMs - underSinceMs >= cfg.rampHoldMs) { dev[lastOn].currentA += under; ++dev[lastOn].reconciled; underSinceMs = 0; }
+      if (nowMs - underSinceMs >= cfg.rampHoldMs) {
+        accrue(dev[lastOn], nowMs);
+        dev[lastOn].currentA += under; ++dev[lastOn].reconciled; underSinceMs = 0;
+      }
     } else {
       underSinceMs = 0;
     }

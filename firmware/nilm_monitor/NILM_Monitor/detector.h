@@ -17,6 +17,9 @@
 //  2. No noise learning for noiseFreezeMs after any candidate, rejection, event or
 //     level change, and not while the level is away from the reported level, so
 //     catching up to a new level is never mistaken for line noise.
+//  3. Settling: for settleMs after an event, a step in the opposite direction must be
+//     at least settleFraction of that event (a blender's 6.9 A start decays to 1.1 A
+//     over ~2 s; its 0.1 A tail produced false OFF events). Smaller drift is absorbed.
 namespace Detector {
 
 struct Config {
@@ -26,6 +29,8 @@ struct Config {
   float levelAlpha;          // fast level average per cycle
   uint32_t levelHoldMs;      // the new level must hold this long
   uint32_t levelRecentMs;    // ...and must have changed within this window
+  uint32_t settleMs;         // after an event, the device may still be settling ...
+  float settleFraction;      // ... so opposite steps smaller than this x the event are ignored
 };
 
 enum Action { NONE, START, REJECT, LEVEL_CHANGE };
@@ -47,7 +52,10 @@ class CycleDetector {
     // candidate (a fluctuating new load can otherwise start and fail candidates forever).
     if (levelChange(nowMs)) return LEVEL_CHANGE;
     const float delta = irms - baseline_;
-    if (canStart && after(nowMs, blockedUntil_) && std::fabs(delta) >= threshold_) {
+    const bool settling = !after(nowMs, settleUntil_);
+    if (settling) baseline_ += 0.05f * (irms - baseline_);   // follow the settling device faster
+    if (canStart && after(nowMs, blockedUntil_) && std::fabs(delta) >= threshold_ &&
+        !(settling && delta * settleStep_ < 0 && std::fabs(delta) < cfg.settleFraction * std::fabs(settleStep_))) {
       candidate_ = true; confirmed_ = false; on_ = delta > 0;
       candBaseline_ = baseline_; candDelta_ = delta; candThreshold_ = threshold_;
       strong_ = 1; weak_ = 0; freeze(nowMs);
@@ -72,9 +80,11 @@ class CycleDetector {
   }
 
   // After an event was analysed: continue from the measured level.
-  void eventAnalysed(float afterA, uint32_t nowMs) {
+  // stepA: the event's size, positive for ON and negative for OFF.
+  void eventAnalysed(float afterA, uint32_t nowMs, float stepA = 0) {
     candidate_ = false; confirmed_ = false;
     baseline_ = reported_ = afterA; valid_ = true; divergedSince_ = 0;
+    settleStep_ = stepA; settleUntil_ = nowMs + cfg.settleMs;
     blockedUntil_ = nowMs + cfg.eventCooldownMs;
     freeze(nowMs);
   }
@@ -96,7 +106,8 @@ class CycleDetector {
   float baseline_ = 0, reported_ = 0, level_ = 0, noise_ = 0, threshold_;
   float candBaseline_ = 0, candDelta_ = 0, candThreshold_ = 0, levelDelta_ = 0;
   uint8_t strong_ = 0, weak_ = 0;
-  uint32_t blockedUntil_ = 0, noiseFrozenUntil_ = 0, divergedSince_ = 0;
+  uint32_t blockedUntil_ = 0, noiseFrozenUntil_ = 0, divergedSince_ = 0, settleUntil_ = 0;
+  float settleStep_ = 0;
   float hist_[HISTORY] = {0};
   uint32_t histMs_[HISTORY] = {0};
   unsigned histNext_ = 0, histCount_ = 0;
@@ -154,6 +165,11 @@ class CycleDetector {
   bool levelChange(uint32_t nowMs) {
     const float limit = std::fmax(cfg.thresholdMinA, threshold_);
     const float diff = level_ - reported_;
+    // Settling drift opposite to the last event: absorb it into the reported level.
+    if (!after(nowMs, settleUntil_) && diff * settleStep_ < 0 &&
+        std::fabs(diff) < cfg.settleFraction * std::fabs(settleStep_)) {
+      reported_ = level_; divergedSince_ = 0; return false;
+    }
     if (std::fabs(diff) < limit) { divergedSince_ = 0; return false; }
     if (divergedSince_ == 0) { divergedSince_ = nowMs ? nowMs : 1; return false; }
     if ((uint32_t)(nowMs - divergedSince_) < cfg.levelHoldMs || !after(nowMs, blockedUntil_)) return false;

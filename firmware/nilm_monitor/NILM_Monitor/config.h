@@ -67,6 +67,9 @@ constexpr uint32_t NOISE_FREEZE_MS        = 2000;   // no noise learning after s
 constexpr float    LEVEL_ALPHA            = 0.2f;   // fast level average per cycle (~100 ms)
 constexpr uint32_t LEVEL_HOLD_MS          = 1000;   // a new level must hold this long ...
 constexpr uint32_t LEVEL_RECENT_MS        = 5000;   // ... and have changed within this window
+// 2026-09-27 blender: 6.9 A start decaying to 1.1 A over ~2 s gave false OFF events.
+constexpr uint32_t SETTLE_MS              = 3000;   // after an event the device may still settle
+constexpr float    SETTLE_FRACTION        = 0.25f;  // opposite steps below this x the event are drift
 constexpr uint8_t  EVENT_CONFIRM_CYCLES   = 4;
 constexpr uint8_t  MAX_WEAK_CYCLES        = 2;
 // 2026-09-24 session: two switches landed in the ~2.7 s blind time after an event.

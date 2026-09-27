@@ -44,7 +44,7 @@ bool preBufferFilled = false;
 Detector::CycleDetector detector({EVENT_THRESHOLD_MIN_A, NOISE_MULTIPLIER, NOISE_ALPHA, NOISE_CAP_A,
                                   EVENT_RELEASE_RATIO, BASELINE_ALPHA, EVENT_CONFIRM_CYCLES, MAX_WEAK_CYCLES,
                                   EVENT_COOLDOWN_MS, REJECT_COOLDOWN_MS, NOISE_FREEZE_MS,
-                                  LEVEL_ALPHA, LEVEL_HOLD_MS, LEVEL_RECENT_MS});
+                                  LEVEL_ALPHA, LEVEL_HOLD_MS, LEVEL_RECENT_MS, SETTLE_MS, SETTLE_FRACTION});
 portMUX_TYPE detMux = portMUX_INITIALIZER_UNLOCKED;
 volatile bool capturingEvent = false;
 volatile bool analysisPending = false;
@@ -351,7 +351,7 @@ void analyseEvent() {
 
   // Resume detection from the new level (same rule as the tested logger).
   portENTER_CRITICAL(&detMux);
-  detector.eventAnalysed(afterA, millis());
+  detector.eventAnalysed(afterA, millis(), on ? stepA : -stepA);
   portEXIT_CRITICAL(&detMux);
   analysisPending = false;
 }

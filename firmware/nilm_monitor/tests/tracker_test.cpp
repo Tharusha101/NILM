@@ -74,6 +74,20 @@ int main() {
     CHECK(t.nextClosed(d, off, why) && why == OFF_MATCHED_BY_LEVEL);
     CHECK(t.device(fan).active && t.activeCount() == 1);
   }
+  {  // Blender (2026-09-27): ON measured 1.55 A mid spin-up, runs at 1.08 A alone -> corrected down.
+    DeviceTracker t(CFG); bool merged; float err;
+    const int b = t.onEvent("unknown", false, 1.55f, 0, merged);
+    for (uint32_t ms = 1000; ms <= 10000; ms += 1000) t.tick(ms, 1.08f);
+    CHECK(std::fabs(t.device(b).currentA - 1.08f) < 0.01f);
+    CHECK(t.offEvent(1.08f, 0.0f, 10000, err) == b && err < 0.05f);
+  }
+  {  // ...but not when another device runs too (RMS of mixed loads is not their sum)
+    DeviceTracker t(CFG); bool merged;
+    t.onEvent("Heater", true, 4.3f, 0, merged);
+    const int f = t.onEvent("unknown", false, 0.17f, 60000, merged);
+    for (uint32_t ms = 61000; ms <= 70000; ms += 1000) t.tick(ms, 4.25f);
+    CHECK(std::fabs(t.device(f).currentA - 0.17f) < 1e-6);
+  }
   {  // Reconciliation must not grow an old device: after the ramp window nothing changes.
     DeviceTracker t(CFG); bool merged;
     const int k = t.onEvent("Heater", true, 6.0f, 0, merged);

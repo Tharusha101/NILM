@@ -8,7 +8,7 @@
 #include <vector>
 #include "../NILM_Monitor/detector.h"
 
-static const Detector::Config CFG{0.10f, 4.0f, 0.02f, 0.5f, 0.4f, 0.01f, 4, 2, 300, 250, 2000, 0.2f, 1000, 5000};
+static const Detector::Config CFG{0.10f, 4.0f, 0.02f, 0.5f, 0.4f, 0.01f, 4, 2, 300, 250, 2000, 0.2f, 1000, 5000, 3000, 0.25f};
 static int failures = 0;
 #define CHECK(c, msg) do { if (!(c)) { std::printf("  FAIL: %s\n", msg); ++failures; } } while (0)
 
@@ -26,8 +26,8 @@ Result run(const std::vector<float> &cycles, bool verbose = false) {
     r.maxThreshold = std::fmax(r.maxThreshold, d.threshold());
     if (busy > 0 && --busy == 0) {
       float after = 0; for (int j = 1; j <= 10; ++j) after += cycles[k - j]; after /= 10;
-      d.eventAnalysed(after, t);
-      const float change = after - before; r.sumChange += change;
+      const float change = after - before;
+      d.eventAnalysed(after, t, change); r.sumChange += change;
       (change > 0 ? r.on : r.off)++;
       if (verbose) std::printf("    %6.2fs EVENT %+.2f A\n", t / 1000.0, change);
       continue;
@@ -116,6 +116,16 @@ int main() {
     Result r = run(s, true);
     CHECK(r.on + r.levelUp == 1 && r.off + r.levelDown == 1, "ON and OFF reported");
     CHECK(r.maxThreshold < 0.2f, "threshold not raised by the fan"); }
+
+  std::printf("10. blender as recorded 10:08:54: 6.9 A start decaying to 1.1 A over ~2 s, off after 12 s\n");
+  { std::vector<float> s = steady(0, 300);
+    add(s, {6.92f, 6.25f, 5.15f, 4.35f, 3.76f, 3.33f, 3.01f, 2.74f, 2.53f, 2.38f, 2.25f, 2.13f, 2.03f, 1.94f, 1.86f, 1.80f,
+            1.74f, 1.69f, 1.59f, 1.56f, 1.46f, 1.44f, 1.40f, 1.40f, 1.35f, 1.36f, 1.34f, 1.32f, 1.30f, 1.29f, 1.27f, 1.28f,
+            1.25f, 1.23f, 1.22f, 1.21f, 1.21f, 1.19f, 1.19f, 1.20f, 1.19f});
+    for (int i = 0; i < 100; ++i) s.push_back(1.19f - 0.11f * i / 100.0f);   // 1.19 -> 1.08 A over 2 s (event #37 buffer)
+    add(s, steady(1.08f, 450, 0.02f)); add(s, steady(0.0f, 300));
+    Result r = run(s, true);
+    CHECK(r.on == 1 && r.off == 1 && r.levelUp + r.levelDown == 0, "exactly one ON and one OFF, no false OFF from the settling tail"); }
 
   std::printf("7. idle line with ADC noise\n");
   { Result r = run(steady(0.0f, 6000, 0.003f)); CHECK(r.on + r.off + r.levelUp + r.levelDown + r.transients == 0, "nothing reported"); }
