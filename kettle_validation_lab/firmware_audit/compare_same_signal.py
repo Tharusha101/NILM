@@ -55,7 +55,7 @@ def main():
                   for g in groups]
     result = {'recordings_verified_and_reproduced': len(rows),
               'maximum_absolute_feature_difference_from_committed_table': max_error,
-              'source_sha256': hashlib.sha256((root/'currentespcode/code').read_bytes()).hexdigest(),
+              'source_sha256': hashlib.sha256((root/'archive/currentespcode/code').read_bytes()).hexdigest(),
               'scope': 'Same DC-adjusted 200 ms WHITED samples; Python double precision; no ADC or timing emulation',
               'group_medians': group_rows, 'records': rows}
     (HERE/'same_signal_results.json').write_text(json.dumps(result, indent=2)+'\n', encoding='utf-8')

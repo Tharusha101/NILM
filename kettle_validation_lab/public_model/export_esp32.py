@@ -16,7 +16,7 @@ import sklearn
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
-OUT = ROOT/'firmware/c3_model_test'
+OUT = ROOT/'archive/firmware/c3_model_test'
 SKETCH = OUT/'NILM_C3_Model_Test'
 FIELDS = ['loaded_rms_a','steady_peak_a','crest_factor','h1_peak_a',
           'h3_ratio','h5_ratio','h7_ratio','partial_thd']

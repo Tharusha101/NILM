@@ -7,7 +7,7 @@ The exact fitted model is tracked losslessly as `reports/public_model.zip`
 Only load trusted pickle files. The loose pickle is ignored to avoid duplicating
 the 58 MB artifact. `export_esp32.py` also reads the ZIP directly when needed.
 
-See [the C3 model-test firmware](../../firmware/c3_model_test/README.md) for
+See [the C3 model-test firmware](../../archive/firmware/c3_model_test/README.md) for
 upload instructions, exact-export parity and the external accuracy limitation.
 The model was exported with scikit-learn 1.9.0; no retraining was performed.
 

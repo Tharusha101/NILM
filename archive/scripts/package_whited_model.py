@@ -3,15 +3,15 @@ from pathlib import Path
 import hashlib
 import json
 import zipfile
-ROOT=Path(__file__).resolve().parents[1]
-FW=ROOT/'firmware/whited_logger_test'
+ROOT=Path(__file__).resolve().parents[2]
+FW=ROOT/'archive/firmware/whited_logger_test'
 REPORTS=ROOT/'kettle_validation_lab/whited_model/reports'
-OUT=ROOT/'outputs/whited_model_20260917'
+OUT=ROOT/'archive/outputs/whited_model_20260917'
 sha=lambda p:hashlib.sha256(p.read_bytes()).hexdigest()
 model_report=json.loads((REPORTS/'report.json').read_text())
 model_header=FW/'WHITED_Logger_Model/whited_model.h'
 assert sha(model_header)==model_report['export']['header_sha256']
-assert model_header.read_bytes()==(ROOT/'firmware/whited_tinyml/WHITED_TinyML/whited_model.h').read_bytes()
+assert model_header.read_bytes()==(ROOT/'archive/firmware/whited_tinyml/WHITED_TinyML/whited_model.h').read_bytes()
 binary=FW/'.pio/build/c3_whited_logger/firmware.bin'
 verification=dict(build='SUCCESS',target='ESP32-C3 SuperMini (generic C3 DevKitM target, DIO, native USB)',
                   platform='espressif32@6.13.0',arduino_core='2.0.17',

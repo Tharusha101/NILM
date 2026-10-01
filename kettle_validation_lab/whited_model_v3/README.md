@@ -1,7 +1,7 @@
 # WHITED v3: 6-class current-only model for the ESP32-C3
 
 Supersedes the v1/v2 experiments (left unchanged in their folders). Firmware:
-`../../firmware/whited_logger_v3`.
+`../../archive/firmware/whited_logger_v3`.
 
 ## What changed from v1
 
@@ -65,5 +65,5 @@ cd kettle_validation_lab/whited_model_v3
 python train.py                                   # numpy 2.4.6, scikit-learn 1.9.0, LLVM clang++
 & "C:/Program Files/LLVM/bin/clang++.exe" -std=c++17 -O2 -ffp-contract=off -D_CRT_SECURE_NO_WARNINGS parity.cpp -o parity.exe
 .\parity.exe cache\parity_inputs.bin > cache\parity_actual.csv
-cd ../../firmware/whited_logger_v3; pio run
+cd ../../archive/firmware/whited_logger_v3; pio run
 ```

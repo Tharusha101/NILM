@@ -65,7 +65,7 @@ def catchup_times(count, pause_us):
 
 
 def main():
-    assert hashlib.sha256((ROOT/'currentespcode/code').read_bytes()).hexdigest() == SOURCE_SHA
+    assert hashlib.sha256((ROOT/'archive/currentespcode/code').read_bytes()).hexdigest() == SOURCE_SHA
     synthetic = []
     for count in [640, 1600]:
         t = np.arange(count)/4000

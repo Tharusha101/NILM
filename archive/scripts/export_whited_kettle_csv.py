@@ -15,7 +15,7 @@ import zipfile
 import numpy as np
 import soundfile as sf
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parents[2]
 COMPARISON = ROOT / 'kettle_validation_lab/public_comparison'
 sys.path.insert(0, str(COMPARISON))
 from features import FACTORS, NAME

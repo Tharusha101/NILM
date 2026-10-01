@@ -1,9 +1,9 @@
 """Build the experimental model-test sketch from the preserved v2 acquisition source."""
 from pathlib import Path
 
-ROOT=Path(__file__).resolve().parents[1]
-source=ROOT/'firmware/c3_validated/NILM_C3_Validated/NILM_C3_Validated.ino'
-target=ROOT/'firmware/c3_model_test/NILM_C3_Model_Test/NILM_C3_Model_Test.ino'
+ROOT=Path(__file__).resolve().parents[2]
+source=ROOT/'archive/firmware/c3_validated/NILM_C3_Validated/NILM_C3_Validated.ino'
+target=ROOT/'archive/firmware/c3_model_test/NILM_C3_Model_Test/NILM_C3_Model_Test.ino'
 text=source.read_text(encoding='utf-8')
 text=text.replace('// NILM-C3 acquisition experiment v2.0.0; ESP32-C3 SuperMini + MCP3202 CH0.',
                   '// NILM-C3 Model Test v0.1: experimental existing PLAID model, not validated local accuracy.')

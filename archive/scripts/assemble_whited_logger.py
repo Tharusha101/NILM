@@ -1,8 +1,8 @@
 """Add the WHITED model to a separate copy of the user's September logger."""
 from pathlib import Path
 import shutil
-ROOT=Path(__file__).resolve().parents[1]
-out=ROOT/'firmware/whited_logger_test/WHITED_Logger_Model'
+ROOT=Path(__file__).resolve().parents[2]
+out=ROOT/'archive/firmware/whited_logger_test/WHITED_Logger_Model'
 out.mkdir(parents=True,exist_ok=True)
 text=(ROOT/'kettle_validation_lab/whited_model/reference_logger.txt').read_text()
 text=text.replace('#include <MCP3202.h>','#include "MCP3202.h"\n#include "whited_model.h"')
@@ -66,5 +66,5 @@ text=text.replace('    delay(500);','''    delay(2000);
     }
     Serial.println("MODEL_SELF_TEST=PASS");''',1)
 (out/'WHITED_Logger_Model.ino').write_text(text)
-shutil.copyfile(ROOT/'firmware/whited_tinyml/WHITED_TinyML/whited_model.h',out/'whited_model.h')
+shutil.copyfile(ROOT/'archive/firmware/whited_tinyml/WHITED_TinyML/whited_model.h',out/'whited_model.h')
 print(out)

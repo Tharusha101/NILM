@@ -6,13 +6,13 @@ from pathlib import Path
 import shutil
 import subprocess
 import zipfile
-ROOT=Path(__file__).resolve().parents[1]
+ROOT=Path(__file__).resolve().parents[2]
 LAB=ROOT/'kettle_validation_lab/whited_model'
-OUT=ROOT/'outputs/whited_model_20260917/offline_test'
+OUT=ROOT/'archive/outputs/whited_model_20260917/offline_test'
 OUT.mkdir(parents=True,exist_ok=True)
 report=json.loads((LAB/'reports/report.json').read_text())
 for name in ['replay.py','offline_predict.cpp']:shutil.copyfile(LAB/name,OUT/name)
-shutil.copyfile(ROOT/'firmware/whited_logger_test/WHITED_Logger_Model/whited_model.h',OUT/'whited_model.h')
+shutil.copyfile(ROOT/'archive/firmware/whited_logger_test/WHITED_Logger_Model/whited_model.h',OUT/'whited_model.h')
 with (LAB/'reports/training_features.csv').open(newline='') as stream:
     reader=csv.DictReader(stream);fields=reader.fieldnames;rows=[r for r in reader if r['split']=='test']
 assert len(rows)==80 and len({r['group'] for r in rows})==9

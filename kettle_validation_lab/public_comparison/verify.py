@@ -23,7 +23,7 @@ out.mkdir(exist_ok=True)
 (out/'test_results.txt').write_text('\n\n'.join(logs),encoding='utf-8')
 data=json.loads((out/'comparison.json').read_text())
 raw=LAB/'data/raw/nilm_kettle_100_events.csv'
-original=LAB.parent/'NILM_ESP32_Codex_Starter/data/nilm_kettle_100_events.csv'
+original=LAB.parent/'archive/NILM_ESP32_Codex_Starter/data/nilm_kettle_100_events.csv'
 hashes=[hashlib.sha256(p.read_bytes()).hexdigest() for p in [raw,original]]
 raw_ok=all(h==data['local_source_sha256'] for h in hashes)
 record=dict(suites=results,raw_files_unchanged=raw_ok,local_raw_sha256=hashes[0],

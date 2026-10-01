@@ -87,7 +87,7 @@ def fetch(item, destination):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--destination', type=Path,
-                        default=Path(__file__).resolve().parents[2] / 'datasets/PLAID/v2')
+                        default=Path(__file__).resolve().parents[3] / 'datasets/PLAID/v2')
     args = parser.parse_args()
     args.destination.mkdir(parents=True, exist_ok=True)
     with urllib.request.urlopen(API, timeout=60) as response:

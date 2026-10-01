@@ -2,7 +2,7 @@ import fs from 'node:fs/promises';
 import path from 'node:path';
 import {Workbook, SpreadsheetFile} from '@oai/artifact-tool';
 const root='C:/Users/User/NILM';
-const out=path.join(root,'outputs/whited_model_20260917');
+const out=path.join(root,'archive/outputs/whited_model_20260917');
 const reports=path.join(root,'kettle_validation_lab/whited_model/reports');
 const report=JSON.parse(await fs.readFile(path.join(reports,'report.json'),'utf8'));
 const wb=Workbook.create();

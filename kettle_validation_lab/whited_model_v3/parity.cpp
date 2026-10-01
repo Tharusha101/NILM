@@ -1,7 +1,7 @@
 // Host checks: forest parity against sklearn and the boot self-test.
 #include <cstdio>
 #include <vector>
-#include "../../firmware/whited_logger_v3/WHITED_Logger_V3/v3_self_test.h"
+#include "../../archive/firmware/whited_logger_v3/WHITED_Logger_V3/v3_self_test.h"
 int main(int argc, char **argv) {
   unsigned failures = 0;
   const bool self = WhitedV3SelfTest::run(failures);

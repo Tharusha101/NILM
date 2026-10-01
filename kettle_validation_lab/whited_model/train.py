@@ -12,7 +12,7 @@ from sklearn.metrics import accuracy_score, balanced_accuracy_score, classificat
 HERE=Path(__file__).resolve().parent
 OUT=HERE/'reports'
 ROOT=HERE.parents[1]
-DEPLOY=ROOT/'firmware/whited_tinyml/WHITED_TinyML'
+DEPLOY=ROOT/'archive/firmware/whited_tinyml/WHITED_TinyML'
 FIELDS=['steady_rms_a','steady_peak_a','crest_factor','h1_peak_a','h3_ratio','h5_ratio','h7_ratio','thd_h3_h5_h7']
 SEED=20260917
 

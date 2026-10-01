@@ -3,7 +3,7 @@ import csv,hashlib,json,pickle,shutil,subprocess,zipfile
 from pathlib import Path
 import numpy as np
 HERE=Path(__file__).resolve().parent;ROOT=HERE.parents[1];REPORTS=HERE/'reports'
-OUT=ROOT/'outputs/whited_model_v2/offline_test';OUT.mkdir(parents=True,exist_ok=True)
+OUT=ROOT/'archive/outputs/whited_model_v2/offline_test';OUT.mkdir(parents=True,exist_ok=True)
 report=json.loads((REPORTS/'report.json').read_text())
 with zipfile.ZipFile(REPORTS/'model.zip') as z:bundle=pickle.loads(z.read('model.pkl'))
 model=bundle['model'];fields=bundle['features'];assert len(fields)==8
