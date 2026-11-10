@@ -16,7 +16,7 @@ from pathlib import Path
 import numpy as np
 
 HERE=Path(__file__).resolve().parent
-LAB=HERE.parents[2]/'kettle_validation_lab/whited_model_v3'
+LAB=HERE.parents[2]/'ml/whited_model_v3'
 AMPS_PER_COUNT=3.3/4095*13.18
 BUF,PRE_ON=4800,1520
 rng=np.random.default_rng(7)

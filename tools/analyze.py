@@ -1,6 +1,6 @@
 """Summarise a NILM monitor log: timeline, model predictions and setting checks.
 
-Usage: python tools/analyze.py logs/<name>.log [--since HH:MM] [--timeline]
+Usage: python tools/analyze.py data/local/logs/<name>.log [--since HH:MM] [--timeline]
 """
 import json,sys
 from collections import Counter,defaultdict

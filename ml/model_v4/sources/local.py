@@ -12,7 +12,7 @@ from pathlib import Path
 import numpy as np
 
 HERE=Path(__file__).resolve().parents[1]
-LOGS=HERE.parents[1]/'firmware/nilm_monitor/logs'
+LOGS=HERE.parents[1]/'data/local/logs'
 OUT=HERE/'snippets'
 
 # (log file, event number) -> (label, appliance). From the user's reports:

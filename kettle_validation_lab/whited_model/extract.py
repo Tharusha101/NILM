@@ -11,7 +11,7 @@ import soundfile as sf
 
 HERE=Path(__file__).resolve().parent
 ROOT=HERE.parents[1]
-DATA=ROOT/'datasets_pulic/WHITED/DATEN'
+DATA=ROOT/'data/public/WHITED/DATEN'
 OUT=HERE/'reports'
 FIELDS=['steady_rms_a','steady_peak_a','crest_factor','h1_peak_a','h3_ratio','h5_ratio','h7_ratio','thd_h3_h5_h7']
 FACTORS={'MK1':(1033.64,61.4835),'MK2':(861.15,60.2),'MK3':(988.926,60.9562)}

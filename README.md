@@ -77,7 +77,7 @@ Every appliance has its own switch-on signature. These are real captures from th
 **Model v4** has 9 classes and is trained on public datasets (WHITED, TDHA) plus recordings from this board.
 It scores 84% accuracy on public data (77% group-balanced) and gets the top choice right for 96% of local events.
 The local figure is optimistic because events from one session look alike.
-[Full model report →](kettle_validation_lab/model_v4/README.md)
+[Full model report →](ml/model_v4/README.md)
 
 ## Hardware
 
@@ -101,32 +101,38 @@ The range is about 15 A RMS. More detail is in [`firmware/nilm_monitor/`](firmwa
 cd firmware/nilm_monitor
 pio run -t upload
 
-# 2. Watch it live (Windows): double-click "Start NILM Viewer.bat"
+# 2. Watch it live (Windows), from the repository root: double-click "Start NILM Viewer.bat"
 #    or: tools/.venv_viewer/Scripts/python tools/nilm_viewer.py
 ```
 
 **Teach it your own appliances:** keep *Save raw waveforms* ticked in the Viewer and switch an
 appliance on and off 10–20 times. Then add those events to
-[`kettle_validation_lab/model_v4/sources/local.py`](kettle_validation_lab/model_v4/sources/local.py)
-and retrain ([steps](kettle_validation_lab/model_v4/README.md#reproduce)).
+[`ml/model_v4/sources/local.py`](ml/model_v4/sources/local.py)
+and retrain ([steps](ml/model_v4/README.md#reproduce)).
 
 ## Repository
 
 ```
-firmware/nilm_monitor/        firmware, NILM Viewer, recorder, host tests, session logs
-kettle_validation_lab/
-  model_v4/                   current model: data sources, features, training, export
-  whited_model_v3/            previous model + feature cache used by v4
-  …                           earlier kettle validation and public-data comparison
-docs/                         hardware handoff, capture interface, audits, data notes
-hardware/                     hardware notes
-archive/                      earlier firmware and experiments, kept for reference
+firmware/nilm_monitor/   ESP32-C3 firmware and its host tests
+ml/
+  model_v4/              current model: data sources, features, training, export
+  whited_model_v3/       previous model + the WHITED feature cache v4 builds on
+tools/                   NILM Viewer, serial recorder, log analysis
+data/
+  local/logs/            this board's own recordings (the local dataset)
+  public/                WHITED, TDHA downloads (not in Git)
+hardware/                hardware notes (schematic and calibration record to come)
+docs/                    roadmap, capture interface, hardware handoff, audits
+kettle_validation_lab/   historical: first kettle validation, public-data comparison, models v1-v2
+archive/                 earlier firmware and experiments, kept for reference
 ```
 
 Raw public datasets are not stored in Git. The scripts download or stream them and can rebuild
 every derived snippet and feature.
 
 ## Roadmap
+
+The research and product plan is in [docs/ROADMAP.md](docs/ROADMAP.md). Feature checklist:
 
 - [x] Event detection, background subtraction and device tracking on the ESP32-C3
 - [x] On-device classifier with a boot self-test, trained on public and local data

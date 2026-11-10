@@ -3,7 +3,10 @@ import json,shutil,subprocess
 from pathlib import Path
 import numpy as np
 HERE=Path(__file__).resolve().parent;FW=HERE.parents[1]/'firmware/nilm_monitor/NILM_Monitor'
-shutil.copyfile(HERE/'feature_v4.h',FW/'feature_v4.h');shutil.copyfile(HERE/'reports/model_v4.h',FW/'model_v4.h')
+# feature_v4.h is text=auto here (CRLF on a Windows checkout) but -text in the firmware, committed with LF:
+# write the canonical LF bytes so the copy stays byte-identical. model_v4.h is copied as generated.
+(FW/'feature_v4.h').write_bytes((HERE/'feature_v4.h').read_bytes().replace(b'\r\n',b'\n'))
+shutil.copyfile(HERE/'reports/model_v4.h',FW/'model_v4.h')
 subprocess.run(['C:/Program Files/LLVM/bin/clang++.exe','-std=c++17','-O2','-ffp-contract=off','-D_CRT_SECURE_NO_WARNINGS',
                 str(HERE/'parity.cpp'),'-o',str(HERE/'parity.exe')],check=True)
 p=subprocess.run([str(HERE/'parity.exe'),str(HERE/'cache/parity_inputs.bin')],capture_output=True,text=True)

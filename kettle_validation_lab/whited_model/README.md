@@ -25,7 +25,7 @@ or the recognition of appliances outside the nine classes.
 
 ## Data and split
 
-The local `datasets_pulic/WHITED/DATEN` main directory contains 1,339 original
+The local `data/public/WHITED/DATEN` main directory contains 1,339 original
 FLAC files, 56 filename labels before merging Hairdryer into HairDryer. Nested
 MIXED, notUsed and experiment folders are deliberately outside this experiment.
 Every input file is hashed in `reports/source_manifest.json`. The malformed,

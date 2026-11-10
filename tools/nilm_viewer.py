@@ -2,7 +2,7 @@
 
 Start with "Start NILM Viewer.bat" (or: tools/.venv_viewer/Scripts/python tools/nilm_viewer.py).
 Connects to the board's USB serial port, shows current, events, the model's class
-scores, running and finished devices, and saves everything to logs/viewer_*.log in
+scores, running and finished devices, and saves everything to data/local/logs/viewer_*.log in
 the same format as tools/record.py (so tools/analyze.py can read it).
 """
 import datetime,glob,json,os,queue,subprocess,sys,threading,time
@@ -13,7 +13,7 @@ import serial
 from serial.tools import list_ports
 
 HERE=Path(__file__).resolve().parent
-LOGS=HERE.parent/'logs'
+LOGS=HERE.parent/'data/local/logs'
 CHART_SECONDS=300
 POLL_STATUS_S=2.0          # ask the board for a status line this often (live readings)
 ESPRESSIF_VID=0x303A

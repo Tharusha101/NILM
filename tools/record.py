@@ -1,7 +1,7 @@
 """Record the NILM monitor's serial output with PC timestamps.
 
 Usage:
-  python tools/record.py COM12 <seconds> logs/<name>.log [--reset] [--raw]
+  python tools/record.py COM12 <seconds> data/local/logs/<name>.log [--reset] [--raw]
 
 --raw     send "raw on" so every event also logs its raw waveform (for diagnosis/retraining)
 --reset   restart the board first (via esptool, as used for uploads). Keep all

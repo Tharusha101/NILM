@@ -9,7 +9,7 @@ ROOT=HERE.parents[1]
 FACTORS={'MK1':61.4835,'MK2':60.2,'MK3':60.9562}
 with (HERE.parent/'whited_model/reports/training_features.csv').open(newline='') as f:rows=list(csv.DictReader(f))
 for n,r in enumerate(rows):
-    p=ROOT/'datasets_pulic/WHITED/DATEN'/r['source_file']
+    p=ROOT/'data/public/WHITED/DATEN'/r['source_file']
     assert hashlib.sha256(p.read_bytes()).hexdigest()==r['sha256']
     data,fs=sf.read(p,always_2d=True);assert fs==44100
     current=resample_poly(data,40,441,axis=0,window=('kaiser',5.0))[:,1]*FACTORS[r['kit']]

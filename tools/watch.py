@@ -1,6 +1,6 @@
 """Print one short line per event from a growing monitor log (for live watching).
 
-Usage: tail -n 0 -F logs/<name>.log | python -u tools/watch.py
+Usage: tail -n 0 -F data/local/logs/<name>.log | python -u tools/watch.py
 Prints events, finished devices, boots, disconnects, and status lines only when
 the detector threshold rises above 0.2 A (a sign of inflated noise).
 """

@@ -23,10 +23,15 @@ Thumbs.db
 .DS_Store
 
 # Raw public datasets (multi-GB; download scripts and manifests are tracked instead)
-datasets_pulic/
+data/public/
 
 # Compiled host tools and regenerated test data
 *.exe
 firmware/nilm_monitor/tests/mix.bin
 firmware/nilm_monitor/tests/mix_cases.csv
 *.inspect.ndjson
+
+# Viewer environment, JS tooling leftovers
+tools/.venv_viewer/
+.venv_viewer/
+node_modules

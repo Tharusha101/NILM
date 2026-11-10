@@ -60,8 +60,8 @@ out-of-fold predictions: `reports/oof_predictions.csv`.
 ## Reproduce
 
 ```powershell
-cd kettle_validation_lab/whited_model_v3
-..\.venv_compare\Scripts\python.exe cache.py      # soundfile + scipy
+cd ml/whited_model_v3
+python cache.py      # soundfile + scipy
 python train.py                                   # numpy 2.4.6, scikit-learn 1.9.0, LLVM clang++
 & "C:/Program Files/LLVM/bin/clang++.exe" -std=c++17 -O2 -ffp-contract=off -D_CRT_SECURE_NO_WARNINGS parity.cpp -o parity.exe
 .\parity.exe cache\parity_inputs.bin > cache\parity_actual.csv

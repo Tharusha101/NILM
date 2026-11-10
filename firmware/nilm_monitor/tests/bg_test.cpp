@@ -1,6 +1,7 @@
 // Host test: background subtraction + model, exactly as the firmware runs them.
 // Input records: [u32 len][u32 search_start][u32 search_end][f32 fs][f32 x[len]]
 // Output per record: raw_status,raw_best,raw_acc,bg_applied,bg_status,bg_best,bg_acc,residual,device_a,period
+#include <cstdint>
 #include <cstdio>
 #include <vector>
 #include "../NILM_Monitor/background.h"

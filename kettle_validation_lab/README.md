@@ -1,5 +1,9 @@
 # Isolated kettle validation lab
 
+> **Historical.** This folder holds the first kettle validation, the public-data comparison and
+> models v1-v2. The current pipeline is in [`../ml/`](../ml/README.md). It stays at this path because
+> its scripts and audit records refer to it.
+
 An additional offline experiment compares the local summaries with downloaded
 WHITED kettle waveforms: [public comparison](public_comparison/README.md) and
 [preliminary results](public_comparison/reports/REPORT.md). It has its own

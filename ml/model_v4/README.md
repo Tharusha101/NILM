@@ -89,7 +89,7 @@ Design decisions made during this run (all in the code):
 
 ## Local data (2026-09-27): model `v4-10ac6b5f79bc`
 
-`sources/local.py` adds the ESP32-C3's own raw event captures (`firmware/nilm_monitor/logs`),
+`sources/local.py` adds the ESP32-C3's own raw event captures (`data/local/logs`),
 labelled only from what the user reported switching (kettle, heater, toaster, two fans,
 blender -> Mixer). Charger events, unidentified devices and late triggers are excluded.
 Each local event is its own group, so these rows are evaluated leave-one-event-out.
@@ -125,11 +125,11 @@ Public data only: accuracy 84.2%, group-balanced 77.3%
 ## Reproduce
 
 ```powershell
-cd kettle_validation_lab/model_v4
+cd ml/model_v4
 python sources/whited.py                                      # needs ../whited_model_v3/cache
-..\.venv_compare\Scripts\python.exe sources/tdha.py fetch --mb 150
+python sources/tdha.py fetch --mb 150
 & "C:/Program Files/LLVM/bin/clang++.exe" -std=c++17 -O2 -ffp-contract=off -D_CRT_SECURE_NO_WARNINGS native_extract.cpp -o native_extract.exe
-python sources/local.py         # the board's captures in firmware/nilm_monitor/logs
+python sources/local.py         # the board's captures in data/local/logs
 python extract_features.py
 python train.py
 python verify.py        # copies feature_v4.h + model_v4.h into firmware/nilm_monitor
