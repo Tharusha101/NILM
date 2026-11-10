@@ -23,6 +23,7 @@ Goal: take the working prototype to research quality, then to a product. Plan: `
 - **Never edit recordings** in `data/local/logs/` or raw public data. Corrections go into label/metadata files.
 - **Feature code must stay bit-identical between PC and firmware.** `feature_v4.h` and `background.h`
   are shared; after any change run the parity program and the boot self-test data must still match.
+  `ml/model_v4/devparity.py` checks the board's logged events (needs `native_extract.exe`).
 - **Generated headers are not edited by hand**: `model_v4.h` (from `ml/model_v4/train.py`) and `feature_v4.h`
   in the firmware are copied there by `ml/model_v4/verify.py`. `v4_self_test.h` and `nilm_model.h` are hand-written.
 - Line endings: `core.autocrlf=true` checks `ml/**` out as CRLF, but the firmware `feature_v4.h` is committed LF and

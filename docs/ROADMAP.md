@@ -23,8 +23,8 @@ collected for research is the same data a product needs.
 emulation of the device's own signal path, recognise appliances on a few-dollar current-only
 microcontroller in homes it has never seen, and how much local data closes the remaining gap?
 
-What exists already and is unusual: bit-identical feature code on PC and device with a boot
-self-test; training data passed through ADC quantisation, background subtraction and gain
+What exists already and is unusual: the same feature code on PC and device, bit-identical on the boot
+self-test waveforms and equal to print precision on 30 logged events (`ml/model_v4/devparity.py`); training data passed through ADC quantisation, background subtraction and gain
 variation; a confidence gate that abstains.
 
 | # | Work | Why it is needed |

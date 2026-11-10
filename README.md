@@ -60,8 +60,10 @@ Every appliance has its own switch-on signature. These are real captures from th
    that ignores spikes and waits for loads that settle slowly, such as motors.
 3. **Isolate.** The firmware keeps the 400 ms before the switch and the 800 ms after it.
    It then subtracts the load that was already running, leaving only the new appliance.
-4. **Classify.** 32 current features go into a compact tree model. The feature code
-   is shared bit for bit between training on the PC and the board, and a self-test at boot checks this.
+4. **Classify.** 32 current features go into a compact tree model. The PC and the board compile the
+   same feature source. A boot self-test checks that 9 stored waveforms give bit-identical features
+   on both. On 30 real events from the board, the PC reproduces all 32 logged features to the 6 digits
+   the board prints ([`ml/model_v4/devparity.py`](ml/model_v4/devparity.py)).
 5. **Track.** Each switch-off is matched to the device that switched on, which gives its run time and energy.
 
 ## Results on real hardware

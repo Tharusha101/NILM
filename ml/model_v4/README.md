@@ -121,6 +121,8 @@ Public data only: accuracy 84.2%, group-balanced 77.3%
   `background.h` then `feature_v4.h`.
 - `extract_features.py` — all snippets -> 3 variants -> `reports/features_v4.csv`
   (every row, including rejected ones and the reason).
+- `devparity.py`, `devparity_predict.cpp` - board vs PC check on the board's own logged events: rebuilds
+  the board's float input from the raw dump, compares the 32 logged features and the classification.
 
 ## Reproduce
 
