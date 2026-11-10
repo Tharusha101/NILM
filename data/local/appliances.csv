@@ -1,0 +1,9 @@
+appliance,label,make,model,rated_power_w,notes
+kettle,Kettle,,,,
+heater,Heater,,,,
+fan,Fan,,,,
+fan2,Fan,,,,second fan
+toaster,Toaster,,,,
+blender,Blender,,,,
+waffle_maker,WaffleMaker,,,,
+laptop_charger,,,,,background load only (2026-09-24)

@@ -107,7 +107,7 @@ pio run -t upload
 
 **Teach it your own appliances:** keep *Save raw waveforms* ticked in the Viewer and switch an
 appliance on and off 10–20 times. Then add those events to
-[`ml/model_v4/sources/local.py`](ml/model_v4/sources/local.py)
+[`data/local/labels.csv`](data/local/labels.csv) (and the log to `sessions.csv`, see [data/README.md](data/README.md))
 and retrain ([steps](ml/model_v4/README.md#reproduce)).
 
 ## Repository

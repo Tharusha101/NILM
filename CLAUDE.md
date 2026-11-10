@@ -61,10 +61,11 @@ for voltage), 4 kHz sampling, calibration 13.18 A/V, 50 Hz / 230 V assumed. Seri
 - Branch `restructure`: repo reorganised into the layout above, verified on Windows (root `.venv`, Python 3.11):
   39 lab tests, detector/tracker host tests, `pio run`, viewer start + log path, and the `ml/model_v4` pipeline
   reproduces model `v4-10ac6b5f79bc` exactly (same features CSV, same pickle) when run with the 26 labels it was trained on.
-- Known issues: `local.py` holds 5 labels added 2026-09-27 (4 blender retests, waffle maker -> Heater) that the
+- Known issues: `data/local/labels.csv` holds 5 labels added 2026-09-27 (4 blender retests, waffle maker -> Heater) that the
   current model was **not** trained on; a plain rerun of the pipeline produces a new model.
   `tests/mix_test.py` still assumes the 6-class v3 model and fails with v4.
-  `hardware/` has no schematic; no LICENSE; no CI; labels for local data are hard-coded in `ml/model_v4/sources/local.py`.
+  `hardware/` has no schematic; no LICENSE; no CI;
+  `data/local/sessions.csv` has blank location/house/firmware fields to fill.
 - Model v4: 9 classes, 84% accuracy on public data (77% group-balanced), 26 local events. Weakest point:
   unknown appliances often get a confident wrong label.
 

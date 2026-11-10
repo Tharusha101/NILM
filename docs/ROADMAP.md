@@ -10,7 +10,7 @@ collected for research is the same data a product needs.
 
 - [x] Repository split into `firmware/`, `ml/`, `tools/`, `data/`, `docs/` (2026-11-10)
 - [x] One `requirements.txt`
-- [ ] `data/local/sessions.csv` and `data/local/labels.csv` (see `data/README.md`); remove labels from `local.py`
+- [x] `data/local/sessions.csv` and `data/local/labels.csv` (see `data/README.md`); remove labels from `local.py` (2026-11-10; blank fields still to fill)
 - [ ] `experiments/`: one config file in, one result file out, fixed seeds
 - [ ] CI: host tests (`firmware/nilm_monitor/tests`), feature parity PC vs firmware, a small training smoke test
 - [ ] `hardware/`: schematic, bill of materials, pin table, calibration procedure with measured values

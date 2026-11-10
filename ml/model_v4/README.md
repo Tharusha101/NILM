@@ -90,7 +90,7 @@ Design decisions made during this run (all in the code):
 ## Local data (2026-09-27): model `v4-10ac6b5f79bc`
 
 `sources/local.py` adds the ESP32-C3's own raw event captures (`data/local/logs`),
-labelled only from what the user reported switching (kettle, heater, toaster, two fans,
+labelled from `data/local/labels.csv`, so far only from what the user reported switching (kettle, heater, toaster, two fans,
 blender -> Mixer). Charger events, unidentified devices and late triggers are excluded.
 Each local event is its own group, so these rows are evaluated leave-one-event-out.
 
@@ -114,7 +114,7 @@ Public data only: accuracy 84.2%, group-balanced 77.3%
 ## Files
 
 - `sources/whited.py` — WHITED snippets from `../whited_model_v3/cache`.
-- `sources/local.py` - the board's own raw captures, labelled from the user's reports.
+- `sources/local.py` - the board's own raw captures, labelled from `data/local/labels.csv`.
 - `sources/tdha.py` — reads TDHA zips remotely (central directory + first N MB of the
   first data member, streamed), finds relay switch-ons, writes snippets.
 - `feature_v4.h`, `native_extract.cpp` — device path on the PC: firmware

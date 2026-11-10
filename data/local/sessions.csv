@@ -1,0 +1,12 @@
+log_file,date,start,end,device,firmware,model_ids,boots,amps_per_volt,mains_v_nominal,sample_rate_hz,port,on_events,raw_events,labelled_events,appliances,ground_truth,location,house,notes
+bringup_20260924.log,2026-09-24,2026-09-24T12:33:40,2026-09-24T12:47:00,nilm-01,nilm-monitor-0.1,whited-v3-1d26fa3e641f,2,13.18,230,4000,COM12,0,0,0,,,,,
+live_test_20260924.log,2026-09-24,2026-09-24T12:34:14,2026-09-24T12:46:35,nilm-01,,whited-v3-1d26fa3e641f,0,,,,COM12,7,0,0,,,,,
+session_20260924.log,2026-09-24,2026-09-24T13:02:36,2026-09-24T13:54:35,nilm-01,nilm-monitor-0.1,whited-v3-1d26fa3e641f,4,13.18,230,4000,COM12,13,26,7,kettle,user_report,,,"firmware updated: faster subtraction, cooldown 300 ms, late_trigger flag, serial timeout fix; firmware updated: adaptive detection threshold (min 0.15 A, 4x noise); firmware updated: model v4 (WHITED+TDHA, 9 classes), stability gate 0.6"
+session_20260927.log,2026-09-27,2026-09-27T09:13:27,2026-09-27T09:35:22,nilm-01,nilm-monitor-0.1,v4-4824dada0508,2,13.18,230,4000,COM12,4,8,1,fan,user_report,,,"new plug location; firmware: model v4 (WHITED+TDHA, 9 classes); firmware updated: detector.h (level-change catch-up, restart on direction flip, noise freeze, late-trigger measurement)"
+viewer_20260927_093535.log,2026-09-27,2026-09-27T09:35:35,2026-09-27T09:35:58,nilm-01,,,0,,,,COM12,0,0,0,,,,,"status lines only, no events"
+viewer_20260927_093635.log,2026-09-27,2026-09-27T09:36:35,2026-09-27T09:39:38,nilm-01,,v4-4824dada0508,0,13.18,,4000,COM12,0,1,0,,,,,no boot line: amps_per_volt from raw amps_per_count
+viewer_20260927_094024.log,2026-09-27,2026-09-27T09:40:24,2026-09-27T09:50:58,nilm-01,,v4-4824dada0508,0,13.18,,4000,COM12,11,21,7,fan;heater,user_report,,,no boot line: amps_per_volt from raw amps_per_count
+viewer_20260927_095116.log,2026-09-27,2026-09-27T09:51:16,2026-09-27T10:11:16,nilm-01,,v4-4824dada0508,0,13.18,,4000,COM12,12,27,11,blender;fan;fan2;heater;toaster,user_report,,,no boot line: amps_per_volt from raw amps_per_count
+viewer_20260927_101731.log,2026-09-27,2026-09-27T10:17:31,2026-09-27T10:24:28,nilm-01,,v4-10ac6b5f79bc,0,13.18,,4000,COM12,8,15,5,blender;waffle_maker,user_report,,,no boot line: amps_per_volt from raw amps_per_count
+viewer_20261002_100259.log,2026-10-02,2026-10-02T10:02:59,,,,,0,,,,COM3,0,0,0,,,,,"header line only, no data"
+viewer_20261020_125956.log,2026-10-20,2026-10-20T12:59:56,,,,,0,,,,COM3,0,0,0,,,,,"header line only, no data"

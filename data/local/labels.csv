@@ -1,0 +1,32 @@
+log_file,boot,event,appliance,label,label_source,other_loads_on,notes
+session_20260924.log,4,1,kettle,Kettle,user_report,,
+session_20260924.log,4,3,kettle,Kettle,user_report,,
+session_20260924.log,4,5,kettle,Kettle,user_report,,
+session_20260924.log,4,7,kettle,Kettle,user_report,,
+session_20260924.log,4,12,kettle,Kettle,user_report,laptop_charger,
+session_20260924.log,4,14,kettle,Kettle,user_report,laptop_charger,
+session_20260924.log,4,16,kettle,Kettle,user_report,laptop_charger,
+session_20260927.log,2,1,fan,Fan,user_report,,
+viewer_20260927_094024.log,0,1,fan,Fan,user_report,,
+viewer_20260927_094024.log,0,12,heater,Heater,user_report,,
+viewer_20260927_094024.log,0,13,fan,Fan,user_report,heater,
+viewer_20260927_094024.log,0,16,heater,Heater,user_report,,
+viewer_20260927_094024.log,0,18,fan,Fan,user_report,,
+viewer_20260927_094024.log,0,19,heater,Heater,user_report,fan,
+viewer_20260927_094024.log,0,22,fan,Fan,user_report,,
+viewer_20260927_095116.log,0,24,fan,Fan,user_report,,
+viewer_20260927_095116.log,0,25,heater,Heater,user_report,fan,
+viewer_20260927_095116.log,0,27,heater,Heater,user_report,fan,
+viewer_20260927_095116.log,0,28,fan2,Fan,user_report,heater,"second fan; before_a 4.49 A, so the first fan was possibly still on"
+viewer_20260927_095116.log,0,32,toaster,Toaster,user_report,,
+viewer_20260927_095116.log,0,34,toaster,Toaster,user_report,,
+viewer_20260927_095116.log,0,36,blender,Blender,user_report,,blender with water
+viewer_20260927_095116.log,0,39,blender,Blender,user_report,,blender with water
+viewer_20260927_095116.log,0,42,blender,Blender,user_report,,blender with water
+viewer_20260927_095116.log,0,46,blender,Blender,user_report,,blender with water
+viewer_20260927_095116.log,0,49,blender,Blender,user_report,,blender with water
+viewer_20260927_101731.log,0,1,blender,Blender,user_report,,retest
+viewer_20260927_101731.log,0,3,blender,Blender,user_report,,retest
+viewer_20260927_101731.log,0,7,blender,Blender,user_report,,retest
+viewer_20260927_101731.log,0,10,blender,Blender,user_report,fan,retest
+viewer_20260927_101731.log,0,15,waffle_maker,WaffleMaker,user_report,,3.74 A
