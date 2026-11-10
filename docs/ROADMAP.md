@@ -13,6 +13,7 @@ collected for research is the same data a product needs.
 - [x] `data/local/sessions.csv` and `data/local/labels.csv` (see `data/README.md`); remove labels from `local.py` (2026-11-10; blank fields still to fill)
 - [ ] `experiments/`: one config file in, one result file out, fixed seeds
 - [ ] CI: host tests (`firmware/nilm_monitor/tests`), feature parity PC vs firmware, a small training smoke test
+  (2026-11-10: `.github/workflows/ci.yml` runs data checks, host tests and the firmware build; parity and smoke test still open)
 - [ ] `hardware/`: schematic, bill of materials, pin table, calibration procedure with measured values
 - [ ] Choose a licence for code and for the local dataset
 - [ ] Record firmware version, model id and calibration in every log header

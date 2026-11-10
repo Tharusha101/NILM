@@ -65,7 +65,8 @@ for voltage), 4 kHz sampling, calibration 13.18 A/V, 50 Hz / 230 V assumed. Seri
 - Known issues: `data/local/labels.csv` holds 5 labels added 2026-09-27 (4 blender retests, waffle maker -> Heater) that the
   current model was **not** trained on; a plain rerun of the pipeline produces a new model.
   `tests/mix_test.py` still assumes the 6-class v3 model and fails with v4.
-  `hardware/` has no schematic; no LICENSE; no CI;
+  `hardware/` has no schematic; no LICENSE; CI (`.github/workflows/ci.yml`) has data checks, host tests and the
+  firmware build only, and has not run on GitHub yet;
   `data/local/sessions.csv` has blank location/house/firmware fields to fill.
 - Model v4: 9 classes, 84% accuracy on public data (77% group-balanced), 26 local events. Weakest point:
   unknown appliances often get a confident wrong label.

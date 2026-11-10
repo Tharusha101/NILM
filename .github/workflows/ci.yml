@@ -1,0 +1,84 @@
+# Stage 1 CI: checks that need nothing outside the repository (no public datasets, no board).
+# Not covered yet: model parity, training smoke test, experiments (see docs/ROADMAP.md).
+name: CI
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  data-checks:
+    name: data-checks (labels, sessions, appliances)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install numpy (the only dependency of local.py's log reader)
+        run: python -m pip install "$(grep '^numpy==' requirements.txt)"
+      - name: Check data/local
+        run: python tools/check_data.py
+
+  host-tests:
+    name: host-tests (firmware logic on the PC, kettle lab, Python syntax)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Firmware host tests (g++)
+        working-directory: firmware/nilm_monitor/tests
+        run: |
+          g++ --version | head -1
+          for t in detector_test tracker_test bg_test dump_delta; do
+            g++ -std=c++17 -O2 -Wall "$t.cpp" -o "$t"
+          done
+          ./detector_test
+          ./tracker_test
+          # bg_test and dump_delta need data from mix_test.py (WHITED cache): build only.
+      - name: Kettle lab tests (standard library only)
+        working-directory: kettle_validation_lab
+        run: python -m unittest discover -s tests
+      - name: All tracked Python files compile (archive/ excluded)
+        run: |
+          python - <<'EOF'
+          import subprocess, sys
+          files = [f for f in subprocess.run(['git', 'ls-files', '*.py'], capture_output=True, text=True,
+                                             check=True).stdout.split() if not f.startswith('archive/')]
+          bad = []
+          for f in files:
+              try:
+                  compile(open(f, 'rb').read(), f, 'exec')
+              except SyntaxError as e:
+                  bad.append(f'{f}: {e}')
+          print(f'{len(files)} files, {len(bad)} with syntax errors')
+          print('\n'.join(bad))
+          sys.exit(1 if bad else 0)
+          EOF
+
+  firmware-build:
+    name: firmware-build (ESP32-C3, PlatformIO)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Cache PlatformIO toolchain
+        uses: actions/cache@v4
+        with:
+          path: ~/.platformio
+          key: pio-6.1.19-${{ runner.os }}-${{ hashFiles('firmware/nilm_monitor/platformio.ini') }}
+      - name: Install PlatformIO (same version as the development PC)
+        run: python -m pip install platformio==6.1.19
+      - name: Build
+        run: pio run -d firmware/nilm_monitor

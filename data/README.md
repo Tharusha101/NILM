@@ -15,6 +15,7 @@
 - Every new log gets a row in `sessions.csv`; every event you can identify gets a row in `labels.csv`.
 - A blank cell means "not known". Never fill one with a guess; write the doubt in `notes`.
 - The CSVs are UTF-8, comma-separated, LF line endings (`*.csv` is `-text` in `.gitattributes`).
+- `python tools/check_data.py` checks them against the logs (CI runs it on every push).
 
 ## `local/sessions.csv`
 
