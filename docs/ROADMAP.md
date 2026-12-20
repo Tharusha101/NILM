@@ -40,6 +40,13 @@ variation; a confidence gate that abstains.
 | R8 | **On-device cost**: inference time, flash, RAM, power draw | Required for any embedded claim |
 | R9 | **Related work and write-up** in `paper/` | Position against event-based NILM and TinyML NILM literature |
 
+**Status 2026-12-20** (`experiments/study.py`, `experiments/device_cost.py`, draft in `paper/`):
+R2 public unit-held-out folds done, local day/location folds need more data; R5 six rejection scores under
+real-unknown and leave-one-class-out protocols, type-weighted (no robust gain over max-probability);
+R6 augmentation, feature-family and few-shot ablations done (augmentation effect not resolvable with 26 events);
+R8 latency from board logs (156 ms median per ON event), flash and RAM done, power draw open;
+R9 5-page draft with 44 references. R1, R3 (in homes), R4 and R7 need hardware work.
+
 Possible outputs: the local dataset as a citable release; a paper on device-path training and
 PC/device parity; a second paper on on-device learning of unknown appliances.
 
