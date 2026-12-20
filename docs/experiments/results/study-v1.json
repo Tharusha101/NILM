@@ -1,0 +1,568 @@
+{
+  "meta": {
+    "seed": 20260924,
+    "seeds_e1": [
+      20260924,
+      20260925,
+      20260926,
+      20260927,
+      20260928
+    ],
+    "bootstrap": 1000,
+    "python": "3.11.15",
+    "sklearn": "1.9.0",
+    "numpy": "2.4.6",
+    "table_sha256": "0b2714852b2b38c89cf774b87fe1a39bd1fd8dd00b31213724a5aebcffedb37e",
+    "model_spec": {
+      "kind": "et",
+      "n_estimators": 96,
+      "max_depth": 12,
+      "max_features": 0.5,
+      "min_samples_leaf": 2
+    },
+    "classes": [
+      "Fan",
+      "HairDryer",
+      "Heater",
+      "IncandescentLamp",
+      "LEDLight",
+      "Microwave",
+      "Mixer",
+      "PowerTool",
+      "VacuumCleaner"
+    ],
+    "rows": {
+      "public_known_clean": 1130,
+      "public_units": 81,
+      "unknown_clean": 315,
+      "local_events": 26,
+      "local_units": 6
+    },
+    "seconds": 296.0
+  },
+  "e1_augmentation": {
+    "clean": {
+      "public_macro_f1": {
+        "clean": [
+          0.7420888028699787,
+          0.03438188083135393
+        ],
+        "gain": [
+          0.7374870888210449,
+          0.027879282662061036
+        ],
+        "background": [
+          0.6988264596221685,
+          0.0384821320735229
+        ]
+      },
+      "local_accuracy": [
+        0.6923076923076923,
+        0.0
+      ],
+      "local_accuracy_ci_units": [
+        0.4523809523809524,
+        0.9722222222222223
+      ],
+      "local_per_unit": {
+        "local/blender": 0.0,
+        "local/fan": 0.833,
+        "local/fan2": 1.0,
+        "local/heater": 1.0,
+        "local/kettle": 0.714,
+        "local/toaster": 1.0
+      },
+      "local_coverage": 0.5846153846153845,
+      "local_accepted_correct": 0.5307692307692309,
+      "unknown_type_far": [
+        0.14773786024476904,
+        0.01772939086880607
+      ]
+    },
+    "clean+gain": {
+      "public_macro_f1": {
+        "clean": [
+          0.7625306424723705,
+          0.005206278601111511
+        ],
+        "gain": [
+          0.7623613252817548,
+          0.004976010923294171
+        ],
+        "background": [
+          0.7207821855656333,
+          0.0013944341446070986
+        ]
+      },
+      "local_accuracy": [
+        0.7307692307692307,
+        0.0
+      ],
+      "local_accuracy_ci_units": [
+        0.47222222222222227,
+        0.9761904761904763
+      ],
+      "local_per_unit": {
+        "local/blender": 0.0,
+        "local/fan": 0.833,
+        "local/fan2": 1.0,
+        "local/heater": 1.0,
+        "local/kettle": 0.857,
+        "local/toaster": 1.0
+      },
+      "local_coverage": 0.5846153846153845,
+      "local_accepted_correct": 0.5846153846153845,
+      "unknown_type_far": [
+        0.16602447690485594,
+        0.012962584305327105
+      ]
+    },
+    "clean+background": {
+      "public_macro_f1": {
+        "clean": [
+          0.7792147615330354,
+          0.028151647352232006
+        ],
+        "gain": [
+          0.7717331845390821,
+          0.03072744790684584
+        ],
+        "background": [
+          0.7191608867872251,
+          0.025660904247073683
+        ]
+      },
+      "local_accuracy": [
+        0.7461538461538462,
+        0.030769230769230802
+      ],
+      "local_accuracy_ci_units": [
+        0.4611111111111111,
+        0.9944444444444445
+      ],
+      "local_per_unit": {
+        "local/blender": 0.0,
+        "local/fan": 0.967,
+        "local/fan2": 1.0,
+        "local/heater": 1.0,
+        "local/kettle": 0.8,
+        "local/toaster": 1.0
+      },
+      "local_coverage": 0.5461538461538461,
+      "local_accepted_correct": 0.5307692307692308,
+      "unknown_type_far": [
+        0.1911111111111111,
+        0.014884750984387686
+      ]
+    },
+    "all (v4)": {
+      "public_macro_f1": {
+        "clean": [
+          0.7587390817815649,
+          0.019917086907099237
+        ],
+        "gain": [
+          0.7643647639894157,
+          0.012876585566906506
+        ],
+        "background": [
+          0.7117474320199342,
+          0.016908841955085702
+        ]
+      },
+      "local_accuracy": [
+        0.7538461538461539,
+        0.018842228790639876
+      ],
+      "local_accuracy_ci_units": [
+        0.4666666666666666,
+        1.0
+      ],
+      "local_per_unit": {
+        "local/blender": 0.0,
+        "local/fan": 1.0,
+        "local/fan2": 1.0,
+        "local/heater": 1.0,
+        "local/kettle": 0.8,
+        "local/toaster": 1.0
+      },
+      "local_coverage": 0.6,
+      "local_accepted_correct": 0.5769230769230769,
+      "unknown_type_far": [
+        0.185169101197526,
+        0.01405122205728076
+      ]
+    }
+  },
+  "e2_open_set": {
+    "real": {
+      "msp": {
+        "auroc": 0.7260019585327488,
+        "auroc_type_weighted": 0.8127261883059903,
+        "type_far_at_coverage": {
+          "0.6": 0.11655919638548932,
+          "0.8": 0.3614379084967321,
+          "0.9": 0.519281045751634
+        },
+        "aurc_known": 0.053891703034966106
+      },
+      "margin": {
+        "auroc": 0.7155072524192021,
+        "auroc_type_weighted": 0.779579545346991,
+        "type_far_at_coverage": {
+          "0.6": 0.16209150326797386,
+          "0.8": 0.36013071895424836,
+          "0.9": 0.5332170899679782
+        },
+        "aurc_known": 0.056212440345013104
+      },
+      "knn": {
+        "auroc": 0.8941682108376043,
+        "auroc_type_weighted": 0.8160366205036417,
+        "type_far_at_coverage": {
+          "0.6": 0.09923747276688451,
+          "0.8": 0.26471026889503,
+          "0.9": 0.4781623313009022
+        },
+        "aurc_known": 0.07139183438423607
+      },
+      "l2nn": {
+        "auroc": 0.5128440732903656,
+        "auroc_type_weighted": 0.754038725564108,
+        "type_far_at_coverage": {
+          "0.6": 0.2565359477124183,
+          "0.8": 0.36503267973856207,
+          "0.9": 0.5076252723311546
+        },
+        "aurc_known": 0.06804459366346126
+      },
+      "proto": {
+        "auroc": 0.9001928174731062,
+        "auroc_type_weighted": 0.8144746239849702,
+        "type_far_at_coverage": {
+          "0.6": 0.09542483660130718,
+          "0.8": 0.25893246187363833,
+          "0.9": 0.45577780702139165
+        },
+        "aurc_known": 0.07695877166331937
+      },
+      "msp*proto": {
+        "auroc": 0.6519970877243635,
+        "auroc_type_weighted": 0.5957864526260472,
+        "type_far_at_coverage": {
+          "0.6": 0.30538228714304516,
+          "0.8": 0.6277682736032518,
+          "0.9": 0.8739702592446376
+        },
+        "aurc_known": 0.05989511122346266
+      },
+      "shipped_gate": {
+        "coverage": 0.6353982300884956,
+        "answered_accuracy": 0.9066852367688022,
+        "type_far": 0.1650326797385621
+      },
+      "auroc_minus_msp_ci": {
+        "margin": [
+          -0.03562014001061553,
+          0.01501451381294611
+        ],
+        "knn": [
+          -0.08282311079628206,
+          0.327574304578036
+        ],
+        "l2nn": [
+          -0.36291447465980853,
+          0.020844066136750272
+        ],
+        "proto": [
+          -0.09028458395340648,
+          0.3381876310172151
+        ],
+        "msp*proto": [
+          -0.29627412519602314,
+          0.04680065132599135
+        ]
+      },
+      "per_type_accept_at_80": {
+        "msp": {
+          "AC": 0.0,
+          "AirPump": 1.0,
+          "Charger": 0.067,
+          "DesktopPC": 1.0,
+          "HIFI": 0.0,
+          "Humidifier": 0.667,
+          "JuiceMaker": 0.333,
+          "KitchenHood": 0.133,
+          "LaserPrinter": 0.333,
+          "Massage": 0.333,
+          "Monitor": 0.667,
+          "PowerSupply": 0.083,
+          "SewingMachine": 0.233,
+          "Shredder": 0.317,
+          "TV": 0.611,
+          "Treadmill": 0.333,
+          "WaterPump": 0.033
+        },
+        "proto": {
+          "AC": 0.0,
+          "AirPump": 1.0,
+          "Charger": 0.0,
+          "DesktopPC": 0.0,
+          "HIFI": 0.0,
+          "Humidifier": 0.0,
+          "JuiceMaker": 0.333,
+          "KitchenHood": 1.0,
+          "LaserPrinter": 0.333,
+          "Massage": 0.333,
+          "Monitor": 0.0,
+          "PowerSupply": 0.067,
+          "SewingMachine": 0.6,
+          "Shredder": 0.217,
+          "TV": 0.519,
+          "Treadmill": 0.0,
+          "WaterPump": 0.0
+        }
+      }
+    },
+    "loco": {
+      "msp": {
+        "auroc": 0.7642695912302194,
+        "auroc_type_weighted": 0.7017668508628222,
+        "type_far_at_coverage": {
+          "0.6": 0.24505856283634062,
+          "0.8": 0.4982354052425737,
+          "0.9": 0.6355031841796547
+        },
+        "aurc_known": 0.05424587019691584
+      },
+      "margin": {
+        "auroc": 0.7587081684504886,
+        "auroc_type_weighted": 0.6899883733223661,
+        "type_far_at_coverage": {
+          "0.6": 0.2700237416904083,
+          "0.8": 0.4884003154918187,
+          "0.9": 0.6087969945813083
+        },
+        "aurc_known": 0.05407289439872409
+      },
+      "knn": {
+        "auroc": 0.7343566575464817,
+        "auroc_type_weighted": 0.6793590560923668,
+        "type_far_at_coverage": {
+          "0.6": 0.2778181871345481,
+          "0.8": 0.49522607808555524,
+          "0.9": 0.7280935422602091
+        },
+        "aurc_known": 0.07011214769456137
+      },
+      "l2nn": {
+        "auroc": 0.6544655122157198,
+        "auroc_type_weighted": 0.658918932649195,
+        "type_far_at_coverage": {
+          "0.6": 0.3501589163680667,
+          "0.8": 0.5302516718938288,
+          "0.9": 0.734781681190995
+        },
+        "aurc_known": 0.06622880036565201
+      },
+      "proto": {
+        "auroc": 0.7386634557123828,
+        "auroc_type_weighted": 0.7008530684648931,
+        "type_far_at_coverage": {
+          "0.6": 0.2763980742865415,
+          "0.8": 0.49129731379731373,
+          "0.9": 0.6678986342875233
+        },
+        "aurc_known": 0.07447969469158743
+      },
+      "msp*proto": {
+        "auroc": 0.6531452536405623,
+        "auroc_type_weighted": 0.5669041292300617,
+        "type_far_at_coverage": {
+          "0.6": 0.32196866002474267,
+          "0.8": 0.7467311341410015,
+          "0.9": 0.8752357210690543
+        },
+        "aurc_known": 0.05830292030616017
+      },
+      "shipped_gate": {
+        "coverage": 0.6717920353982301,
+        "answered_accuracy": 0.915363082496295,
+        "type_far": 0.3250966625966626
+      }
+    },
+    "counts": {
+      "known_rows": 1130,
+      "unknown_rows_per_fold": 315,
+      "unknown_types": 17,
+      "known_units": 81,
+      "prototypes_per_class": 8
+    }
+  },
+  "e3_few_shot": {
+    "0": {
+      "accuracy": [
+        0.7692307692307693,
+        0.0
+      ],
+      "accepted_correct": [
+        0.5769230769230769,
+        0.0
+      ],
+      "unit_mean_accuracy": 0.8095238095238096,
+      "unit_ci": [
+        0.4761904761904762,
+        1.0
+      ],
+      "per_unit": {
+        "local/blender": 0.0,
+        "local/fan": 1.0,
+        "local/fan2": 1.0,
+        "local/heater": 1.0,
+        "local/kettle": 0.857,
+        "local/toaster": 1.0
+      },
+      "draws": 1
+    },
+    "1": {
+      "accuracy": [
+        0.9107142857142858,
+        0.05752599727785509
+      ],
+      "accepted_correct": [
+        0.7773809523809523,
+        0.07094079483542658
+      ],
+      "unit_mean_accuracy": 0.9321527777777777,
+      "unit_ci": [
+        0.8384027777777777,
+        0.9991666666666666
+      ],
+      "per_unit": {
+        "local/blender": 0.719,
+        "local/fan": 0.995,
+        "local/fan2": 1.0,
+        "local/heater": 1.0,
+        "local/kettle": 0.879,
+        "local/toaster": 1.0
+      },
+      "draws": 40
+    },
+    "2": {
+      "accuracy": [
+        0.9544117647058823,
+        0.04051463915869386
+      ],
+      "accepted_correct": [
+        0.8485294117647058,
+        0.05865785492699746
+      ],
+      "unit_mean_accuracy": 0.9663888888888889,
+      "unit_ci": [
+        0.9275000000000001,
+        1.0
+      ],
+      "per_unit": {
+        "local/blender": 0.883,
+        "local/fan": 1.0,
+        "local/fan2": 1.0,
+        "local/heater": 1.0,
+        "local/kettle": 0.915,
+        "local/toaster": 1.0
+      },
+      "draws": 40
+    },
+    "3": {
+      "accuracy": [
+        0.9634615384615387,
+        0.045467655452064944
+      ],
+      "accepted_correct": [
+        0.8538461538461538,
+        0.07457969011409739
+      ],
+      "unit_mean_accuracy": 0.9718749999999999,
+      "unit_ci": [
+        0.9385416666666666,
+        1.0
+      ],
+      "per_unit": {
+        "local/blender": 0.9,
+        "local/fan": 1.0,
+        "local/fan2": 1.0,
+        "local/heater": 1.0,
+        "local/kettle": 0.931,
+        "local/toaster": 1.0
+      },
+      "draws": 40
+    }
+  },
+  "e4_features": {
+    "all": {
+      "n_features": 32,
+      "public_macro_f1": 0.7433556314290605,
+      "public_unit_balanced_accuracy": 0.7302065527065528,
+      "local_accuracy": 0.7692307692307693
+    },
+    "without amplitude": {
+      "n_features": 28,
+      "public_macro_f1": 0.6048759214961839,
+      "public_unit_balanced_accuracy": 0.6934909611992945,
+      "local_accuracy": 0.7307692307692307
+    },
+    "without harmonic_mag": {
+      "n_features": 21,
+      "public_macro_f1": 0.759732010226152,
+      "public_unit_balanced_accuracy": 0.7378791039207706,
+      "local_accuracy": 0.6923076923076923
+    },
+    "without harmonic_phase": {
+      "n_features": 26,
+      "public_macro_f1": 0.7711624870788727,
+      "public_unit_balanced_accuracy": 0.7550301858635192,
+      "local_accuracy": 0.6923076923076923
+    },
+    "without shape": {
+      "n_features": 28,
+      "public_macro_f1": 0.766769246613893,
+      "public_unit_balanced_accuracy": 0.7560527743861077,
+      "local_accuracy": 0.7307692307692307
+    },
+    "without startup": {
+      "n_features": 25,
+      "public_macro_f1": 0.5352401160794987,
+      "public_unit_balanced_accuracy": 0.6056387977793206,
+      "local_accuracy": 0.6153846153846154
+    },
+    "only amplitude": {
+      "n_features": 4,
+      "public_macro_f1": 0.345489152669316,
+      "public_unit_balanced_accuracy": 0.4090250744172313,
+      "local_accuracy": 0.2692307692307692
+    },
+    "only harmonic_mag": {
+      "n_features": 11,
+      "public_macro_f1": 0.3911106508179054,
+      "public_unit_balanced_accuracy": 0.4902162463183968,
+      "local_accuracy": 0.5769230769230769
+    },
+    "only harmonic_phase": {
+      "n_features": 6,
+      "public_macro_f1": 0.3702023749146532,
+      "public_unit_balanced_accuracy": 0.47205795233573006,
+      "local_accuracy": 0.11538461538461539
+    },
+    "only shape": {
+      "n_features": 4,
+      "public_macro_f1": 0.30746708192980166,
+      "public_unit_balanced_accuracy": 0.3839240522052034,
+      "local_accuracy": 0.6153846153846154
+    },
+    "only startup": {
+      "n_features": 7,
+      "public_macro_f1": 0.531399871704106,
+      "public_unit_balanced_accuracy": 0.5664725833353285,
+      "local_accuracy": 0.5769230769230769
+    }
+  }
+}
