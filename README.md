@@ -136,7 +136,7 @@ every derived snippet and feature.
 
 ## Roadmap
 
-The research and product plan is in [docs/ROADMAP.md](docs/ROADMAP.md). Feature checklist:
+Collecting new data at home: [docs/experiments/COLLECTION_GUIDE.md](docs/experiments/COLLECTION_GUIDE.md). The research and product plan is in [docs/ROADMAP.md](docs/ROADMAP.md). Feature checklist:
 
 - [x] Event detection, background subtraction and device tracking on the ESP32-C3
 - [x] On-device classifier with a boot self-test, trained on public and local data

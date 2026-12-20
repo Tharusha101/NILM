@@ -10,6 +10,7 @@
 | [HARDWARE_HANDOFF.md](HARDWARE_HANDOFF.md) | What the hardware side has to deliver |
 | [COLLABORATION.md](COLLABORATION.md) | Branches, commits, reproducibility rules |
 | [PUBLIC_DATA_DOWNLOADS.md](PUBLIC_DATA_DOWNLOADS.md) | Public datasets and how they were fetched |
+| [experiments/COLLECTION_GUIDE.md](experiments/COLLECTION_GUIDE.md) | Practical step-by-step guide for collecting the next local dataset at home (plugs, schedule, matching) |
 
 ## History (dated reviews, kept as written)
 
