@@ -1,5 +1,6 @@
 """Does background subtraction let the model classify an appliance switched on
-while another load is already running?
+while another load is already running? Replay the legacy v3 cohort on the
+currently compiled firmware model. PowerSupply is unknown in v4.
 
 For each of the 460 WHITED recordings the v3 model uses, build a device-shaped
 4800-sample buffer (onset near sample 1520, like the logger), then add a real
@@ -10,12 +11,18 @@ the answer on the same buffer without background.
 The model was trained on these recordings, so this measures how well the
 subtraction restores the clean waveform, not model accuracy.
 """
-import csv,json,subprocess
+import csv,json,subprocess,os
 from collections import Counter,defaultdict
 from pathlib import Path
 import numpy as np
 
 HERE=Path(__file__).resolve().parent
+EXE=HERE/('bg_test.exe' if os.name=='nt' else 'bg_test')
+OUT=HERE/'mix_replay'
+OUT.mkdir(exist_ok=True)
+labels=subprocess.check_output([str(EXE),'--labels'],text=True).splitlines()
+if len(labels)<2 or len(set(labels))!=len(labels):
+    raise ValueError("Rebuild bg_test from the current sources")
 LAB=HERE.parents[2]/'ml/whited_model_v3'
 AMPS_PER_COUNT=3.3/4095*13.18
 BUF,PRE_ON=4800,1520
@@ -82,11 +89,11 @@ for row in oof:
         mix=np.round((buf+b)/AMPS_PER_COUNT)*AMPS_PER_COUNT
         records.append(mix.astype('<f4'));cases.append(dict(file=row['source_file'],actual=row['actual'],bg=bgc,
                        bg_a=float(np.sqrt(np.mean(b**2)))))
-with open(HERE/'mix.bin','wb') as s:
+with open(OUT/'mix.bin','wb') as s:
     for r in records:
         np.array([BUF,1360,1680],dtype='<u4').tofile(s);np.array([4000],dtype='<f4').tofile(s);r.tofile(s)
-out=subprocess.run([str(HERE/'bg_test.exe'),str(HERE/'mix.bin')],capture_output=True,text=True,check=True).stdout.splitlines()
-labels=['HairDryer','Heater','LEDLight','Mixer','PowerSupply','VacuumCleaner']
+out=subprocess.run([str(EXE),str(OUT/'mix.bin')],capture_output=True,text=True,check=True).stdout.splitlines()
+if len(out)!=len(cases):raise ValueError("Incomplete replay")
 res=[]
 for c,line in zip(cases,out):
     v=line.split(',');c.update(raw_status=int(v[0]),raw_best=int(v[1]),raw_acc=int(v[2]),applied=int(v[3]),
@@ -99,13 +106,18 @@ for bgc in ['none']+list(templates):
     rows=[c for c in res if c['bg']==bgc]
     same=np.mean([c['best']==clean[c['file']]['best'] for c in rows])
     acc=np.mean([c['acc'] for c in rows])
-    ok=np.mean([c['acc'] and labels[c['best']]==c['actual'] for c in rows])
+    known=[c for c in rows if c['actual'] in labels]
+    unknown=[c for c in rows if c['actual'] not in labels]
+    if any(c['acc'] and not 0<=c['best']<len(labels) for c in rows):raise ValueError("Invalid model index")
+    ok=float(np.mean([c['acc'] and labels[c['best']]==c['actual'] for c in known]))
     raw_ok=np.mean([c['raw_status']==0 for c in rows])
     resid=np.median([c['residual'] for c in rows]) if bgc!='none' else 0
     bga=np.median([c['bg_a'] for c in rows])
-    summary[bgc]=dict(n=len(rows),bg_a=bga,no_subtraction_classifiable=raw_ok,same_as_clean=same,accepted=acc,accepted_correct=ok,residual_a=resid)
+    summary[bgc]=dict(n=len(rows),bg_a=bga,no_subtraction_classifiable=raw_ok,same_as_clean=same,accepted=acc,
+                      known_n=len(known),known_accepted_correct=ok,unknown_n=len(unknown),
+                      unknown_accepted=sum(c['acc'] for c in unknown),residual_a=resid)
     print(f"{bgc:12s} {len(rows):4d} {bga:6.2f} {raw_ok:9.2f} {same:13.3f} {acc:8.3f} {ok:11.3f} {resid:10.4f}")
-(HERE/'mix_results.json').write_text(json.dumps(summary,indent=2))
-with open(HERE/'mix_cases.csv','w',newline='') as s:
+(OUT/'mix_results.json').write_text(json.dumps(dict(labels=labels,backgrounds=summary),indent=2))
+with open(OUT/'mix_cases.csv','w',newline='') as s:
     w=csv.DictWriter(s,fieldnames=list(res[0])+['clean_best']);w.writeheader()
     for c in res:w.writerow(dict(c,clean_best=clean[c['file']]['best']))

@@ -1,6 +1,8 @@
 # NILM Monitor prototype (ESP32-C3)
 
-Measures the mains current with the CT/MCP3202, detects every ON/OFF switch,
+> **Version note, 18 Dec 2026.** The six-class scores, build size and mixture results below describe earlier firmware. See the [verified nine-class v4 baseline](../../docs/research/VERIFIED_BASELINE.md) and [host experiments](../../docs/experiments/EXPERIMENT_PLAN.md) for current results. No site installation is approved. Electrical design and installation require qualified review.
+
+Measures the mains current with the CT/MCP3202, detects ON/OFF changes,
 identifies the device that switched on, keeps track of which devices are
 running and for how long, and estimates their energy. Everything is printed as
 **JSON lines** on USB serial, ready to forward to a cloud dashboard later.
