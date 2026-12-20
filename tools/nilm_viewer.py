@@ -32,9 +32,13 @@ class Link(threading.Thread):
                 if self.ser:self.ser.write((text+'\n').encode())
             except Exception:pass
 
+    def send_raw(self):
+        self.send('raw on' if self.raw.get() else 'raw off')
+
     def hello(self):
         self.send(f'time {time.time():.3f}')
-        self.send('raw on' if self.raw.get() else 'raw off')
+        self.send('i')   # self-describing "info" record (firmware >= 0.2); logged near the top of every recording
+        self.send_raw()
 
     def run(self):
         buf=b'';last_poll=0
@@ -115,7 +119,7 @@ class Viewer(tk.Tk):
         ttk.Button(top,text='Refresh',command=self.refresh_ports).pack(side='left')
         self.connect_btn=ttk.Button(top,text='Connect',command=self.toggle);self.connect_btn.pack(side='left',padx=6)
         ttk.Button(top,text='Reset board',command=self.reset).pack(side='left')
-        ttk.Checkbutton(top,text='Save raw waveforms (for retraining)',variable=self.raw,command=lambda:self.link and self.link.hello()).pack(side='left',padx=10)
+        ttk.Checkbutton(top,text='Save raw waveforms (for retraining)',variable=self.raw,command=lambda:self.link and self.link.send_raw()).pack(side='left',padx=10)
         self.link_lbl=ttk.Label(top,text='not connected',style='Small.TLabel');self.link_lbl.pack(side='left',padx=10)
         self.board_lbl=ttk.Label(top,text='',style='Small.TLabel');self.board_lbl.pack(side='right')
 

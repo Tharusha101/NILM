@@ -61,9 +61,9 @@ python tools/record.py COM12 3600 data/local/logs/session.log --reset   # from t
 
 Arduino IDE: open `NILM_Monitor/NILM_Monitor.ino` with every `.h` beside it;
 esp32 2.0.17, ESP32C3 Dev Module, 160 MHz, USB CDC On Boot enabled.
-Build: 388 KB flash (30%), 72 KB RAM (22%).
+Build (PlatformIO, esp32 6.13.0): 627,080 bytes flash (47.8%), 94,100 bytes RAM (28.7%).
 
-Serial commands: `time <unix_seconds>` (the recorder sends it), `status`,
+Serial commands: `time <unix_seconds>` (the recorder sends it), `i` or `info`, `status`,
 `raw on` / `raw off` (dump each event's raw ADC codes for later retraining).
 
 ## Output records (for the future dashboard)
@@ -104,6 +104,16 @@ the clock is set, `ts` (Unix seconds).
 ```
 
 **`boot`** reports firmware, model, self-test, ADC midpoint, current at boot, calibration.
+**`info`** (firmware 0.2+): a compact self-description so a log that starts after boot is still
+traceable. Sent on the serial command `i` (or `info`) and every 10 minutes (`INFO_INTERVAL_MS`).
+`tools/record.py` and `tools/nilm_viewer.py` request it right after connecting. Fields: `fw`, `model`,
+`amps_per_volt`, `mains_v_nominal`, `fs_hz`, `uptime_s`, `adc_mid`, `threshold_min_a`,
+`noise_multiplier`, `threshold_a` and `noise_a` (current adaptive values), `idle_current_a`,
+`confirm_cycles`, `settle_ms`, `cooldown_ms`, `raw_dump`. Existing fields of other records are unchanged;
+parsers that dispatch on `type` can ignore it.
+```
+{"type":"info","dev":"nilm-01","t_ms":61000,"ts":1790233941.482,"fw":"nilm-monitor-0.2","model":"...","amps_per_volt":13.1800,"mains_v_nominal":230,"fs_hz":4000,"uptime_s":61,...}
+```
 **`raw`** (only after `raw on`): `codes` = the 4,800 ADC codes as 3-digit hex, with
 `adc_mid` and `amps_per_count` to convert: `amps = (code - adc_mid) * amps_per_count`.
 
