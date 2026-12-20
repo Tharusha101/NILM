@@ -5,6 +5,7 @@
 | Document | Content |
 | --- | --- |
 | [PROGRAMME.md](PROGRAMME.md) | December 2026 audit, reproduced results, experiments, product gates and execution plan |
+| [WHAT_WE_DID.md](WHAT_WE_DID.md) | Plain-language story of the work so far (start here) |
 | [ROADMAP.md](ROADMAP.md) | Research and product plan |
 | [CAPTURE_INTERFACE.md](CAPTURE_INTERFACE.md) | Format of captured current data |
 | [HARDWARE_HANDOFF.md](HARDWARE_HANDOFF.md) | What the hardware side has to deliver |
