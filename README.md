@@ -3,8 +3,8 @@
 # NILM Monitor
 
 **See which appliances are running from a single current sensor.**
-An ESP32-C3 listens to the mains current, spots every switch-on and switch-off,
-recognises the appliance on the board itself (TinyML), and tracks what runs, for how long, and the energy it uses.
+An ESP32-C3 listens to the mains current, detects switch-on and switch-off events,
+suggests appliance names on the board itself (TinyML), and estimates runtime and apparent energy.
 
 ![ESP32-C3](https://img.shields.io/badge/ESP32--C3-RISC--V-2a78d6)
 ![PlatformIO](https://img.shields.io/badge/build-PlatformIO-eb6834)
@@ -18,6 +18,8 @@ recognises the appliance on the board itself (TinyML), and tracks what runs, for
 </div>
 
 ---
+
+> **18 Dec 2026 research update** · [Evidence, experiments and engineering plan](docs/PROGRAMME.md) · [Frozen v4 baseline](docs/research/VERIFIED_BASELINE.md) · [Offline dashboard](dashboard/index.html). The detector can miss switches. Current-only estimates are VA and VAh. No installation, safety or billing approval. All electrical work requires qualified review.
 
 ## Why
 
@@ -36,7 +38,7 @@ board itself, with no cloud service.
   <img src="docs/images/timeline_light.png" alt="Current over five minutes with each switch-on labelled by the on-device model: Blender 0.91, 0.98, 0.97, 0.98, Fan? 0.44, Heater 1.00, and an untrained waffle maker" width="100%">
 </picture>
 
-- **Detects** every switch, down to about 0.1 A (a small fan), including when other loads are already running.
+- **Detects** current changes with an adaptive threshold starting at 0.1 A. A fluctuating background or nearby switches can hide events.
 - **Identifies** the appliance from the switch-on waveform with a model running on the ESP32-C3.
   When the model isn't confident it says so ("Fan? 0.44") instead of guessing.
 - **Tracks** each running device: when it switched on and off, how long it ran and its estimated energy.

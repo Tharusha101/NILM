@@ -1,0 +1,55 @@
+{
+  "recording": "Water-heater_2.csv",
+  "prefix_sha256": "7136b5a20171d5b3484da29e37b1c9e1f2130a21d5d8ea6c25635ce80bf26721",
+  "labels_sha256": "99ced7be5ae3bd592ae329e4a5081032250c2b8d1bca22d316bf7f2d45a2966f",
+  "receiver_start": "2023-05-19T19:19:40.930781",
+  "seconds": 600,
+  "cycles": 30013,
+  "counter_breaks": 0,
+  "max_receive_gap_s": 0.10945300000000202,
+  "reference": {
+    "ON": 30,
+    "OFF": 30
+  },
+  "detector": {
+    "capture": 60
+  },
+  "by_tolerance_s": {
+    "0.1": {
+      "tp": 60,
+      "fp": 0,
+      "fn": 0,
+      "false_per_hour": 0.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "p95_delivery_s": null,
+      "delivered_n": 0,
+      "missed": [],
+      "spurious": [],
+      "receiver_minus_relay_seconds_p05_p50_p95": [
+        -0.0201072500000123,
+        -0.008689500000002681,
+        0.0029687999999651977
+      ]
+    },
+    "0.5": {
+      "tp": 60,
+      "fp": 0,
+      "fn": 0,
+      "false_per_hour": 0.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "p95_delivery_s": null,
+      "delivered_n": 0,
+      "missed": [],
+      "spurious": [],
+      "receiver_minus_relay_seconds_p05_p50_p95": [
+        -0.0201072500000123,
+        -0.008689500000002681,
+        0.0029687999999651977
+      ]
+    }
+  }
+}

@@ -1,0 +1,123 @@
+{
+  "labels": [
+    "Fan",
+    "HairDryer",
+    "Heater",
+    "IncandescentLamp",
+    "LEDLight",
+    "Microwave",
+    "Mixer",
+    "PowerTool",
+    "VacuumCleaner"
+  ],
+  "backgrounds": {
+    "none": {
+      "n": 460,
+      "bg_a": 0.0,
+      "no_subtraction_classifiable": 0.9804347826086957,
+      "same_as_clean": 1.0,
+      "accepted": 0.8934782608695652,
+      "known_n": 432,
+      "known_accepted_correct": 0.9513888888888888,
+      "unknown_n": 28,
+      "unknown_accepted": 0,
+      "residual_a": 0
+    },
+    "Charger": {
+      "n": 460,
+      "bg_a": 0.34102879879905024,
+      "no_subtraction_classifiable": 0.0,
+      "same_as_clean": 0.9847826086956522,
+      "accepted": 0.8717391304347826,
+      "known_n": 432,
+      "known_accepted_correct": 0.9282407407407407,
+      "unknown_n": 28,
+      "unknown_accepted": 0,
+      "residual_a": 0.005485
+    },
+    "DesktopPC": {
+      "n": 460,
+      "bg_a": 0.42584178558084224,
+      "no_subtraction_classifiable": 0.0,
+      "same_as_clean": 0.9804347826086957,
+      "accepted": 0.8913043478260869,
+      "known_n": 432,
+      "known_accepted_correct": 0.9490740740740741,
+      "unknown_n": 28,
+      "unknown_accepted": 0,
+      "residual_a": 0.005515
+    },
+    "Fan": {
+      "n": 460,
+      "bg_a": 2.1237236100988555,
+      "no_subtraction_classifiable": 0.0,
+      "same_as_clean": 0.9739130434782609,
+      "accepted": 0.8891304347826087,
+      "known_n": 432,
+      "known_accepted_correct": 0.9467592592592593,
+      "unknown_n": 28,
+      "unknown_accepted": 0,
+      "residual_a": 0.00714
+    },
+    "GameConsole": {
+      "n": 460,
+      "bg_a": 0.33482865141556106,
+      "no_subtraction_classifiable": 0.002173913043478261,
+      "same_as_clean": 0.9695652173913043,
+      "accepted": 0.8695652173913043,
+      "known_n": 432,
+      "known_accepted_correct": 0.9259259259259259,
+      "unknown_n": 28,
+      "unknown_accepted": 0,
+      "residual_a": 0.00583
+    },
+    "Kettle": {
+      "n": 460,
+      "bg_a": 7.46286815286785,
+      "no_subtraction_classifiable": 0.0,
+      "same_as_clean": 0.95,
+      "accepted": 0.841304347826087,
+      "known_n": 432,
+      "known_accepted_correct": 0.8888888888888888,
+      "unknown_n": 28,
+      "unknown_accepted": 0,
+      "residual_a": 0.01542
+    },
+    "LEDLight": {
+      "n": 460,
+      "bg_a": 0.472227054347375,
+      "no_subtraction_classifiable": 0.0,
+      "same_as_clean": 0.9804347826086957,
+      "accepted": 0.8913043478260869,
+      "known_n": 432,
+      "known_accepted_correct": 0.9490740740740741,
+      "unknown_n": 28,
+      "unknown_accepted": 0,
+      "residual_a": 0.0056500000000000005
+    },
+    "PowerSupply": {
+      "n": 460,
+      "bg_a": 0.22306787556448454,
+      "no_subtraction_classifiable": 0.8869565217391304,
+      "same_as_clean": 0.9760869565217392,
+      "accepted": 0.8804347826086957,
+      "known_n": 432,
+      "known_accepted_correct": 0.9375,
+      "unknown_n": 28,
+      "unknown_accepted": 0,
+      "residual_a": 0.00543
+    },
+    "Kettle_steady": {
+      "n": 458,
+      "bg_a": 7.457223713454479,
+      "no_subtraction_classifiable": 0.0,
+      "same_as_clean": 0.9759825327510917,
+      "accepted": 0.8908296943231441,
+      "known_n": 430,
+      "known_accepted_correct": 0.9488372093023256,
+      "unknown_n": 28,
+      "unknown_accepted": 0,
+      "residual_a": 0.007535
+    }
+  }
+}
