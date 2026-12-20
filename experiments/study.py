@@ -10,14 +10,20 @@ E1  Device-path augmentation: which training variants transfer to the real board
 E2  Open-set rejection: confidence vs distance scores, at matched known coverage.
 E3  Few-shot adaptation with k labelled events per local appliance.
 E4  Feature-group ablation.
+E5  Leave-one-day-out / leave-one-house-out on local board events (needs >= 2 days / houses).
+
+Options: --only e5 (comma list) runs selected experiments; --table PATH uses another feature
+table (experiments/refresh.py writes one after new board data).
 
 Local events (26, one board, two days, labels reported by the user) are a small,
 non-independent sample. Intervals below resample whole appliances/units, not events.
 """
 import argparse
+import csv
 import hashlib
 import json
 import platform
+import sys
 import time
 from pathlib import Path
 
@@ -37,6 +43,9 @@ TABLE = v4.OUT / "features_v4.csv"
 SEED = REPORT["seed"]
 SEEDS = [SEED + i for i in range(5)]
 B = 1000  # bootstrap resamples
+ROOT = Path(__file__).resolve().parents[1]
+SESSIONS = ROOT / "data/local/sessions.csv"
+EXPERIMENTS = ("e1", "e2", "e3", "e4", "e5")
 
 GROUPS = {  # feature families for E4 (indices into FEATURES)
     "amplitude": ["steady_rms_a", "steady_peak_a", "crest_factor", "h1_peak_a"],
@@ -53,8 +62,15 @@ assert sorted(sum(GROUPS.values(), [])) == sorted(FEATURES)
 LOCAL_CLASS = {"Kettle": "Heater", "Toaster": "Heater", "Heater": "Heater", "Fan": "Fan", "Blender": "Mixer"}
 
 
-def load():
-    df = pd.read_csv(TABLE, keep_default_na=False)
+def session_info(path=SESSIONS):
+    """log file name -> {"date", "house"} (blank strings stay blank)."""
+    with open(path, encoding="utf-8", newline="") as f:
+        return {r["log_file"]: {"date": r.get("date", "").strip(), "house": r.get("house", "").strip()}
+                for r in csv.DictReader(f)}
+
+
+def load(table=None):
+    df = pd.read_csv(table or TABLE, keep_default_na=False)
     ok = df.reason == ""
     for term in v4.EXCLUDE_SOURCES:
         ok &= ~df.source.str.contains(term, regex=False)
@@ -66,7 +82,28 @@ def load():
     # A local "unit" is the physical appliance, not the event.
     df["unit"] = df.group.where(~df.local, "local/" + df["mode"])
     df["event"] = df.source  # all variants of one capture share the source
+    # Day and house of a local event: its log file's row in sessions.csv; "" if unknown.
+    info = session_info()
+    log = df.source.str.removeprefix("LOCAL/").str.split("#").str[0]
+    for field in ("date", "house"):
+        df[field] = [info.get(l, {}).get(field, "") if loc else "" for l, loc in zip(log, df.local)]
+    # Local events whose log file has no sessions.csv row are never held out by E5: say so.
+    missing = sorted(set(l for l, loc in zip(log, df.local) if loc and l not in info))
+    df.attrs["local_logs_without_session"] = missing
+    if missing:
+        print(f"WARNING: {len(missing)} local log file(s) have no row in data/local/sessions.csv "
+              f"({', '.join(missing)}); their events stay in every E5 training fold and are never held out",
+              file=sys.stderr)
     return df
+
+
+def parse_only(text):
+    """Validated, ordered tuple of experiment names from a comma list (spaces/case ignored);
+    ValueError if empty or unknown."""
+    chosen = tuple(x.strip().lower() for x in text.split(",") if x.strip())
+    if not chosen or any(x not in EXPERIMENTS for x in chosen):
+        raise ValueError(f"--only takes a comma list of {', '.join(EXPERIMENTS)}")
+    return tuple(x for x in EXPERIMENTS if x in chosen)
 
 
 def public_folds(df):
@@ -371,33 +408,119 @@ def e4(df, fold, rng):
         print("E4", name, out[name], flush=True)
     return out
 
+# ---------------------------------------------------------------- E5
+def holdout_folds(df, key):
+    """Leave-one-<key>-out folds over local events; key is "date" or "house".
 
-def main(dest):
+    Returns (folds, info). Each fold is (value, train_mask, test_mask) over df.index:
+      train = all public rows + local rows whose key differs from `value` (every variant);
+      test  = clean local known rows with key == value.
+    Local rows with a blank key (e.g. house not recorded) are one "unknown" group: they are
+    never held out, always stay in training, and do not count as a day/house. Fewer than two
+    named values -> no folds and info["status"] == "insufficient <key>s".
+    """
+    loc = df.local & df.known
+    named = sorted(set(df.loc[loc & (df[key] != ""), key]))
+    info = {"values": named, "local_events_unknown": int(((df[key] == "") & loc & (df.variant == "clean")).sum())}
+    if len(named) < 2:
+        info["status"] = f"insufficient {'days' if key == 'date' else 'houses'}"
+        return [], info
+    info["status"] = "ok"
+    folds = []
+    for v in named:
+        test = loc & (df[key] == v) & (df.variant == "clean")
+        if not test.any():
+            continue
+        train = df.known & (~df.local | (df[key] != v))
+        folds.append((v, train.to_numpy(), test.to_numpy()))
+    return folds, info
+
+
+def e5(df, rng):
+    """Train on all public known rows + local events of the other days (houses); test on the
+    held-out day (house). Intervals resample appliance units, not events."""
+    out = {}
+    for name, key in (("leave_one_day_out", "date"), ("leave_one_house_out", "house")):
+        folds, info = holdout_folds(df, key)
+        res = {"status": info["status"], "folds": len(folds), key + "s": info["values"],
+               "local_events_unknown_" + key: info["local_events_unknown"]}
+        if folds:
+            parts, detail = [], {}
+            for v, tr, te in folds:
+                test = df[te]
+                p = predict(fit(df[tr], SEED), test)
+                best = np.array(CLASSES)[p.argmax(1)]
+                part = test[["event", "unit", "target"]].assign(
+                    ok=best == test.target.to_numpy(), acc=v4.gate(p), fold=v)
+                part["acc_ok"] = part.ok & part.acc
+                parts.append(part)
+                detail[v] = {"events": int(len(part)), "accuracy": float(part.ok.mean()),
+                             "coverage": float(part.acc.mean()), "accepted_correct": float(part.acc_ok.mean())}
+            r = pd.concat(parts)
+            per_unit = r.groupby("unit")[["ok", "acc", "acc_ok"]].mean()
+            res.update({
+                "events": int(len(r)), "units": int(len(per_unit)),
+                "accuracy": float(r.ok.mean()), "coverage": float(r.acc.mean()),
+                "accepted_correct": float(r.acc_ok.mean()),
+                "accepted_accuracy": float(r.ok[r.acc].mean()) if r.acc.any() else None,
+                "unit_mean_accuracy": float(per_unit.ok.mean()),
+                "accuracy_ci_units": boot(per_unit.ok.to_numpy(), rng),
+                "coverage_ci_units": boot(per_unit.acc.to_numpy(), rng),
+                "accepted_correct_ci_units": boot(per_unit.acc_ok.to_numpy(), rng),
+                "per_appliance": {u: {"events": int((r.unit == u).sum()), "accuracy": float(row.ok),
+                                      "coverage": float(row.acc)} for u, row in per_unit.iterrows()},
+                "per_fold": detail})
+        out[name] = res
+        print("E5", name, {k: v for k, v in res.items() if k not in ("per_appliance", "per_fold")}, flush=True)
+    return out
+
+
+def main(dest, only=EXPERIMENTS, table=None):
     dest.mkdir(parents=True, exist_ok=False)
     rng = np.random.default_rng(SEED)
-    df = load()
+    df = load(table)
+    table = table or TABLE
     fold = public_folds(df)
     t0 = time.time()
-    res = {"meta": {"seed": SEED, "seeds_e1": SEEDS, "bootstrap": B, "python": platform.python_version(),
+    res = {"meta": {"seed": SEED, "seeds_e1": SEEDS, "bootstrap": B, "experiments": list(only), "table": Path(table).name, "python": platform.python_version(),
                     "sklearn": sklearn.__version__, "numpy": np.__version__,
-                    "table_sha256": hashlib.sha256(TABLE.read_bytes()).hexdigest(),
+                    "table_sha256": hashlib.sha256(table.read_bytes()).hexdigest(),
                     "model_spec": SPEC, "classes": CLASSES,
                     "rows": {"public_known_clean": int((df.known & ~df.local & (df.variant == "clean")).sum()),
                              "public_units": int(df[df.known & ~df.local].unit.nunique()),
                              "unknown_clean": int((~df.known & ~df.local & (df.variant == "clean")).sum()),
                              "local_events": int((df.local & (df.variant == "clean")).sum()),
-                             "local_units": int(df[df.local].unit.nunique())}}}
-    res["e1_augmentation"] = e1(df, fold, rng)
-    res["e2_open_set"], scores = e2(df, fold, rng)
-    res["e3_few_shot"] = e3(df, rng)
-    res["e4_features"] = e4(df, fold, rng)
+                             "local_units": int(df[df.local].unit.nunique()),
+                             "local_logs_without_session": df.attrs.get("local_logs_without_session", [])}}}
+    scores = None
+    # E1-E4 share one rng stream in this order (numbers must not change when E5 exists);
+    # skipping one with --only therefore changes the later ones' bootstrap draws.
+    if "e1" in only:
+        res["e1_augmentation"] = e1(df, fold, rng)
+    if "e2" in only:
+        res["e2_open_set"], scores = e2(df, fold, rng)
+    if "e3" in only:
+        res["e3_few_shot"] = e3(df, rng)
+    if "e4" in only:
+        res["e4_features"] = e4(df, fold, rng)
+    if "e5" in only:
+        res["e5_heldout"] = e5(df, np.random.default_rng(SEED + 5))
     res["meta"]["seconds"] = round(time.time() - t0, 1)
     (dest / "study.json").write_text(json.dumps(res, indent=2, allow_nan=False) + "\n")
-    scores.to_csv(dest / "e2_scores.csv", index=False, float_format="%.6g")
+    if scores is not None:
+        scores.to_csv(dest / "e2_scores.csv", index=False, float_format="%.6g")
     print("wrote", dest)
 
 
 if __name__ == "__main__":
     cli = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     cli.add_argument("output", type=Path, help="new directory")
-    main(cli.parse_args().output)
+    cli.add_argument("--only", default=",".join(EXPERIMENTS),
+                     help="comma list of experiments to run, e.g. e5 (default: all)")
+    cli.add_argument("--table", type=Path, default=None, help="feature table (default: the tracked v4 table)")
+    args = cli.parse_args()
+    try:
+        chosen = parse_only(args.only)
+    except ValueError as e:
+        cli.error(str(e))
+    main(args.output, chosen, args.table)
