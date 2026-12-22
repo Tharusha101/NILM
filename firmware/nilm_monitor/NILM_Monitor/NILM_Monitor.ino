@@ -16,6 +16,7 @@
 // =====================================================================
 #include <Arduino.h>
 #include <SPI.h>
+#include "esp_timer.h"
 #include "freertos/FreeRTOS.h"
 #include "freertos/task.h"
 #include "config.h"
@@ -196,7 +197,11 @@ uint32_t intervalClipped = 0, intervalLate = 0, intervalSamples = 0;
 
 void printTime(uint32_t ms) {
   Serial.printf("\"t_ms\":%lu", (unsigned long)ms);
-  if (epochAtBoot > 0) Serial.printf(",\"ts\":%.3f", epochAtBoot + ms / 1000.0);
+  if (epochAtBoot > 0) {
+    // ms is a recent millis() value; the 64-bit timer keeps ts right after millis() wraps (49.7 days).
+    const double ageS = (int32_t)(millis() - ms) / 1000.0;
+    Serial.printf(",\"ts\":%.3f", epochAtBoot + esp_timer_get_time() / 1e6 - ageS);
+  }
 }
 
 void printHeader(const char *type, uint32_t ms) {
@@ -261,7 +266,6 @@ void analyseEvent() {
   const uint32_t analysisStartMs = millis();
   ++eventNumber;
   const uint32_t eventMs = eventTriggerMs;
-  const bool on = eventIsOn;
 
   // Capture quality.
   uint32_t clipped = 0;
@@ -283,16 +287,23 @@ void analyseEvent() {
   const float earlyA = Background::windowRms(eventAmps, 0, 640);
   const float refA = Background::windowRms(eventAmps, ONSET_SEARCH_START - 320, 320);
   const bool lateTrigger = fabsf(refA - earlyA) >= LATE_TRIGGER_STEP_A;
-  // A late trigger puts the step inside the reference window, so subtraction is wrong:
-  // measure the change from the level at the start of the buffer instead.
-  const float stepA = lateTrigger ? fabsf(afterA - earlyA) : deviceA;
+  // A late trigger puts the step inside the reference window, so subtraction is wrong, and
+  // the start of the buffer can hold a switching spike. Measure the change from the last level
+  // the tracker was told about instead (detection is paused, so it is still the old level).
+  // Its sign, not the trigger's, says whether the load went up or down.
+  const float levelStepA = afterA - detector.reportedLevel();
+  const bool noNetChange = lateTrigger && fabsf(levelStepA) < EVENT_THRESHOLD_MIN_A;
+  const bool on = lateTrigger && !noNetChange ? levelStepA > 0 : eventIsOn;
+  const float stepA = lateTrigger ? fabsf(levelStepA) : deviceA;
 
   NilmModel::Result r;
   const uint32_t t0 = micros();
   int deviceIndex = -1; bool merged = false; float matchErr = NAN;
   const char *label = "unknown";
   const char *reason;
-  if (on) {
+  if (noNetChange) {
+    reason = "late_no_net_change";   // back at the known level: no device started or stopped
+  } else if (on) {
     if (!captureOk) reason = clipped ? "clipped" : "timing";
     else if (lateTrigger) reason = "late_trigger";
     else {
@@ -351,7 +362,7 @@ void analyseEvent() {
 
   // Resume detection from the new level (same rule as the tested logger).
   portENTER_CRITICAL(&detMux);
-  detector.eventAnalysed(afterA, millis(), on ? stepA : -stepA);
+  detector.eventAnalysed(afterA, millis(), noNetChange ? 0.0f : on ? stepA : -stepA);
   portEXIT_CRITICAL(&detMux);
   analysisPending = false;
 }
@@ -388,7 +399,7 @@ void handleCommand(String line) {
   line.trim();
   if (line.startsWith("time ")) {
     const double epoch = atof(line.c_str() + 5);
-    if (epoch > 1.6e9) { epochAtBoot = epoch - millis() / 1000.0; Serial.println("# time set"); }
+    if (epoch > 1.6e9) { epochAtBoot = epoch - esp_timer_get_time() / 1e6; Serial.println("# time set"); }
     else Serial.println("# usage: time <unix_seconds>");
   } else if (line == "status") {
     printStatus(millis());

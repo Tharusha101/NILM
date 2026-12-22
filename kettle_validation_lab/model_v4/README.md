@@ -108,6 +108,28 @@ Each local event is its own group, so these rows are evaluated leave-one-event-o
 session resemble each other, so this is optimistic; the live retest on 2026-09-27 10:17
 gave the blender Mixer 0.91-0.98 (4/4, one with a fan running) and the heater 1.00, while
 a fan stayed below the gate (Fan 0.44).
+
+**What to expect from an appliance the model has never seen.** The table above keeps the
+other recordings of the same appliance in training. `evaluate_new_appliance.py` holds out
+the whole appliance instead (`reports/new_appliance.json`):
+
+| Appliance held out | Events | Top choice correct | Accepted and correct |
+| --- | ---: | ---: | ---: |
+| blender | 5 | 0 | 0 |
+| fan | 6 | 6 | 4 |
+| fan2 | 1 | 1 | 1 |
+| heater | 5 | 5 | 5 |
+| kettle | 7 | 6 | 5 (and 1 accepted as HairDryer) |
+| toaster | 2 | 2 | 2 |
+| **total** | **26** | **20 (77%)** | **17 (65%)** |
+
+So 96% / 88% is for appliances you have recorded, 77% / 65% for new ones. The blender shows
+why recording your own appliances matters: 0 of 5 without its own recordings, 4 of 5 with them.
+
+Next retraining: `sources/local.py` already lists the five 10:17-10:21 retest events, which this
+model has not seen. `MIN_STEP_A` (`extract_features.py`) and `STEP_A` (`sources/whited.py`) still
+use 0.15 A, but the detector now triggers at 0.10 A, so public loads of 0.10-0.15 A are left out.
+
 Public data only: accuracy 84.2%, group-balanced 77.3%
 (before: 82.1% / 76.2%). Regression: WHITED TVs now get a confident label 39% of the time.
 
@@ -119,6 +141,8 @@ Public data only: accuracy 84.2%, group-balanced 77.3%
   first data member, streamed), finds relay switch-ons, writes snippets.
 - `feature_v4.h`, `native_extract.cpp` — device path on the PC: firmware
   `background.h` then `feature_v4.h`.
+- `native.py` - finds a C++ compiler and builds the helpers (`CXX` overrides it).
+- `evaluate_new_appliance.py` - accuracy on local appliances held out completely.
 - `extract_features.py` — all snippets -> 3 variants -> `reports/features_v4.csv`
   (every row, including rejected ones and the reason).
 
@@ -128,9 +152,9 @@ Public data only: accuracy 84.2%, group-balanced 77.3%
 cd kettle_validation_lab/model_v4
 python sources/whited.py                                      # needs ../whited_model_v3/cache
 ..\.venv_compare\Scripts\python.exe sources/tdha.py fetch --mb 150
-& "C:/Program Files/LLVM/bin/clang++.exe" -std=c++17 -O2 -ffp-contract=off -D_CRT_SECURE_NO_WARNINGS native_extract.cpp -o native_extract.exe
 python sources/local.py         # the board's captures in firmware/nilm_monitor/logs
 python extract_features.py
-python train.py
+python train.py                # builds the C++ helpers itself (clang++ or g++)
+python evaluate_new_appliance.py   # optional; needs only the tracked features_v4.csv
 python verify.py        # copies feature_v4.h + model_v4.h into firmware/nilm_monitor
 ```

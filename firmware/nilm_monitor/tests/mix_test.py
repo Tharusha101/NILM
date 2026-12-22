@@ -7,10 +7,14 @@ WHITED background waveform locked to the same mains period, with slow +/-2%
 fluctuation, and quantise to the MCP3202 step. Compare the model's answer with
 the answer on the same buffer without background.
 
+Needs ../../../kettle_validation_lab/whited_model_v3/cache (see that README). Class names
+come from the compiled model, so the result always describes the model in NILM_Monitor/.
+The committed mix_results.json was made with model v3 (6 classes) and has not been re-run for v4.
+
 The model was trained on these recordings, so this measures how well the
 subtraction restores the clean waveform, not model accuracy.
 """
-import csv,json,subprocess
+import csv,json,os,shutil,subprocess,sys
 from collections import Counter,defaultdict
 from pathlib import Path
 import numpy as np
@@ -44,6 +48,10 @@ def template(src):
 def steady(file):
     i=meta[file];x=arr[i][np.isfinite(arr[i])].astype(float);o=int(feats[file]['onset'])
     return x,o
+
+# v3 class name -> class of the current model, where they differ.
+sys.path.insert(0,str(LAB.parent/'model_v4'))
+from train import CLASS_MAP
 
 # Background pool: loads that are typically already running in a home.
 BG_CLASSES=['PowerSupply','LEDLight','Laptop','Charger','TV','Fan','GameConsole','DesktopPC','Kettle']
@@ -85,8 +93,11 @@ for row in oof:
 with open(HERE/'mix.bin','wb') as s:
     for r in records:
         np.array([BUF,1360,1680],dtype='<u4').tofile(s);np.array([4000],dtype='<f4').tofile(s);r.tofile(s)
+cxx=next((c for c in (os.environ.get('CXX'),shutil.which('clang++'),shutil.which('g++'),'C:/Program Files/LLVM/bin/clang++.exe') if c and (shutil.which(c) or Path(c).exists())),None)
+if not cxx:raise SystemExit('no C++ compiler found; set CXX')
+subprocess.run([cxx,'-std=c++17','-O2','-ffp-contract=off','-D_CRT_SECURE_NO_WARNINGS',str(HERE/'bg_test.cpp'),'-o',str(HERE/'bg_test.exe')],check=True)
 out=subprocess.run([str(HERE/'bg_test.exe'),str(HERE/'mix.bin')],capture_output=True,text=True,check=True).stdout.splitlines()
-labels=['HairDryer','Heater','LEDLight','Mixer','PowerSupply','VacuumCleaner']
+labels=out.pop(0).split(',')
 res=[]
 for c,line in zip(cases,out):
     v=line.split(',');c.update(raw_status=int(v[0]),raw_best=int(v[1]),raw_acc=int(v[2]),applied=int(v[3]),
@@ -99,7 +110,7 @@ for bgc in ['none']+list(templates):
     rows=[c for c in res if c['bg']==bgc]
     same=np.mean([c['best']==clean[c['file']]['best'] for c in rows])
     acc=np.mean([c['acc'] for c in rows])
-    ok=np.mean([c['acc'] and labels[c['best']]==c['actual'] for c in rows])
+    ok=np.mean([c['acc'] and labels[c['best']]==CLASS_MAP.get(c['actual'],c['actual']) for c in rows])
     raw_ok=np.mean([c['raw_status']==0 for c in rows])
     resid=np.median([c['residual'] for c in rows]) if bgc!='none' else 0
     bga=np.median([c['bg_a'] for c in rows])

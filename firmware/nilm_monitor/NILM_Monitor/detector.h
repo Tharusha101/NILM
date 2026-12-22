@@ -42,6 +42,11 @@ class CycleDetector {
   // One mains cycle's RMS. `busy` = an event is being analysed (cycles ignored for
   // detection); `canStart` = the pre-event buffer is ready for a capture.
   Action onCycle(float irms, uint32_t nowMs, bool busy, bool canStart) {
+    // Deadlines that have passed follow the clock. Left alone, one older than 2^31 ms
+    // (24.8 days without an event) would look like the future and block detection.
+    if (after(nowMs, blockedUntil_)) blockedUntil_ = nowMs;
+    if (after(nowMs, noiseFrozenUntil_)) noiseFrozenUntil_ = nowMs;
+    if (after(nowMs, settleUntil_)) settleUntil_ = nowMs;
     level_ = levelValid_ ? level_ + cfg.levelAlpha * (irms - level_) : irms;
     levelValid_ = true;
     remember(nowMs);

@@ -130,6 +130,13 @@ int main() {
   std::printf("7. idle line with ADC noise\n");
   { Result r = run(steady(0.0f, 6000, 0.003f)); CHECK(r.on + r.off + r.levelUp + r.levelDown + r.transients == 0, "nothing reported"); }
 
+  std::printf("11. first switch after more than 24.8 days (2^31 ms) without an event\n");
+  { Detector::CycleDetector d(CFG); bool started = false;
+    // One cycle per simulated minute is enough to age the deadlines, then normal 20 ms cycles.
+    uint32_t t = 1000; for (; t < 2300000000u; t += 60000) d.onCycle(0.0f, t, false, true);
+    for (int k = 0; k < 10; ++k) started |= d.onCycle(6.0f, t += 20, false, true) == Detector::START;
+    CHECK(started, "detection still works"); }
+
   std::printf(failures ? "detector tests: %d FAILED\n" : "detector tests: all passed\n", failures);
   return failures ? 1 : 0;
 }

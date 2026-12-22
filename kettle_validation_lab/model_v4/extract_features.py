@@ -13,6 +13,7 @@ import csv,json,subprocess,sys
 from collections import Counter
 from pathlib import Path
 import numpy as np
+from native import build
 
 HERE=Path(__file__).resolve().parent
 SNIP=HERE/'snippets'
@@ -91,10 +92,11 @@ def main():
         records.append(quantise(s+tp(n/periods[i]+rng.random())*wob,rng));rows.append(dict(base,variant='background',bg_label=c,gain=1.0))
         gain=float(rng.uniform(0.9,1.1))
         records.append(quantise(s*gain,rng));rows.append(dict(base,variant='gain',bg_label='',gain=round(gain,4)))
+    (HERE/'cache').mkdir(exist_ok=True)
     with open(HERE/'cache/records.bin','wb') as f:
         for r in records:
             np.array([BUF,*SEARCH],dtype='<u4').tofile(f);np.array([4000],dtype='<f4').tofile(f);r.tofile(f)
-    out=subprocess.run([str(HERE/'native_extract.exe'),str(HERE/'cache/records.bin')],capture_output=True,text=True,check=True).stdout.splitlines()
+    out=subprocess.run([str(build('native_extract')),str(HERE/'cache/records.bin')],capture_output=True,text=True,check=True).stdout.splitlines()
     assert len(out)==len(rows)
     for row,line in zip(rows,out):
         v=line.split(',');row.update(zip(DIAG,v[:9]));row.update(zip(names,v[9:]))
