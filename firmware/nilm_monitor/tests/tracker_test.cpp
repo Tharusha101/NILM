@@ -3,6 +3,7 @@
 #include <cmath>
 #include <cstdio>
 #include <cstring>
+#include "../NILM_Monitor/detector.h"
 #include "../NILM_Monitor/tracker.h"
 using namespace Tracker;
 static const Config CFG{6000, 3000, 0.35f, 0.20f, 0.10f, 230.0f, 30000, 3000, 0.15f};
@@ -106,8 +107,33 @@ int main() {
     t.tick(1000, 6.2f); t.tick(2000, 0.02f); t.tick(4000, 0.02f);
     CHECK(t.activeCount() == 1);
     t.tick(5000, 0.02f);
-    Device d; uint32_t off; CloseReason why;
+    Device d; uint32_t off = 0; CloseReason why;
     CHECK(t.activeCount() == 0 && t.nextClosed(d, off, why) && why == OFF_IDLE_TIMEOUT);
+    // It stopped when the line went idle (2 s), not when the 3 s timeout expired (5 s).
+    CHECK(off == 2000 && std::fabs(d.energyVAh - 230.0 * 6.2 * 2 / 3600) < 1e-3);
+  }
+  {  // Late trigger, 2026-09-27 09:41:23: charger replugged (0.001 -> 0.438 A) with its inrush
+     // inside the pre-event buffer. The firmware reported +0.114 A, so the 0.386 A OFF matched
+     // nothing. Measured from the last reported level the step is +0.437 A and the OFF matches.
+    Detector::CycleDetector det({0.10f, 4.0f, 0.02f, 0.5f, 0.4f, 0.01f, 4, 2, 300, 250, 2000, 0.2f, 1000, 5000, 3000, 0.25f});
+    det.eventAnalysed(0.001f, 1000, -0.427f);
+    const float step = 0.438f - det.reportedLevel();
+    DeviceTracker t(CFG); bool merged; float err;
+    const int c = t.onEvent("unknown", false, step, 6000, merged);
+    CHECK(t.offEvent(0.386f, 0.006f, 8300, err) == c && err < 0.15f);
+    DeviceTracker old(CFG);
+    old.onEvent("unknown", false, 0.114f, 6000, merged);
+    CHECK(old.offEvent(0.386f, 0.006f, 8300, err) < 0);
+  }
+  {  // A small load on a line that has long been "idle": never an OFF before its ON.
+    DeviceTracker t(CFG); bool merged;
+    for (uint32_t ms = 1000; ms <= 60000; ms += 1000) t.tick(ms, 0.0f);
+    t.onEvent("unknown", false, 0.1f, 60000, merged);
+    t.tick(61000, 0.09f);
+    CHECK(t.activeCount() == 1);
+    t.tick(63000, 0.09f);
+    Device d; uint32_t off = 0; CloseReason why;
+    CHECK(t.nextClosed(d, off, why) && off == 60000 && d.energyVAh > -1e-9);
   }
   {  // OFF that matches nothing, but leaves the line idle -> everything closed
     DeviceTracker t(CFG); bool merged; float err;

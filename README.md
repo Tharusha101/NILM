@@ -39,6 +39,12 @@ for measurement notes and suggested improvements (voltage sensing on MCP3202 CH1
 
 Only one program can use the serial port: close other serial monitors before the viewer.
 
+## Test it
+
+`python firmware/nilm_monitor/tests/run_tests.py` checks the detector, the tracker and the model on
+the PC, and replays events the board recorded. It needs Python and clang++ or g++, no board.
+GitHub runs it, and a firmware build, on every pull request.
+
 ## How it works
 
 ```
@@ -78,6 +84,9 @@ only derived snippets and features are reproducible from the scripts.
   look alike and share the Heater class. A voltage sensor would fix both.
 - A small load switched on while a larger fluctuating one runs (fan on top of a laptop
   charger) barely changes the RMS current and can be missed.
+- New appliances are recognised less well than ones you have recorded: with the whole appliance
+  held out of training, 17 of 26 local events were labelled correctly (0 of 5 for the blender). See
+  `kettle_validation_lab/model_v4/README.md`.
 - Closed set of classes: an appliance the model has not seen can get a confident wrong label.
 - Switches less than ~1.5 s apart are not separated.
 

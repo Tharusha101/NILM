@@ -5,7 +5,7 @@ Connects to the board's USB serial port, shows current, events, the model's clas
 scores, running and finished devices, and saves everything to logs/viewer_*.log in
 the same format as tools/record.py (so tools/analyze.py can read it).
 """
-import datetime,glob,json,os,queue,subprocess,sys,threading,time
+import datetime,glob,json,os,queue,subprocess,sys,threading,time,traceback
 import tkinter as tk
 from tkinter import ttk,messagebox
 from pathlib import Path
@@ -23,7 +23,7 @@ class Link(threading.Thread):
     """Reads the board in the background; pushes (pc_time, line) to a queue and a log file."""
     def __init__(self,port,raw,out_q,log_path):
         super().__init__(daemon=True)
-        self.port,self.raw,self.q,self.log_path=port,raw,out_q,log_path
+        self.port,self.raw,self.q,self.log_path=port,raw,out_q,log_path   # raw: plain bool (tkinter variables are not thread-safe)
         self.stop_flag=threading.Event();self.ser=None;self.lock=threading.Lock()
 
     def send(self,text):
@@ -34,7 +34,7 @@ class Link(threading.Thread):
 
     def hello(self):
         self.send(f'time {time.time():.3f}')
-        self.send('raw on' if self.raw.get() else 'raw off')
+        self.send('raw on' if self.raw else 'raw off')
 
     def run(self):
         buf=b'';last_poll=0
@@ -45,6 +45,7 @@ class Link(threading.Thread):
                     try:
                         s=serial.Serial();s.port=self.port;s.baudrate=115200;s.timeout=0.2;s.dtr=False;s.rts=False;s.open()
                         with self.lock:self.ser=s
+                        buf=b''   # drop the half line cut off by the disconnect
                         self.q.put(('link','connected'));self.hello()
                     except Exception as e:
                         self.q.put(('link',f'waiting for {self.port} ({type(e).__name__})'));time.sleep(1);continue
@@ -79,8 +80,8 @@ class Link(threading.Thread):
 def reset_board(port):
     """Hard-reset via esptool (same method as tools/record.py --reset)."""
     tool=glob.glob(os.path.expanduser(r'~/.platformio/packages/tool-esptoolpy*/esptool.py'))
-    py=os.path.expanduser(r'~/.platformio/penv/Scripts/python.exe')
-    if not tool or not os.path.exists(py):raise RuntimeError('esptool not found: press the RESET button on the board instead')
+    py=next((p for p in map(os.path.expanduser,('~/.platformio/penv/Scripts/python.exe','~/.platformio/penv/bin/python')) if os.path.exists(p)),None)
+    if not tool or not py:raise RuntimeError('esptool not found: press the RESET button on the board instead')
     r=subprocess.run([py,tool[0],'--chip','esp32c3','--port',port,'--after','hard_reset','chip_id'],capture_output=True,text=True,timeout=60)
     if r.returncode!=0:raise RuntimeError(r.stdout[-400:]+r.stderr[-400:])
 
@@ -115,7 +116,7 @@ class Viewer(tk.Tk):
         ttk.Button(top,text='Refresh',command=self.refresh_ports).pack(side='left')
         self.connect_btn=ttk.Button(top,text='Connect',command=self.toggle);self.connect_btn.pack(side='left',padx=6)
         ttk.Button(top,text='Reset board',command=self.reset).pack(side='left')
-        ttk.Checkbutton(top,text='Save raw waveforms (for retraining)',variable=self.raw,command=lambda:self.link and self.link.hello()).pack(side='left',padx=10)
+        ttk.Checkbutton(top,text='Save raw waveforms (for retraining)',variable=self.raw,command=self.raw_changed).pack(side='left',padx=10)
         self.link_lbl=ttk.Label(top,text='not connected',style='Small.TLabel');self.link_lbl.pack(side='left',padx=10)
         self.board_lbl=ttk.Label(top,text='',style='Small.TLabel');self.board_lbl.pack(side='right')
 
@@ -162,6 +163,9 @@ class Viewer(tk.Tk):
         return tv
 
     # --- connection
+    def raw_changed(self):
+        if self.link:self.link.raw=self.raw.get();self.link.hello()
+
     def refresh_ports(self):
         ports=find_ports();self.port['values']=ports
         if ports and not self.port.get():self.port.set(ports[0])
@@ -172,7 +176,7 @@ class Viewer(tk.Tk):
         if not port:messagebox.showinfo('NILM Viewer','No serial port found. Plug in the board and press Refresh.');return
         LOGS.mkdir(exist_ok=True)
         self.log_path=LOGS/f'viewer_{datetime.datetime.now():%Y%m%d_%H%M%S}.log'
-        self.link=Link(port,self.raw,self.q,self.log_path);self.link.start()
+        self.link=Link(port,self.raw.get(),self.q,self.log_path);self.link.start()
         self.connect_btn.config(text='Disconnect');self.foot.config(text=f'Saving to {self.log_path}')
 
     def disconnect(self):
@@ -197,7 +201,10 @@ class Viewer(tk.Tk):
             while True:
                 kind,payload=self.q.get_nowait()
                 if kind=='link':self.link_lbl.config(text=payload)
-                else:self.handle(*payload)
+                else:
+                    # One odd record must not stop the window from updating.
+                    try:self.handle(*payload)
+                    except Exception:traceback.print_exc()
         except queue.Empty:pass
         self.after(100,self.pump)
 
@@ -211,6 +218,7 @@ class Viewer(tk.Tk):
         clock=stamp[11:19];t=j.get('type')
         if t=='boot':
             self.classes=j.get('classes',[])
+            self.guess.clear();self.last_on_id=None   # device ids restart at 1 after a reset
             self.board_lbl.config(text=f"model {j.get('model')}  |  self-test {j.get('self_test')}  |  {len(self.classes)} classes  |  boot current {j.get('boot_current_a')} A")
             self.events.insert('',0,values=(clock,'','BOOT','','','','','',f"self-test {j.get('self_test')}"),tags=('boot',))
         elif t=='status':self.on_status(j)
@@ -223,9 +231,10 @@ class Viewer(tk.Tk):
 
     def name_of(self,device_id,label,confident):
         """Model label, or 'Fan? (0.57)' when the model was not confident but had a best guess."""
-        if confident or label not in ('unknown',):return label
+        if label=='unknown_at_boot':return 'unknown (on at boot)'
+        if confident or label!='unknown':return label
         g=self.guess.get(device_id)
-        return f"{g[0]}? ({g[1]:.2f})" if g else ('unknown (on at boot)' if label=='unknown_at_boot' else label)
+        return f"{g[0]}? ({g[1]:.2f})" if g else label
 
     def on_status(self,j):
         self.status_seen+=1

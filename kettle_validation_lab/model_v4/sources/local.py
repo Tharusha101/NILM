@@ -66,6 +66,7 @@ def main():
         meta.append(dict(label=label,mode=appliance,source=f'LOCAL/{name}#{n}',group=f'LOCAL_{appliance}_{name[:-4]}_{n}',
                          appliance=appliance,pre_a=float(j.get('before_a',0.0)),device_a=float(j['device_a']),
                          model_v4_label=j['label'],model_v4_candidate=j.get('candidate','')))
+    OUT.mkdir(exist_ok=True)
     np.savez_compressed(OUT/'local.npz',x=np.stack(xs),meta=json.dumps(meta))
     from collections import Counter
     print(f'local: {len(xs)} snippets',dict(Counter(m['appliance'] for m in meta)))

@@ -52,18 +52,18 @@ def summary(recs):
     if st:
         rates=[j['sample_rate_hz'] for j in st if j['sample_rate_hz']>0]
         gap=max((abs(j['now_a']-j['tracked_a']),j['_clock']) for j in st)
-        print(f"Sample rate {min(rates):.1f}-{max(rates):.1f} Hz; largest now-vs-tracked current gap {gap[0]:.2f} A at {gap[1]}")
+        print(f"Sample rate {f'{min(rates):.1f}-{max(rates):.1f} Hz' if rates else 'unknown'}; largest now-vs-tracked current gap {gap[0]:.2f} A at {gap[1]}")
 
     # Setting checks: each points at a config.h value or the model.
     print('\nChecks:')
     notes=[]
     n=len(on) or 1
     c=Counter(j['reason'] for j in on)
-    if c['background_not_removed']/n>0.1:notes.append(f"{c['background_not_removed']} ON events refused: background left over >0.1 A (unsteady load before the switch). Model-side gate (next model version).")
-    if c['low_score']/n>0.2:notes.append(f"{c['low_score']} ON events below the score/margin gate: device likely outside the 6 classes, or needs retraining on local data.")
+    if c['background_not_removed']/n>0.1:notes.append(f"{c['background_not_removed']} ON events refused: too much background left over (unsteady load before the switch; the v4 limit is 0.25 A).")
+    if c['low_score']/n>0.2:notes.append(f"{c['low_score']} ON events below the score/margin gate: device likely outside the model's classes, or needs retraining on local data.")
     if c['unstable_steady_window']:notes.append(f"{c['unstable_steady_window']} ON events with an unsteady current 300-500 ms after switching (motors, chargers ramping).")
     tr=sum(j['type']=='transient' for j in recs)+sum(j.get('transients',0) for j in st)
-    if tr>len(ev):notes.append(f"{tr} transients vs {len(ev)} events: many short spikes or loads that settle below EVENT_THRESHOLD_A (0.25 A).")
+    if tr>len(ev):notes.append(f"{tr} transients vs {len(ev)} events: many short spikes or loads that settle below the detection threshold (EVENT_THRESHOLD_MIN_A).")
     uo=sum(j['reason']=='off_unmatched' for j in off)
     if uo:notes.append(f"{uo} OFF events matched no running device: consider OFF_MATCH_MAX_REL_ERR, or the device's current changed while running.")
     it=sum(j['closed_by']=='idle_timeout' for j in offs)
@@ -78,6 +78,7 @@ def summary(recs):
     print('\n'.join('- '+x for x in notes) if notes else '- nothing unusual')
 
 if __name__=='__main__':
+    if len(sys.argv)<2:raise SystemExit(__doc__)
     since=sys.argv[sys.argv.index('--since')+1] if '--since' in sys.argv else None
     recs=load(sys.argv[1],since)
     if '--timeline' in sys.argv:timeline(recs)

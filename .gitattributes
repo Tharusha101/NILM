@@ -10,3 +10,5 @@ kettle_validation_lab/public_comparison/reports/*.png binary
 currentespcode/code -text
 firmware/**/*.ino -text
 firmware/**/*.h -text
+# cmd.exe needs CRLF for labels and goto.
+*.bat text eol=crlf

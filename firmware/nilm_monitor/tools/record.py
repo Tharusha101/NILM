@@ -31,6 +31,7 @@ def main():
             if s is None:
                 try:s=open_port(port)
                 except Exception:time.sleep(0.05);continue
+                buf=b'';time_sent=0.0  # drop a half line; a replugged board has lost its clock and raw mode
             # (Re)send the clock (and raw mode) after connecting, after a boot record, and every 10 minutes.
             if time.time()-time_sent>600:
                 try:

@@ -1,0 +1,73 @@
+{
+  "spec": {
+    "kind": "et",
+    "n_estimators": 96,
+    "max_depth": 12,
+    "max_features": 0.5,
+    "min_samples_leaf": 2
+  },
+  "per_appliance": {
+    "blender": {
+      "events": 5,
+      "correct": 0,
+      "accepted_correct": 0,
+      "accepted_wrong": 0,
+      "predicted": [
+        "Heater",
+        "PowerTool"
+      ]
+    },
+    "fan": {
+      "events": 6,
+      "correct": 6,
+      "accepted_correct": 4,
+      "accepted_wrong": 0,
+      "predicted": [
+        "Fan"
+      ]
+    },
+    "fan2": {
+      "events": 1,
+      "correct": 1,
+      "accepted_correct": 1,
+      "accepted_wrong": 0,
+      "predicted": [
+        "Fan"
+      ]
+    },
+    "heater": {
+      "events": 5,
+      "correct": 5,
+      "accepted_correct": 5,
+      "accepted_wrong": 0,
+      "predicted": [
+        "Heater"
+      ]
+    },
+    "kettle": {
+      "events": 7,
+      "correct": 6,
+      "accepted_correct": 5,
+      "accepted_wrong": 1,
+      "predicted": [
+        "HairDryer",
+        "Heater"
+      ]
+    },
+    "toaster": {
+      "events": 2,
+      "correct": 2,
+      "accepted_correct": 2,
+      "accepted_wrong": 0,
+      "predicted": [
+        "Heater"
+      ]
+    }
+  },
+  "total": {
+    "events": 26,
+    "correct": 20,
+    "accepted_correct": 17,
+    "accepted_wrong": 1
+  }
+}

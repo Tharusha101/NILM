@@ -15,12 +15,12 @@ from collections import Counter,defaultdict
 from pathlib import Path
 import numpy as np
 from sklearn.ensemble import RandomForestClassifier,ExtraTreesClassifier
+from native import build as build_native
 from sklearn.metrics import accuracy_score,balanced_accuracy_score,classification_report,confusion_matrix,f1_score
 
 HERE=Path(__file__).resolve().parent
 OUT=HERE/'reports'
 FW=HERE.parents[1]/'firmware/nilm_monitor/NILM_Monitor'
-CLANG='C:/Program Files/LLVM/bin/clang++.exe'
 SEED=20260924
 ACCEPT_SCORE,ACCEPT_MARGIN=0.6,0.1
 MIN_GROUPS=3
@@ -226,9 +226,10 @@ inline int predict(const float input[FEATURE_COUNT], double scores[CLASS_COUNT])
     AMP=np.float32(3.3/4095*13.18)
     codes=[np.round(w/AMP).astype(np.int16) for _,w in picked]
     waves=[c.astype(np.float32)*AMP for c in codes]
+    (HERE/'cache').mkdir(exist_ok=True)
     with open(HERE/'cache/self_test.bin','wb') as f:
         for w in waves:np.array([4800,1360,1680],dtype='<u4').tofile(f);np.array([4000],dtype='<f4').tofile(f);w.astype('<f4').tofile(f)
-    out=subprocess.run([str(HERE/'native_extract.exe'),str(HERE/'cache/self_test.bin')],capture_output=True,text=True,check=True).stdout.splitlines()
+    out=subprocess.run([str(build_native('native_extract')),str(HERE/'cache/self_test.bin')],capture_output=True,text=True,check=True).stdout.splitlines()
     feats=[];keep=[]
     for (c,_),code,line in zip(picked,codes,out):
         vals=line.split(',')

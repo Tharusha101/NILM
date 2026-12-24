@@ -118,7 +118,13 @@ class DeviceTracker {
     }
     if (totalA < cfg.idleA) {
       if (!idleSinceMs) idleSinceMs = nowMs ? nowMs : 1;
-      if (nowMs - idleSinceMs >= cfg.idleCloseMs) closeAll(nowMs, OFF_IDLE_TIMEOUT);
+      // The devices stopped when the line went idle, not when the timeout ran out.
+      // A device cannot stop before its own last ON step.
+      for (unsigned i = 0; i < MAX_DEVICES; ++i) {
+        if (!dev[i].active) continue;
+        const uint32_t stopMs = (int32_t)(dev[i].lastOnEventMs - idleSinceMs) > 0 ? dev[i].lastOnEventMs : idleSinceMs;
+        if (nowMs - stopMs >= cfg.idleCloseMs) close((int)i, stopMs, OFF_IDLE_TIMEOUT);
+      }
     } else {
       idleSinceMs = 0;
     }
