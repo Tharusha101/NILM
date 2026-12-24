@@ -1,4 +1,4 @@
-#include "../../firmware/whited_tinyml/WHITED_TinyML/whited_model.h"
+#include "../../archive/firmware/whited_tinyml/WHITED_TinyML/whited_model.h"
 #include "feature_core.h"
 #include <cassert>
 #include <fstream>

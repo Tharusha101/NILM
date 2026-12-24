@@ -42,6 +42,11 @@ class CycleDetector {
   // One mains cycle's RMS. `busy` = an event is being analysed (cycles ignored for
   // detection); `canStart` = the pre-event buffer is ready for a capture.
   Action onCycle(float irms, uint32_t nowMs, bool busy, bool canStart) {
+    // Poll even during analysis. Expired deadlines must stay inactive after
+    // another 2^31 ms of quiet operation or a millis() wrap.
+    blockedUntil_.poll(nowMs);
+    noiseFrozenUntil_.poll(nowMs);
+    settleUntil_.poll(nowMs);
     level_ = levelValid_ ? level_ + cfg.levelAlpha * (irms - level_) : irms;
     levelValid_ = true;
     remember(nowMs);
@@ -52,9 +57,9 @@ class CycleDetector {
     // candidate (a fluctuating new load can otherwise start and fail candidates forever).
     if (levelChange(nowMs)) return LEVEL_CHANGE;
     const float delta = irms - baseline_;
-    const bool settling = !after(nowMs, settleUntil_);
+    const bool settling = settleUntil_.active;
     if (settling) baseline_ += 0.05f * (irms - baseline_);   // follow the settling device faster
-    if (canStart && after(nowMs, blockedUntil_) && std::fabs(delta) >= threshold_ &&
+    if (canStart && !blockedUntil_.active && std::fabs(delta) >= threshold_ &&
         !(settling && delta * settleStep_ < 0 && std::fabs(delta) < cfg.settleFraction * std::fabs(settleStep_))) {
       candidate_ = true; confirmed_ = false; on_ = delta > 0;
       candBaseline_ = baseline_; candDelta_ = delta; candThreshold_ = threshold_;
@@ -63,7 +68,7 @@ class CycleDetector {
     }
     // Learn noise only while the level sits at the last reported level: a real step,
     // even one below the threshold (a 0.14 A fan, 2026-09-27 09:36), must not raise it.
-    if (std::fabs(delta) < threshold_ && after(nowMs, noiseFrozenUntil_) && divergedSince_ == 0 &&
+    if (std::fabs(delta) < threshold_ && !noiseFrozenUntil_.active && divergedSince_ == 0 &&
         std::fabs(level_ - reported_) < 0.5f * threshold_) {
       noise_ = noise_ * (1.0f - cfg.noiseAlpha) + std::fmin(std::fabs(delta), cfg.noiseCapA) * cfg.noiseAlpha;
       threshold_ = std::fmax(cfg.thresholdMinA, cfg.noiseMultiplier * noise_);
@@ -84,12 +89,12 @@ class CycleDetector {
   void eventAnalysed(float afterA, uint32_t nowMs, float stepA = 0) {
     candidate_ = false; confirmed_ = false;
     baseline_ = reported_ = afterA; valid_ = true; divergedSince_ = 0;
-    settleStep_ = stepA; settleUntil_ = nowMs + cfg.settleMs;
-    blockedUntil_ = nowMs + cfg.eventCooldownMs;
+    settleStep_ = stepA; settleUntil_.arm(nowMs + cfg.settleMs);
+    blockedUntil_.arm(nowMs + cfg.eventCooldownMs);
     freeze(nowMs);
   }
 
-  void block(uint32_t untilMs) { blockedUntil_ = untilMs; }
+  void block(uint32_t untilMs) { blockedUntil_.arm(untilMs); }
   bool candidateActive() const { return candidate_; }
   bool isOn() const { return on_; }
   float candidateThreshold() const { return candThreshold_; }
@@ -106,19 +111,28 @@ class CycleDetector {
   float baseline_ = 0, reported_ = 0, level_ = 0, noise_ = 0, threshold_;
   float candBaseline_ = 0, candDelta_ = 0, candThreshold_ = 0, levelDelta_ = 0;
   uint8_t strong_ = 0, weak_ = 0;
-  uint32_t blockedUntil_ = 0, noiseFrozenUntil_ = 0, divergedSince_ = 0, settleUntil_ = 0;
+  // All delays and the interval between polls must be shorter than 2^31 ms.
+  struct Deadline {
+    uint32_t end = 0;
+    bool active = false;
+    void arm(uint32_t at) { end = at; active = true; }
+    void poll(uint32_t now) {
+      if (active && uint32_t(now - end) < 0x80000000u) active = false;
+    }
+  };
+  Deadline blockedUntil_, noiseFrozenUntil_, settleUntil_;
+  uint32_t divergedSince_ = 0;
   float settleStep_ = 0;
   float hist_[HISTORY] = {0};
   uint32_t histMs_[HISTORY] = {0};
   unsigned histNext_ = 0, histCount_ = 0;
   uint32_t lastHistMs_ = 0;
 
-  static bool after(uint32_t now, uint32_t t) { return (int32_t)(now - t) >= 0; }
-  void freeze(uint32_t nowMs) { noiseFrozenUntil_ = nowMs + cfg.noiseFreezeMs; }
+  void freeze(uint32_t nowMs) { noiseFrozenUntil_.arm(nowMs + cfg.noiseFreezeMs); }
 
   void reject(uint32_t nowMs) {
     candidate_ = false; confirmed_ = false;
-    blockedUntil_ = nowMs + cfg.rejectCooldownMs;
+    blockedUntil_.arm(nowMs + cfg.rejectCooldownMs);
     freeze(nowMs);
   }
 
@@ -166,13 +180,13 @@ class CycleDetector {
     const float limit = std::fmax(cfg.thresholdMinA, threshold_);
     const float diff = level_ - reported_;
     // Settling drift opposite to the last event: absorb it into the reported level.
-    if (!after(nowMs, settleUntil_) && diff * settleStep_ < 0 &&
+    if (settleUntil_.active && diff * settleStep_ < 0 &&
         std::fabs(diff) < cfg.settleFraction * std::fabs(settleStep_)) {
       reported_ = level_; divergedSince_ = 0; return false;
     }
     if (std::fabs(diff) < limit) { divergedSince_ = 0; return false; }
     if (divergedSince_ == 0) { divergedSince_ = nowMs ? nowMs : 1; return false; }
-    if ((uint32_t)(nowMs - divergedSince_) < cfg.levelHoldMs || !after(nowMs, blockedUntil_)) return false;
+    if ((uint32_t)(nowMs - divergedSince_) < cfg.levelHoldMs || blockedUntil_.active) return false;
     // Must be a recent step, not a slow drift: the level moved within the recent window.
     if (std::fabs(level_ - levelAgo(nowMs, cfg.levelRecentMs)) < limit) {
       reported_ = level_; divergedSince_ = 0;   // slow drift: accept silently as the new reference
@@ -180,7 +194,7 @@ class CycleDetector {
     }
     levelDelta_ = diff;
     reported_ = baseline_ = level_; divergedSince_ = 0;
-    blockedUntil_ = nowMs + cfg.eventCooldownMs;
+    blockedUntil_.arm(nowMs + cfg.eventCooldownMs);
     freeze(nowMs);
     return true;
   }

@@ -1,0 +1,348 @@
+% Build: latexmk -pdf main.tex   (figures: python -m experiments.figures experiments/runs/study-001)
+% Every number in this file comes from experiments/runs/study-001/study.json,
+% experiments/runs/device_cost.json or the cited repository reports (see paper/README.md).
+\documentclass[conference]{IEEEtran}
+\usepackage{graphicx,booktabs,amsmath,siunitx,xcolor,url}
+\usepackage[hidelinks]{hyperref}
+\sisetup{group-separator={,},group-minimum-digits=4}
+\newcommand{\todo}[1]{\textcolor{red}{[#1]}}
+
+\begin{document}
+\title{Event-Based Appliance Recognition on a Current-Only ESP32-C3:\\
+Bit-Exact Deployment and What Actually Transfers}
+
+\author{\IEEEauthorblockN{\todo{Author names}}
+\IEEEauthorblockA{\todo{Affiliation, city, country}\\ \todo{e-mail}}}
+
+\maketitle
+
+\begin{abstract}
+Low-cost appliance monitors must name loads from a single current sensor on a
+microcontroller, yet they are usually trained on public laboratory recordings made
+with very different instruments. We present an open, end-to-end system in which one
+clip-on current transformer feeds a \$3 ESP32-C3 that detects switch-on events and
+classifies them with a 96-tree forest, and in which the 32 event features are
+computed by the same C code on the PC and on the device (bit-identical on all nine
+boot self-test waveforms). Trained on the WHITED and TDHA datasets, the deployed
+model classifies an event in a median of \SI{156}{ms} on the board using
+\SI{245}{kB} of flash. We then ask which design choices survive a strict
+evaluation that holds out whole appliance units. Three findings stand out.
+(i)~Emulating the device's signal path during training (ADC quantisation, gain
+error, background subtraction) raised accuracy on 26 events recorded by the board
+from 0.69 to 0.75, but the unit-level 95\% intervals overlap almost completely, so
+no benefit can be claimed at this sample size.
+(ii)~A distance-based unknown-load score appears to beat the classifier's
+confidence (AUROC 0.90 vs.\ 0.73 on 17 unseen appliance types), but the gain
+disappears when every unknown type is weighted equally (0.814 vs.\ 0.813) and
+under a leave-one-class-out protocol; open-set results for NILM therefore depend
+strongly on how unknown events are counted.
+(iii)~One labelled event per household appliance raised board accuracy from 0.77
+to 0.91, the largest effect we measured.
+Code, data handling and every number in this paper are reproducible from one
+command.
+\end{abstract}
+
+\begin{IEEEkeywords}
+non-intrusive load monitoring, TinyML, open-set recognition, embedded systems,
+reproducibility, event-based NILM
+\end{IEEEkeywords}
+
+% =====================================================================
+\section{Introduction}
+Non-intrusive load monitoring (NILM) infers the operation of individual appliances
+from an aggregate measurement~\cite{N32}. Event-based NILM detects step changes in
+the aggregate and classifies each step from its transient and steady-state
+waveform. High sampling rates make the waveform informative~\cite{N15}, and modern
+microcontrollers are fast enough to run the classifier at the meter, avoiding a
+cloud service and keeping household data local~\cite{N11,N13,N14,N17,N19}.
+
+Three gaps separate such prototypes from trustworthy devices~\cite{N10}.
+First, a deployed model is trained on public recordings made with laboratory
+instruments, whereas the device sees its own transducer, ADC and noise; transfer
+across datasets and devices is known to be hard~\cite{N24,N27}.
+Second, a household always contains appliances absent from training, and a monitor
+that names them confidently is worse than one that abstains~\cite{N01,N02,N03,N04,N39}.
+Third, users can label a few events, but how few are enough on real hardware is
+rarely measured~\cite{N20,N21,N22,N40}.
+
+This paper reports a complete, open system and an evaluation designed to be hard
+to fool. Our contributions are:
+\begin{enumerate}
+\item A current-only event-NILM monitor on an ESP32-C3 whose feature extractor is
+  shared C code on PC and device, with a verified bit-exact parity procedure, and
+  measured on-device latency and memory (Sec.~\ref{sec:system}, \ref{sec:deploy}).
+\item An ablation of device-path emulation during training, evaluated on events
+  recorded by the board itself (Sec.~\ref{sec:aug}).
+\item A comparison of six unknown-load scores, including a \SI{9}{kB}
+  prototype variant that fits the device, under two open-set protocols, showing
+  that the choice of protocol and weighting reverses the conclusion
+  (Sec.~\ref{sec:openset}).
+\item A few-shot adaptation curve on the board's events and a feature-family
+  ablation (Sec.~\ref{sec:fewshot}, \ref{sec:features}).
+\end{enumerate}
+All public-data experiments hold out whole appliance units, confidence intervals
+resample units rather than events, and we state where the evidence is too small
+to support a claim.
+
+% =====================================================================
+\section{Related Work}
+\textbf{Embedded NILM.} Year-long field deployments of embedded deep models
+exist~\cite{N13}, as do low-rate low-cost systems~\cite{N14}, real-time embedded
+decision schemes~\cite{N17}, Tsetlin machines on MCUs~\cite{N19} and studies of
+model optimisation for the edge~\cite{N11,N18}. Open metering hardware for NILM has
+been documented~\cite{N12}. Few of these report whether the PC training features
+and the device features are numerically identical, which our work makes a
+testable property.
+
+\textbf{Unknown appliances.} Unknown-load detection has used vision transformers
+with a detection head~\cite{N01}, generative models~\cite{N02}, novelty
+detection~\cite{N04}, feature embeddings with nearest
+neighbours~\cite{N39} and normalised $k$-nearest neighbours~\cite{N03}. Distance
+rejection itself is therefore not new; our contribution is an evaluation of when
+its apparent benefit holds on a current-only device feature set.
+
+\textbf{Transfer and few-shot.} Device- and time-invariant features~\cite{N27},
+synthetic-to-real transfer~\cite{N24}, meta-learning~\cite{N20}, causal
+representations~\cite{N21}, Siamese networks~\cite{N22} and continual
+learning~\cite{N40} address new homes and appliances. We measure the simplest
+possible adaptation (adding labelled events to a forest) on real device data.
+
+\textbf{Data.} We train on WHITED~\cite{WHITED} and TDHA~\cite{N36}; PLAID~\cite{N35}
+and low-rate datasets~\cite{N33,N34} are related but not used here.
+
+% =====================================================================
+\section{System}\label{sec:system}
+\textbf{Hardware.} A 30\,A:1\,V clip-on current transformer (no contact with mains
+conductors) feeds an MCP6002 buffer and RC anti-alias filter into an MCP3202
+12-bit ADC read over SPI by an ESP32-C3 SuperMini (RISC-V, 160\,MHz) at
+\SI{4}{kHz}. Calibration is \SI{13.18}{A/V}; 50\,Hz mains is assumed and no voltage
+is measured, so power is reported as apparent power at nominal \SI{230}{V}.
+
+\textbf{Event path.} Cycle RMS values drive an adaptive step detector (threshold
+$\max(0.1\,\text{A}, 4\times\text{noise})$, cooldowns, settling and level-change
+handling). On a candidate, a \num{4800}-sample buffer around the onset is analysed:
+the periodic pre-event current is subtracted (background subtraction), and 32
+features are extracted in five families (Table~\ref{tab:features}). A 96-tree
+ExtraTrees classifier (depth $\le 12$) produces class probabilities; the event is
+named only if the top score is $\ge 0.6$ and exceeds the runner-up by $\ge 0.1$,
+otherwise it is reported as uncertain. A tracker pairs OFF steps with running
+devices and integrates runtime and apparent energy. Results are emitted as JSON
+lines.
+
+\begin{table}[t]\centering\caption{Feature families (32 features)}\label{tab:features}
+\begin{tabular}{@{}lrl@{}}\toprule
+Family & $n$ & Content\\\midrule
+Amplitude & 4 & steady RMS, peak, crest factor, $|I_1|$\\
+Harmonic magnitude & 11 & $|I_h|/|I_1|$, $h=2\ldots13$; two THDs\\
+Harmonic phase & 6 & $\cos,\sin$ of $\angle I_h-h\angle I_1$, $h=3,5,7$\\
+Shape & 4 & DC ratio, form factor, half-wave asym., conduction\\
+Start-up & 7 & inrush peak ratio, cycle 1--10 RMS ratios, settling\\\bottomrule
+\end{tabular}\end{table}
+
+\textbf{Shared feature code.} The feature extractor and background subtraction are
+header-only C++ compiled into the firmware and into a PC extractor used to build
+the training table. Training-time augmentation emulates the device path: each
+public snippet is resampled to \SI{4}{kHz}, scaled to the ADC step with
+$\pm0.5$-count noise and clipping (\emph{clean}), additionally multiplied by a
+gain $U(0.9,1.1)$ (\emph{gain}), or superimposed on a recorded background load and
+passed through the device's background subtraction (\emph{background}). The
+trained forest is exported as a C header with 8-bit leaf probabilities, and nine
+reference waveforms are embedded for a boot self-test.
+
+% =====================================================================
+\section{Data and Evaluation Protocol}\label{sec:protocol}
+\textbf{Public data.} WHITED and TDHA switch-on snippets are mapped to nine classes
+that current-only features can plausibly separate (e.g., all resistive heating
+appliances form one \emph{Heater} class; Table~\ref{tab:classes}). A class is kept
+only if it has at least three independent appliance units; the remaining 17 types
+(315 clean events, e.g., humidifier, TV, air pump) are \emph{unknown}. This gives
+\num{1130} clean known events from 81 units, each with three variants.
+
+\begin{table}[t]\centering\caption{Known classes}\label{tab:classes}
+\begin{tabular}{@{}l@{}}\toprule
+Fan, HairDryer, Heater, IncandescentLamp, LEDLight,\\ Microwave, Mixer, PowerTool,
+VacuumCleaner\\\bottomrule\end{tabular}\end{table}
+
+\textbf{Board data.} The board recorded 26 labelled switch-on events of six
+appliances in one house on two days (kettle 7, fan 6, second fan 1, room heater 5,
+toaster 2, blender 5). Labels were reported by the operator at the time and are not
+independent of the experimenter; there is no reference meter.
+
+\textbf{Splits.} Public evaluation uses three folds that hold out whole units,
+balanced per class; all variants of a held-out unit are on the test side. Models
+used on board events are trained on all public known units. Training weights give
+every unit equal weight within its class and every class equal weight.
+
+\textbf{Metrics and uncertainty.} We report macro-F1 on public folds, accuracy on
+board events, coverage (fraction of known events answered), and the type-weighted
+false acceptance rate (FAR) of unknown events, i.e., the mean over unknown types of
+the fraction accepted. 95\% intervals are percentile bootstraps
+(\num{1000} resamples) over appliance units or unknown types, never over events.
+Experiments E1--E4 run in about five minutes from the tracked feature table with
+fixed seeds.
+
+% =====================================================================
+\section{Results}
+\subsection{Deployment: parity and cost}\label{sec:deploy}
+On the nine boot self-test waveforms the PC and device feature vectors are
+bit-identical; on 30 events logged by the board, all 960 feature values, labels,
+scores and gate decisions agree with the PC at the printed precision. The exported
+forest reproduces the trained model's predicted class on all \num{5866} parity
+vectors (max.\ probability difference $2.2\times10^{-16}$).
+Table~\ref{tab:cost} lists measured costs. The whole analysis of an ON event
+(features, forest, tracker) takes a median of \SI{156}{ms} on the board. During
+113 captures the largest gap between ADC samples was \SI{275}{\micro s}
+(nominal \SI{250}{\micro s}), with no late samples; one capture clipped.
+
+\begin{table}[t]\centering\caption{Measured on-device cost (ESP32-C3, 160\,MHz)}\label{tab:cost}
+\begin{tabular}{@{}lr@{}}\toprule
+ON-event analysis, median / p95 / max ($n=30$) & 156 / 157 / 160\,ms\\
+Forest: 96 trees, \num{11639} nodes, \num{11735} leaves & \SI{245}{kB} flash\\
+Firmware image (of \SI{1.31}{MB} app partition) & \SI{626}{kB}\\
+Static RAM (of \SI{320}{kB}) & \SI{94}{kB}\\
+Capture sample gap, median / max ($n=113$) & 257 / \SI{275}{\micro s}\\\bottomrule
+\end{tabular}\end{table}
+
+The detector, run on host from cycle RMS values of a 600\,s public water-heater
+recording with an independent relay command log, matched all 30 ON and 30 OFF
+commands within $\pm$\SI{100}{ms} with no extra events. This checks one load only,
+not detection in homes.
+
+\subsection{E1: Does device-path emulation help?}\label{sec:aug}
+Table~\ref{tab:aug} trains the same forest on four combinations of variants
+(five seeds). On public held-out units, adding any augmentation increases macro-F1
+on every test variant by 0.02--0.04, and background-subtracted test events remain
+the hardest. On the board, accuracy rises from 0.69 (clean only) to 0.75 (all
+variants), but the 95\% intervals over the six appliances span roughly 0.45--1.0
+for every setting. The augmentations also slightly increase the acceptance of
+unknown types (0.15 to 0.19). \emph{At this sample size we cannot claim that
+device-path emulation improves transfer to the device.}
+
+\begin{table}[t]\centering\caption{E1: training variants (mean of 5 seeds)}\label{tab:aug}
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}lccccc@{}}\toprule
+& \multicolumn{3}{c}{Public macro-F1, test variant} & Board acc. & Unknown\\
+Training & clean & gain & backgr. & [95\% CI] & FAR\\\midrule
+clean & .742 & .737 & .699 & .69 [.45,.97] & .15\\
++ gain & .763 & .762 & .721 & .73 [.47,.98] & .17\\
++ background & .779 & .772 & .719 & .75 [.46,.99] & .19\\
+all (deployed) & .759 & .764 & .712 & .75 [.47,1.0] & .19\\\bottomrule
+\end{tabular}\end{table}
+
+\subsection{E2: Rejecting unknown appliances}\label{sec:openset}
+We compare six scores for ``is this a known appliance?'': maximum class
+probability (MSP), top-two margin, distance to the nearest training event of the
+predicted class in standardised feature space ($k$NN), cosine distance to the
+nearest training event after $L_2$ normalisation (in the spirit of~\cite{N03}, not
+a reproduction), distance to the nearest of 8 $k$-means prototypes of the predicted
+class (\emph{proto}, \SI{9.2}{kB} for nine classes, small enough for the device),
+and MSP multiplied by a distance kernel. Two protocols are used: (a) the 17 real
+unknown types against held-out known units, and (b) leave-one-class-out (LOCO),
+where each known class in turn is removed from training and becomes the unknown.
+Table~\ref{tab:openset} and Fig.~\ref{fig:openset} summarise the results.
+
+\begin{table}[t]\centering\caption{E2: unknown-load scores. AUROC row-weighted / type-weighted;
+FAR at 80\% known coverage (type-weighted). Extra memory on device.}\label{tab:openset}
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lccccr@{}}\toprule
+& \multicolumn{2}{c}{(a) 17 unseen types} & \multicolumn{2}{c}{(b) LOCO} & \\
+Score & AUROC & FAR@.8 & AUROC & FAR@.8 & Memory\\\midrule
+MSP & .726\,/\,.813 & .36 & .764\,/\,.702 & .50 & 0\\
+Margin & .716\,/\,.780 & .36 & .759\,/\,.690 & .49 & 0\\
+$k$NN & .894\,/\,.816 & .27 & .734\,/\,.679 & .50 & $\approx$\SI{435}{kB}\\
+$L_2$-NN & .513\,/\,.754 & .37 & .654\,/\,.659 & .53 & $\approx$\SI{435}{kB}\\
+Proto (8/class) & .900\,/\,.814 & .26 & .739\,/\,.701 & .49 & \SI{9.2}{kB}\\
+MSP$\times$proto & .652\,/\,.596 & .63 & .653\,/\,.567 & .75 & \SI{9.2}{kB}\\\bottomrule
+\end{tabular}\end{table}
+
+\begin{figure}[t]\centering
+\includegraphics[width=\columnwidth]{figures/open_set.pdf}
+\caption{Type-weighted fraction of unknown events accepted as a function of the
+fraction of known events answered. Dot: the deployed score/margin gate.}
+\label{fig:openset}\end{figure}
+
+Counted per event, distance scores look much better than MSP on real unknowns
+(AUROC 0.90 vs.\ 0.73). This advantage comes from a few heavily recorded types:
+humidifier alone contributes 149 of the 315 unknown events and is rejected by
+distance but not by confidence. Weighting each unknown type equally, the AUROCs
+are indistinguishable (0.814 vs.\ 0.813). The paired unit/type bootstrap interval
+for the row-weighted difference, $[-0.09, +0.34]$, includes zero. At 80\% coverage
+the prototype score accepts fewer unknown types (0.26 vs.\ 0.36), but the curves
+in Fig.~\ref{fig:openset}a coincide at the deployed operating point, and
+per type the two scores fail on different appliances (e.g., prototypes reject
+humidifier and monitor but accept every kitchen-hood event). Under LOCO, which
+asks the harder question of whether a whole known family would be recognised as
+new, no score beats MSP. The deployed gate answers 64\% of known events with 91\%
+accuracy while accepting 17\% of unknown types on (a) and 33\% on (b).
+
+We draw two conclusions. First, on this feature set, distance rejection does not
+provide a robust benefit over the classifier's own confidence. Second, open-set
+NILM results should report type-weighted metrics and a LOCO protocol: a
+row-weighted score on a single unknown set can manufacture an improvement.
+
+\subsection{E3: How many labels does a household need?}\label{sec:fewshot}
+For each local appliance we add $k$ labelled board events (with their variants) to
+the public training set and test on the remaining events of that appliance
+(40 random draws per $k$). Fig.~\ref{fig:fewshot} shows mean per-appliance
+accuracy. Without local data the blender is never recognised (0/5: four events are
+labelled PowerTool, another universal-motor class, and one Heater), and overall event accuracy is 0.77. A single labelled event
+per appliance raises it to 0.91 (per-appliance mean 0.93, 95\% CI 0.84--1.0), and
+three to 0.96. The blender improves from 0 to 0.72 with one example. These events
+come from the same house and mostly the same session as the query events, so this
+is an upper bound for a user labelling on one day and testing later.
+
+\begin{figure}[t]\centering
+\begin{minipage}[t]{0.49\columnwidth}\centering
+\includegraphics[width=\linewidth]{figures/few_shot.pdf}
+\caption{E3: board accuracy vs.\ labelled events per appliance (band: 95\% CI
+over appliances).}\label{fig:fewshot}\end{minipage}\hfill
+\begin{minipage}[t]{0.49\columnwidth}\centering
+\includegraphics[width=\linewidth]{figures/features.pdf}
+\caption{E4: removing (``$-$'') or keeping only one feature family. Dashed:
+all features (public).}\label{fig:features}\end{minipage}
+\end{figure}
+
+\subsection{E4: Which features matter?}\label{sec:features}
+Removing the start-up family causes the largest drop (public macro-F1 0.74 to
+0.54, board 0.77 to 0.62), followed by amplitude (0.60 on public). Removing the
+harmonic phase or shape family slightly \emph{raises} public macro-F1 (0.77) but
+lowers board accuracy (0.69 and 0.73), so the families that matter on the device
+are not the ones that matter on public data. No single family is sufficient
+(Fig.~\ref{fig:features}).
+
+% =====================================================================
+\section{Discussion and Limitations}
+The most useful result for practitioners is a negative one: neither
+device-path emulation nor distance rejection showed an effect that survives
+unit-level uncertainty, while a handful of user labels produced a large
+improvement. A deployable monitor may therefore gain more from a
+``teach-your-appliance'' interaction than from more elaborate training.
+
+The evidence is limited. The board data comprise 26 events of six appliances in
+one house, labelled by the operator, without a reference meter; the board's
+intervals are wide and E3 is not independent across sessions. Unknown types with
+one unit (desktop PC, massage device) contribute single observations. Without a
+voltage channel the system reports apparent, not real, energy, and resistive
+appliances are deliberately merged. The detector was validated on one public load
+only. These limits define the next study: at least ten appliances, several homes
+and days, a smart-plug or metered ground truth, a voltage channel, and a pre-registered
+held-out home set.
+
+\section{Conclusion}
+A current-only ESP32-C3 can run a public-data-trained appliance classifier at
+\SI{156}{ms} per event with features that are bit-exact with training. Under strict
+unit-held-out evaluation, the apparent benefits of device-path augmentation and
+distance-based unknown rejection are not distinguishable from noise, and the latter
+depends on how unknown events are counted. A few labelled events per appliance help
+most. We release the firmware, training pipeline, experiments and board data.
+
+\section*{Reproducibility}
+Repository: \todo{public URL}. From the repository root:
+\texttt{python -m experiments.study experiments/runs/X} (E1--E4),
+\texttt{python -m experiments.device\_cost} (Table~\ref{tab:cost}),
+\texttt{python -m experiments.figures}. Inputs are the tracked feature table
+(SHA-256 in the run record); seeds are fixed.
+
+\bibliographystyle{IEEEtran}
+\bibliography{references}
+\end{document}

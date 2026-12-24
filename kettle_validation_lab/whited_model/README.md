@@ -25,7 +25,7 @@ or the recognition of appliances outside the nine classes.
 
 ## Data and split
 
-The local `datasets_pulic/WHITED/DATEN` main directory contains 1,339 original
+The local `data/public/WHITED/DATEN` main directory contains 1,339 original
 FLAC files, 56 filename labels before merging Hairdryer into HairDryer. Nested
 MIXED, notUsed and experiment folders are deliberately outside this experiment.
 Every input file is hashed in `reports/source_manifest.json`. The malformed,
@@ -87,7 +87,7 @@ arithmetic alignment, **not end-to-end feature equivalence**. H3 may still diffe
 
 ## Deliverables
 
-- `../../outputs/whited_model_20260917/WHITED_Offline_Test.zip`: no-hardware
+- `../../archive/outputs/whited_model_20260917/WHITED_Offline_Test.zip`: no-hardware
   replay of the existing 80-row holdout through the actual exported C++ header.
   Extract it and run `python replay.py`; Python's standard library and the
   included Windows executable are sufficient. Results include every rejected
@@ -95,14 +95,14 @@ arithmetic alignment, **not end-to-end feature equivalence**. H3 may still diffe
 
 - `reports/whited_model.zip`: fitted Python estimator plus ordered feature list.
   Its pickle must only be loaded from a trusted source.
-- `../../firmware/whited_logger_test`: compiled live logger/model test based on
+- `../../archive/firmware/whited_logger_test`: compiled live logger/model test based on
   the supplied new logger, with explicit MCP3202 SPI transactions.
-- `../../firmware/whited_tinyml`: standalone model-only boot demonstration.
+- `../../archive/firmware/whited_tinyml`: standalone model-only boot demonstration.
   Its sketch does not acquire sensor data.
 - `reports/predictions.csv`: every included row, split, ground truth, top class,
   score, margin and accepted/unknown label.
 - `reports/report.json`, `reports/verification.json`: evaluation and C++ parity.
-- `../../outputs/whited_model_20260917/WHITED_Model_and_Kettle_Data.xlsx`: model
+- `../../archive/outputs/whited_model_20260917/WHITED_Model_and_Kettle_Data.xlsx`: model
   results, feature tables, predictions and the earlier 89-kettle feature summary.
   This workbook contains features, not all 20 million raw kettle samples.
 
@@ -117,8 +117,8 @@ From the repository root (Windows):
 python kettle_validation_lab/whited_model/train.py
 python kettle_validation_lab/whited_model/verify.py
 python kettle_validation_lab/whited_model/verify_logger_features.py
-python scripts/assemble_whited_logger.py
-pio run -d firmware/whited_logger_test
+python archive/scripts/assemble_whited_logger.py
+pio run -d archive/firmware/whited_logger_test
 ```
 
 See the prior comparison requirements for the extraction environment. Native

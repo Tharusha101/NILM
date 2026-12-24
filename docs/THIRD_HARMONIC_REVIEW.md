@@ -77,7 +77,7 @@ timing irregularities, offset drift, noise or different physical input signals.
 
 ### Sampling catch-up can corrupt the assumed time axis
 
-At `currentespcode/code:1493`, the loop increments the old deadline by 250 us
+At `archive/currentespcode/code:1493`, the loop increments the old deadline by 250 us
 and reads one new sample. After a delay, it reads repeatedly until caught up.
 Those are new readings at nearly the same time, not recovered historical samples.
 The harmonic calculation nevertheless treats them as uniformly spaced at 4 kHz.

@@ -12,7 +12,7 @@ and its feature definitions differ from the public extractor. **The available
 evidence does not prove that a recording-code defect caused the local/public
 feature gap.** Different physical kettles and measurement chains remain plausible.
 
-Reviewed source: `currentespcode/code`, 31,368 bytes, SHA-256
+Reviewed source: `archive/currentespcode/code`, 31,368 bytes, SHA-256
 `dc924328e477e20ec930fff15e5cfd00dd037e7103909fedad0c6c123352633c`.
 The file became available after the first audit. It has not been modified or
 flashed. Whether this exact revision produced the 100 CSV records remains to

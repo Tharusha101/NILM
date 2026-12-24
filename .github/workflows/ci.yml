@@ -1,0 +1,122 @@
+# No private captures, public dataset downloads, board or generated caches needed.
+name: CI
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  offline-research:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: python -m pip install -r requirements.txt
+      - run: python -m unittest discover -s experiments
+      - name: Tools tests (plug logger, event matcher, recorder header; fixtures only)
+        run: python -m unittest discover -s tools
+      - run: python -m experiments.benchmark experiments/runs/smoke
+      - name: Cycle detector replay fixture
+        run: |
+          g++ -std=c++17 -O2 -Wall experiments/relay_replay.cpp -o /tmp/relay
+          python - <<'PY'
+          from experiments.relay import detect
+          cycles = [(k*.02,0,4 if 100<=k<250 else 0) for k in range(350)]
+          found, kinds = detect('/tmp/relay', cycles)
+          assert [(e.time,e.direction) for e in found] == [(2.,'ON'),(5.,'OFF')]
+          assert kinds['capture'] == 2
+          PY
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - run: node --test dashboard/energy.test.js
+      - name: Exported forest self-test on host
+        run: |
+          g++ -std=c++17 -O2 -ffp-contract=off ml/model_v4/parity.cpp -o /tmp/parity
+          /tmp/parity /dev/null
+
+  data-checks:
+    name: data-checks (labels, sessions, appliances)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install numpy (the only dependency of local.py's log reader)
+        run: python -m pip install "$(grep '^numpy==' requirements.txt)"
+      - name: Check data/local
+        run: python tools/check_data.py
+
+  host-tests:
+    name: host-tests (firmware logic on the PC, kettle lab, Python syntax)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Firmware host tests (g++)
+        working-directory: firmware/nilm_monitor/tests
+        run: |
+          g++ --version | head -1
+          for t in detector_test tracker_test deadline_test bg_test dump_delta; do
+            g++ -std=c++17 -O2 -Wall "$t.cpp" -o "$t"
+          done
+          ./detector_test
+          ./tracker_test
+          ./deadline_test
+          ./bg_test --labels | grep -Fx VacuumCleaner
+          # bg_test and dump_delta need data from mix_test.py (WHITED cache): build only.
+      - name: Kettle lab tests (standard library only)
+        working-directory: kettle_validation_lab
+        run: python -m unittest discover -s tests
+      - name: Public comparison tests
+        working-directory: kettle_validation_lab/public_comparison
+        run: |
+          python -m pip install -r ../../requirements.txt
+          python -m unittest discover
+      - name: All tracked Python files compile (archive/ excluded)
+        run: |
+          python - <<'EOF'
+          import subprocess, sys
+          files = [f for f in subprocess.run(['git', 'ls-files', '*.py'], capture_output=True, text=True,
+                                             check=True).stdout.split() if not f.startswith('archive/')]
+          bad = []
+          for f in files:
+              try:
+                  compile(open(f, 'rb').read(), f, 'exec')
+              except SyntaxError as e:
+                  bad.append(f'{f}: {e}')
+          print(f'{len(files)} files, {len(bad)} with syntax errors')
+          print('\n'.join(bad))
+          sys.exit(1 if bad else 0)
+          EOF
+
+  firmware-build:
+    name: firmware-build (ESP32-C3, PlatformIO)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Cache PlatformIO toolchain
+        uses: actions/cache@v4
+        with:
+          path: ~/.platformio
+          key: pio-6.1.19-${{ runner.os }}-${{ hashFiles('firmware/nilm_monitor/platformio.ini') }}
+      - name: Install PlatformIO (same version as the development PC)
+        run: python -m pip install platformio==6.1.19
+      - name: Build
+        run: pio run -d firmware/nilm_monitor

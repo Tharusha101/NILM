@@ -1,0 +1,13 @@
+id,title,start,finish,WBS,depends_on,exit_evidence,accountable
+M1,Audit and research definition,2026-12-18,2027-01-14,W01-W04,base dcb0d8a,frozen tests literature screen discovery review,research lead
+M2,Measurement architecture,2027-01-15,2027-02-11,W05-W08,M1,qualified bench design instrument register and simulator,hardware lead
+M3,Acquisition and calibration,2027-02-12,2027-03-11,W09-W12,M2,phase range timing uncertainty consent and truth alignment,metrology lead
+M4,Controlled collection,2027-03-12,2027-04-08,W13-W16,M3,audited single mixed negative and state traces,lab lead
+M5,Benchmarks and hypotheses lock,2027-04-09,2027-05-13,W17-W21,M4,independent partitions reference comparators and lock manifest,ML lead
+M6,EVT and firmware,2027-05-14,2027-06-10,W22-W25,M5,reviewed serials and firmware parity,embedded lead
+M7,Recovery security and UI,2027-06-11,2027-07-08,W26-W29,M6,local authenticated integration and pre-scan,systems lead
+M8,Stress and fault injection,2027-07-09,2027-08-05,W30-W33,M7,resource profile and soak underway,quality lead
+M9,Safety and pilot gate,2027-08-06,2027-09-02,W34-W37,M8,written reviews and 30 days of soak or hold,independent safety reviewer
+M10,Feasibility and quotes,2027-09-03,2027-10-07,W38-W42,M9 approved,four weeks per consenting site and cost refresh or defer,pilot lead
+M11,Independent review and paper,2027-10-08,2027-11-04,W43-W46,M10 plus separate study,power and holdout results or evidence gap memo,principal investigator
+M12,Manufacturing and release gate,2027-11-05,2027-12-16,W47-W52,M9 M10 M11,release signatures or blocked decision,product owner

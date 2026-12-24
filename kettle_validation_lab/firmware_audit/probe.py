@@ -27,7 +27,7 @@ def features(values, fundamental=50):
 
 
 def main():
-    source = HERE.parents[1] / 'currentespcode/code'
+    source = HERE.parents[1] / 'archive/currentespcode/code'
     records = []
     for count in [640, 1600]:
         for f0 in [50, 50.2665, 60]:

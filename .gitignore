@@ -23,10 +23,23 @@ Thumbs.db
 .DS_Store
 
 # Raw public datasets (multi-GB; download scripts and manifests are tracked instead)
-datasets_pulic/
+data/public/
 
 # Compiled host tools and regenerated test data
 *.exe
 firmware/nilm_monitor/tests/mix.bin
 firmware/nilm_monitor/tests/mix_cases.csv
+firmware/nilm_monitor/tests/mix_replay/
+experiments/runs/
+# KiCad user preferences, locks and automatic backup folders
+hardware/**/*.kicad_prl
+hardware/**/~*.lck
+hardware/**/#auto_saved_files#
+hardware/**/_autosave-*
+hardware/**/*-backups/
 *.inspect.ndjson
+
+# Viewer environment, JS tooling leftovers
+tools/.venv_viewer/
+.venv_viewer/
+node_modules

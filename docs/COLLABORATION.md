@@ -35,7 +35,8 @@ git pull --ff-only
 git switch -c software/recorded-event-evaluation
 ```
 
-Keep current experiments in `kettle_validation_lab/`. The next software task is
+Model work lives in `ml/`, PC tools in `tools/`, recordings in `data/local/` (see `docs/README.md`).
+`kettle_validation_lab/` is historical. The next software task is
 ground-truth matching and reports on real captures. Agree the final application
 layout separately instead of making it depend on the experimental lab.
 

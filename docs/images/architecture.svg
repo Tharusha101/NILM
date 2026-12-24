@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 330" width="1000" height="330" font-family="Segoe UI, Helvetica, Arial, sans-serif">
+  <style>
+    .bg{fill:#fcfcfb}.box{fill:#ffffff;stroke:#c9c8c2;stroke-width:1.2}.hw{fill:#eef4fc;stroke:#2a78d6;stroke-width:1.2}
+    .out{fill:#eaf7f1;stroke:#1baf7a;stroke-width:1.2}.t{fill:#0b0b0b;font-size:14px;font-weight:600}
+    .s{fill:#52514e;font-size:11.5px}.a{stroke:#8a8983;stroke-width:1.6;fill:none;marker-end:url(#h)}.ah{fill:#8a8983}
+    .grp{fill:none;stroke:#c9c8c2;stroke-width:1;stroke-dasharray:5 4}.g{fill:#52514e;font-size:12px;font-weight:600;letter-spacing:.06em}
+    @media (prefers-color-scheme: dark){
+      .bg{fill:#0d1117}.box{fill:#1a1a19;stroke:#4a4945}.hw{fill:#16263b;stroke:#3987e5}.out{fill:#14302a;stroke:#199e70}
+      .t{fill:#ffffff}.s{fill:#c3c2b7}.a{stroke:#8f8e87}.ah{fill:#8f8e87}.grp{stroke:#4a4945}.g{fill:#c3c2b7}
+    }
+  </style>
+  <defs><marker id="h" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="ah" d="M0,0 L10,5 L0,10 z"/></marker></defs>
+  <rect class="bg" width="1000" height="330" rx="12"/>
+
+  <rect class="grp" x="182" y="22" width="636" height="286" rx="10"/>
+  <text class="g" x="198" y="44">ESP32-C3 FIRMWARE (on the board)</text>
+
+  <rect class="hw" x="20" y="120" width="140" height="84" rx="8"/>
+  <text class="t" x="90" y="152" text-anchor="middle">CT sensor</text>
+  <text class="s" x="90" y="172" text-anchor="middle">clamp on the live wire</text>
+  <text class="s" x="90" y="188" text-anchor="middle">MCP3202 · 4 kHz</text>
+
+  <rect class="box" x="200" y="64" width="180" height="70" rx="8"/>
+  <text class="t" x="290" y="93" text-anchor="middle">Event detector</text>
+  <text class="s" x="290" y="113" text-anchor="middle">cycle RMS · adaptive ≥ 0.10 A</text>
+
+  <rect class="box" x="410" y="64" width="180" height="70" rx="8"/>
+  <text class="t" x="500" y="93" text-anchor="middle">Background removal</text>
+  <text class="s" x="500" y="113" text-anchor="middle">subtracts loads already on</text>
+
+  <rect class="box" x="620" y="64" width="180" height="70" rx="8"/>
+  <text class="t" x="710" y="93" text-anchor="middle">TinyML classifier</text>
+  <text class="s" x="710" y="113" text-anchor="middle">32 features · tree model</text>
+
+  <rect class="box" x="620" y="190" width="180" height="70" rx="8"/>
+  <text class="t" x="710" y="219" text-anchor="middle">Device tracker</text>
+  <text class="s" x="710" y="239" text-anchor="middle">ON/OFF matching · time · energy</text>
+
+  <rect class="box" x="410" y="190" width="180" height="70" rx="8"/>
+  <text class="t" x="500" y="219" text-anchor="middle">Capture window</text>
+  <text class="s" x="500" y="239" text-anchor="middle">400 ms before · 800 ms after</text>
+
+  <rect class="out" x="840" y="120" width="140" height="84" rx="8"/>
+  <text class="t" x="910" y="152" text-anchor="middle">NILM Viewer</text>
+  <text class="s" x="910" y="172" text-anchor="middle">JSON lines over USB</text>
+  <text class="s" x="910" y="188" text-anchor="middle">live view · logs</text>
+
+  <path class="a" d="M160,150 C180,150 180,99 198,99"/>
+  <path class="a" d="M290,134 C290,225 360,225 408,225"/>
+  <path class="a" d="M500,190 L500,136"/>
+  <path class="a" d="M590,99 L618,99"/>
+  <path class="a" d="M710,134 L710,188"/>
+  <path class="a" d="M800,225 C822,225 822,170 838,170"/>
+  <text class="s" x="300" y="170">switch detected</text>
+</svg>

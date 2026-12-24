@@ -1,0 +1,75 @@
+{
+  "input_sha256": "6e67ead17a670c8b97046490e090bff5d4128ca2e0ef2c1d1aad9e07d31eb954",
+  "seed": 20260924,
+  "parameters": 669,
+  "runs": [
+    {
+      "fold": 0,
+      "iterations": 80,
+      "stop": "STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT",
+      "host_us_per_row": 118.935
+    },
+    {
+      "fold": 1,
+      "iterations": 80,
+      "stop": "STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT",
+      "host_us_per_row": 121.754
+    },
+    {
+      "fold": 2,
+      "iterations": 80,
+      "stop": "STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT",
+      "host_us_per_row": 120.078
+    },
+    {
+      "fold": 3,
+      "iterations": 80,
+      "stop": "STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT",
+      "host_us_per_row": 124.809
+    }
+  ],
+  "unknown": {
+    "n": 315,
+    "answered": 270,
+    "far": 0.8571428571428571,
+    "type_far": 0.7470588235294118,
+    "by_type": {
+      "AC": 0.0,
+      "AirPump": 0.6,
+      "Charger": 1.0,
+      "DesktopPC": 1.0,
+      "HIFI": 0.1,
+      "Humidifier": 1.0,
+      "JuiceMaker": 1.0,
+      "KitchenHood": 0.4,
+      "LaserPrinter": 0.9,
+      "Massage": 1.0,
+      "Monitor": 1.0,
+      "PowerSupply": 0.95,
+      "SewingMachine": 0.9,
+      "Shredder": 0.85,
+      "TV": 1.0,
+      "Treadmill": 1.0,
+      "WaterPump": 0.0
+    }
+  },
+  "public": {
+    "n": 1130,
+    "answered": 967,
+    "accuracy": 0.5787610619469027,
+    "coverage": 0.8557522123893805,
+    "answered_accuracy": 0.6080661840744571,
+    "macro_f1": 0.525412959620494,
+    "recall": {
+      "Fan": 0.7849462365591398,
+      "HairDryer": 0.232,
+      "Heater": 0.5116772823779193,
+      "IncandescentLamp": 0.58,
+      "LEDLight": 0.1111111111111111,
+      "Microwave": 0.8939393939393939,
+      "Mixer": 0.9,
+      "PowerTool": 0.42,
+      "VacuumCleaner": 0.75
+    }
+  }
+}

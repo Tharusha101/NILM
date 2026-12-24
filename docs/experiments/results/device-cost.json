@@ -1,0 +1,47 @@
+{
+  "board": "ESP32-C3 SuperMini, 160 MHz, Arduino core (see firmware/nilm_monitor/platformio.ini)",
+  "inference_us_on_events_v4": {
+    "n": 30,
+    "median": 156273.0,
+    "p95": 157268.3,
+    "max": 160077.0,
+    "min": 155563.0
+  },
+  "models_seen": [
+    "v4-10ac6b5f79bc",
+    "v4-4824dada0508",
+    "whited-v3-1d26fa3e641f"
+  ],
+  "analysis_ms": {
+    "n": 90,
+    "median": 277.0,
+    "p95": 434.0,
+    "max": 436.0,
+    "min": 43.0
+  },
+  "capture_max_gap_us": {
+    "n": 113,
+    "median": 257.0,
+    "p95": 267.79999999999995,
+    "max": 275.0,
+    "min": 250.0
+  },
+  "captures_with_late_samples": 0,
+  "captures_clipped": 1,
+  "model_memory": {
+    "trees": 96,
+    "nodes": 11639,
+    "leaves": 11735,
+    "node_bytes": 139668,
+    "leaf_bytes": 105615,
+    "roots_bytes": 192,
+    "total_bytes": 245475
+  },
+  "firmware_build_bytes": {
+    "static_ram": 94092,
+    "flash": 626380,
+    "ram_total": 327680,
+    "flash_total": 1310720,
+    "source": "pio run, docs/PROGRAMME.md (deadline-fix build)"
+  }
+}

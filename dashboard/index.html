@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>NILM · Energy monitor</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="energy.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+<header><div class="bar">
+  <div class="brand"><svg width="36" height="36" viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="11" fill="#103e40"/><path d="M5 19H11L15 9L21 27L25 16H31" stroke="#b5f2b7" fill="none" stroke-width="2.5" stroke-linejoin="round"/></svg>NILM</div>
+  <span class="sub">Energy monitor</span><span class="grow"></span>
+  <button id="demo" hidden>Back to demo</button>
+  <button id="open">Open device log</button><input id="file" type="file" accept=".log,.jsonl,.ndjson,.txt" hidden>
+</div></header>
+<main>
+  <div class="title"><div><div class="kicker" id="source">SIMULATED READINGS</div>
+  <h1>Home overview</h1><p id="context"></p></div>
+  <div id="link">Offline demo</div></div>
+  <p id="error" role="alert"></p>
+  <section id="summary" aria-label="Energy summary"></section>
+  <div class="columns">
+    <div>
+      <section class="box">
+        <div class="row"><h2 id="heading">Power today</h2><div class="switch"><button id="all">All</button><button id="recent">Recent</button></div></div>
+        <p id="chartNote"></p>
+        <svg id="plot" role="img" aria-labelledby="heading chartNote" viewBox="0 0 660 220"></svg>
+        <div class="row footer"><span id="peak"></span><span id="count"></span></div>
+      </section>
+      <section class="box"><div class="row"><h2>Appliances</h2><span id="running"></span></div>
+        <p id="applianceNote"></p>
+        <div class="scroll"><table><thead><tr><th>Device</th><th>Status</th><th>Duration</th><th id="unit"></th></tr></thead><tbody id="devices"></tbody></table></div>
+      </section>
+    </div>
+    <aside>
+      <section class="box"><h2>Needs a name</h2><p>Unrecognized switch-ons</p><div id="unknown"></div>
+      <p>Names stay in this view. They do not retrain the model.</p></section>
+      <section class="box"><h2>Monitor health</h2><div id="health"></div><p id="warning"></p></section>
+      <section class="box" id="cost"><h2>Cost settings</h2><label for="plan">Sri Lanka · 30-day cycle</label><select id="plan"><option value="domestic">LECO domestic D-1</option><option value="none">Hide cost estimate</option></select>
+        <p id="tariff"></p><p>Energy and fixed charge only. Excludes tax, adjustments and time-of-use plans.</p>
+        <a href="https://www.leco.lk/pages_e.php?id=86-2" target="_blank" rel="noreferrer">View rate schedule ↗</a>
+      </section>
+    </aside>
+  </div>
+  <footer>Local session only. No uploads or cloud connection. For energy awareness only.</footer>
+</main>
+<dialog id="naming"><form method="dialog"><h2>Name this session device</h2><label for="name">Display name</label><input id="name" required maxlength="36" autocomplete="off">
+  <div class="row"><button value="cancel" formnovalidate>Cancel</button><button id="save" value="save">Save name</button></div></form></dialog>
+</body></html>

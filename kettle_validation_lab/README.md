@@ -1,5 +1,9 @@
 # Isolated kettle validation lab
 
+> **Historical.** This folder holds the first kettle validation, the public-data comparison and
+> models v1-v2. The current pipeline is in [`../ml/`](../ml/README.md). It stays at this path because
+> its scripts and audit records refer to it.
+
 An additional offline experiment compares the local summaries with downloaded
 WHITED kettle waveforms: [public comparison](public_comparison/README.md) and
 [preliminary results](public_comparison/reports/REPORT.md). It has its own
@@ -7,11 +11,11 @@ optional dependencies and does not change this lab's detector or validation.
 
 This folder is a disposable, standalone Python prototype. It has no imports,
 configuration hooks or dependencies on the final NILM implementation. The
-original `../NILM_ESP32_Codex_Starter/` package is untouched. Nothing is flashed
+original `../archive/NILM_ESP32_Codex_Starter/` package is untouched. Nothing is flashed
 to the ESP32, and no appliance classifier is trained.
 
 The user corrected the board identification to ESP32-C3 SuperMini on 2026-09-08.
-The recording source is now available at `../currentespcode/code`; the schematic,
+The recording source is now available at `../archive/currentespcode/code`; the schematic,
 actual wiring and acquisition library version remain unverified. The Python lab
 does not configure hardware pins. See `../docs/THIRD_HARMONIC_REVIEW.md`.
 

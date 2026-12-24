@@ -6,7 +6,7 @@
 
 // ---- Identity (goes into every JSON record for the future dashboard) ----
 #define DEVICE_NAME      "nilm-01"
-#define FIRMWARE_VERSION "nilm-monitor-0.1"
+#define FIRMWARE_VERSION "nilm-monitor-0.2"
 
 // ---- MCP3202 wiring (ESP32-C3 SuperMini) ----
 constexpr uint8_t PIN_SCK  = 4;
@@ -97,5 +97,6 @@ constexpr float    RECONCILE_MARGIN_A    = 0.15f;  // tracked-vs-measured mismat
 
 // ---- Output ----
 constexpr uint32_t STATUS_INTERVAL_MS = 10000;
+constexpr uint32_t INFO_INTERVAL_MS   = 600000;   // periodic "info" record (fw, model, calibration, thresholds)
 constexpr bool     INCLUDE_FEATURES   = true;    // 32 model features per ON event (for retraining)
 constexpr bool     DUMP_RAW_DEFAULT   = false;   // raw ADC buffer per event (serial command "raw on")

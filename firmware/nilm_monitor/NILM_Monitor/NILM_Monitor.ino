@@ -8,9 +8,9 @@
 //     -> device tracking (tracker.h)              who is on, since when, energy
 //     -> JSON lines on USB serial                 ready to forward to a cloud dashboard
 //
-// Output: one JSON object per line ("boot", "event", "device_off", "status",
+// Output: one JSON object per line ("boot", "info", "event", "device_off", "status",
 // "raw"). Rejected spikes are counted in status.transients. Lines starting with '#' are human notes.
-// Serial commands: "time <unix_seconds>", "status", "raw on", "raw off", "help".
+// Serial commands: "time <unix_seconds>", "i" (or "info"), "status", "raw on", "raw off", "help".
 //
 // Board: ESP32C3 Dev Module, Arduino-ESP32 2.0.17, 160 MHz, USB CDC On Boot enabled.
 // =====================================================================
@@ -188,6 +188,7 @@ static float eventDelta[EVENT_BUFFER_SIZE];  // after background removal (A)
 uint32_t eventNumber = 0;
 bool dumpRaw = DUMP_RAW_DEFAULT;
 double epochAtBoot = 0;          // set by the "time" command; 0 = unknown
+uint32_t lastInfoMs = 0;
 uint32_t lastTickMs = 0, lastStatusMs = 0, transientsAtLastStatus = 0;
 double intervalSumSquares = 0;   // status interval accumulators
 uint32_t intervalCycles = 0;
@@ -226,6 +227,20 @@ void collectStats() {
   if (cycles) lastSecondA = sqrtf((float)(sq / cycles));
   intervalSumSquares += sq; intervalCycles += cycles; intervalMaxA = fmaxf(intervalMaxA, mx);
   intervalSamples += samples; intervalClipped += clipped; intervalLate += late;
+}
+
+// Self-describing record: firmware, model, calibration and detector settings, so a log
+// that was started after boot (or only passively recorded) still says what produced it.
+void printInfo(uint32_t now) {
+  printHeader("info", now);
+  Serial.printf(",\"fw\":\"%s\",\"model\":\"%s\",\"amps_per_volt\":%.4f,\"mains_v_nominal\":%.0f,\"fs_hz\":%lu,"
+                "\"uptime_s\":%lu,\"adc_mid\":%.2f,\"threshold_min_a\":%.3f,\"noise_multiplier\":%.2f,\"threshold_a\":%.3f,"
+                "\"noise_a\":%.3f,\"idle_current_a\":%.3f,\"confirm_cycles\":%u,\"settle_ms\":%lu,\"cooldown_ms\":%lu,\"raw_dump\":%s}\n",
+                FIRMWARE_VERSION, NilmModel::modelId(), AMPS_PER_VOLT, MAINS_NOMINAL_V, (unsigned long)SAMPLE_RATE_HZ,
+                (unsigned long)(now / 1000), adcMidpoint, EVENT_THRESHOLD_MIN_A, NOISE_MULTIPLIER, detector.threshold(),
+                detector.noise(), IDLE_CURRENT_A, (unsigned)EVENT_CONFIRM_CYCLES, (unsigned long)SETTLE_MS,
+                (unsigned long)EVENT_COOLDOWN_MS, dumpRaw ? "true" : "false");
+  lastInfoMs = now;
 }
 
 void printStatus(uint32_t now) {
@@ -392,10 +407,12 @@ void handleCommand(String line) {
     else Serial.println("# usage: time <unix_seconds>");
   } else if (line == "status") {
     printStatus(millis());
+  } else if (line == "i" || line == "info") {
+    printInfo(millis());
   } else if (line == "raw on") { dumpRaw = true; Serial.println("# raw dump on");
   } else if (line == "raw off") { dumpRaw = false; Serial.println("# raw dump off");
   } else if (line.length()) {
-    Serial.println("# commands: time <unix_seconds> | status | raw on | raw off");
+    Serial.println("# commands: time <unix_seconds> | i (info) | status | raw on | raw off");
   }
 }
 
@@ -470,7 +487,7 @@ void setup() {
   timerAlarmWrite(sampleTimer, SAMPLE_PERIOD_US, true);
   timerAlarmEnable(sampleTimer);
   detector.block(millis() + 500);
-  lastTickMs = lastStatusMs = millis();
+  lastTickMs = lastStatusMs = lastInfoMs = millis();
   Serial.println("# monitoring started");
 }
 
@@ -485,6 +502,7 @@ void loop() {
     reportClosedDevices();
   }
   if (now - lastStatusMs >= STATUS_INTERVAL_MS) printStatus(now);
+  if (now - lastInfoMs >= INFO_INTERVAL_MS) printInfo(now);
   readCommands();
   delay(1);
 }

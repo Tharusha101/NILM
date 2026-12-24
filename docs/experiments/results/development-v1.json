@@ -1,0 +1,491 @@
+{
+  "seed": 20260924,
+  "python": "3.11.15",
+  "sklearn": "1.9.0",
+  "table_sha256": "0b2714852b2b38c89cf774b87fe1a39bd1fd8dd00b31213724a5aebcffedb37e",
+  "results": {
+    "public": {
+      "ET": {
+        "n": 1130,
+        "answered": 664,
+        "accuracy": 0.8185840707964602,
+        "coverage": 0.5876106194690266,
+        "answered_accuracy": 0.9262048192771084,
+        "macro_f1": 0.7454297654309795,
+        "recall": {
+          "Fan": 0.9032258064516129,
+          "HairDryer": 0.32,
+          "Heater": 0.9447983014861996,
+          "IncandescentLamp": 0.88,
+          "LEDLight": 0.5833333333333334,
+          "Microwave": 0.8863636363636364,
+          "Mixer": 1.0,
+          "PowerTool": 0.6,
+          "VacuumCleaner": 0.5
+        },
+        "max_pickle_bytes": 1448070,
+        "host_batch_us_per_row": 50.684,
+        "instance_accuracy": 0.7935454634528709
+      },
+      "veto": {
+        "n": 1130,
+        "answered": 664,
+        "accuracy": 0.8185840707964602,
+        "coverage": 0.5876106194690266,
+        "answered_accuracy": 0.9262048192771084,
+        "macro_f1": 0.7454297654309795,
+        "recall": {
+          "Fan": 0.9032258064516129,
+          "HairDryer": 0.32,
+          "Heater": 0.9447983014861996,
+          "IncandescentLamp": 0.88,
+          "LEDLight": 0.5833333333333334,
+          "Microwave": 0.8863636363636364,
+          "Mixer": 1.0,
+          "PowerTool": 0.6,
+          "VacuumCleaner": 0.5
+        },
+        "max_pickle_bytes": 1531119,
+        "host_batch_us_per_row": 58.441,
+        "instance_accuracy": 0.7935454634528709
+      },
+      "RF": {
+        "n": 1130,
+        "answered": 688,
+        "accuracy": 0.7823008849557522,
+        "coverage": 0.6088495575221239,
+        "answered_accuracy": 0.9302325581395349,
+        "macro_f1": 0.7268161092995366,
+        "recall": {
+          "Fan": 0.6827956989247311,
+          "HairDryer": 0.408,
+          "Heater": 0.9320594479830149,
+          "IncandescentLamp": 0.84,
+          "LEDLight": 0.6111111111111112,
+          "Microwave": 0.8939393939393939,
+          "Mixer": 0.9,
+          "PowerTool": 0.6,
+          "VacuumCleaner": 0.475
+        },
+        "max_pickle_bytes": 546527,
+        "host_batch_us_per_row": 49.572,
+        "instance_accuracy": 0.787058362439626
+      },
+      "HGB": {
+        "n": 1130,
+        "answered": 1034,
+        "accuracy": 0.643362831858407,
+        "coverage": 0.9150442477876106,
+        "answered_accuracy": 0.6673114119922631,
+        "macro_f1": 0.5117589709065882,
+        "recall": {
+          "Fan": 0.6021505376344086,
+          "HairDryer": 0.344,
+          "Heater": 0.9278131634819533,
+          "IncandescentLamp": 0.72,
+          "LEDLight": 0.3333333333333333,
+          "Microwave": 0.09090909090909091,
+          "Mixer": 0.975,
+          "PowerTool": 0.52,
+          "VacuumCleaner": 0.25
+        },
+        "max_pickle_bytes": 847774,
+        "host_batch_us_per_row": 107.817,
+        "instance_accuracy": 0.6832926997959677
+      },
+      "MLP": {
+        "n": 1130,
+        "answered": 1122,
+        "accuracy": 0.6168141592920354,
+        "coverage": 0.9929203539823008,
+        "answered_accuracy": 0.6176470588235294,
+        "macro_f1": 0.5311011417831217,
+        "recall": {
+          "Fan": 0.42473118279569894,
+          "HairDryer": 0.216,
+          "Heater": 0.9044585987261147,
+          "IncandescentLamp": 0.8,
+          "LEDLight": 0.5555555555555556,
+          "Microwave": 0.15151515151515152,
+          "Mixer": 0.725,
+          "PowerTool": 0.74,
+          "VacuumCleaner": 0.475
+        },
+        "max_pickle_bytes": 20786,
+        "host_batch_us_per_row": 5.132,
+        "instance_accuracy": 0.7038973614137013
+      },
+      "steady": {
+        "n": 1130,
+        "answered": 706,
+        "accuracy": 0.5699115044247788,
+        "coverage": 0.6247787610619469,
+        "answered_accuracy": 0.7492917847025495,
+        "macro_f1": 0.4631844495618273,
+        "recall": {
+          "Fan": 0.16129032258064516,
+          "HairDryer": 0.096,
+          "Heater": 0.9256900212314225,
+          "IncandescentLamp": 0.82,
+          "LEDLight": 0.4722222222222222,
+          "Microwave": 0.15151515151515152,
+          "Mixer": 0.975,
+          "PowerTool": 0.6,
+          "VacuumCleaner": 0.475
+        },
+        "max_pickle_bytes": 1732346,
+        "host_batch_us_per_row": 47.246,
+        "instance_accuracy": 0.6927721294279029
+      },
+      "RMS": {
+        "n": 1130,
+        "answered": 784,
+        "accuracy": 0.24867256637168142,
+        "coverage": 0.6938053097345133,
+        "answered_accuracy": 0.2971938775510204,
+        "macro_f1": 0.17526690352567922,
+        "recall": {
+          "Fan": 0.0,
+          "HairDryer": 0.072,
+          "Heater": 0.43524416135881105,
+          "IncandescentLamp": 0.58,
+          "LEDLight": 0.0,
+          "Microwave": 0.0,
+          "Mixer": 0.675,
+          "PowerTool": 0.0,
+          "VacuumCleaner": 0.275
+        },
+        "max_pickle_bytes": 1807381,
+        "host_batch_us_per_row": 32.204,
+        "instance_accuracy": 0.29171075837742505
+      }
+    },
+    "unknown": {
+      "ET": {
+        "n": 315,
+        "answered": 164,
+        "far": 0.5206349206349207,
+        "type_far": 0.14705882352941177,
+        "by_type": {
+          "AC": 0.0,
+          "AirPump": 1.0,
+          "Charger": 0.0,
+          "DesktopPC": 0.0,
+          "HIFI": 0.0,
+          "Humidifier": 1.0,
+          "JuiceMaker": 0.0,
+          "KitchenHood": 0.0,
+          "LaserPrinter": 0.0,
+          "Massage": 0.0,
+          "Monitor": 0.5,
+          "PowerSupply": 0.0,
+          "SewingMachine": 0.0,
+          "Shredder": 0.0,
+          "TV": 0.0,
+          "Treadmill": 0.0,
+          "WaterPump": 0.0
+        },
+        "max_pickle_bytes": 1847828,
+        "host_batch_us_per_row": 48.022
+      },
+      "veto": {
+        "n": 315,
+        "answered": 10,
+        "far": 0.031746031746031744,
+        "type_far": 0.058823529411764705,
+        "by_type": {
+          "AC": 0.0,
+          "AirPump": 1.0,
+          "Charger": 0.0,
+          "DesktopPC": 0.0,
+          "HIFI": 0.0,
+          "Humidifier": 0.0,
+          "JuiceMaker": 0.0,
+          "KitchenHood": 0.0,
+          "LaserPrinter": 0.0,
+          "Massage": 0.0,
+          "Monitor": 0.0,
+          "PowerSupply": 0.0,
+          "SewingMachine": 0.0,
+          "Shredder": 0.0,
+          "TV": 0.0,
+          "Treadmill": 0.0,
+          "WaterPump": 0.0
+        },
+        "max_pickle_bytes": 1993981,
+        "host_batch_us_per_row": 41.802
+      },
+      "RF": {
+        "n": 315,
+        "answered": 160,
+        "far": 0.5079365079365079,
+        "type_far": 0.22978023424134755,
+        "by_type": {
+          "AC": 0.0,
+          "AirPump": 1.0,
+          "Charger": 0.0,
+          "DesktopPC": 1.0,
+          "HIFI": 0.0,
+          "Humidifier": 0.9395973154362416,
+          "JuiceMaker": 0.0,
+          "KitchenHood": 0.0,
+          "LaserPrinter": 0.0,
+          "Massage": 0.0,
+          "Monitor": 0.8,
+          "PowerSupply": 0.0,
+          "SewingMachine": 0.0,
+          "Shredder": 0.0,
+          "TV": 0.0,
+          "Treadmill": 0.16666666666666666,
+          "WaterPump": 0.0
+        },
+        "max_pickle_bytes": 726785,
+        "host_batch_us_per_row": 11.783
+      },
+      "HGB": {
+        "n": 315,
+        "answered": 290,
+        "far": 0.9206349206349206,
+        "type_far": 0.8666666666666666,
+        "by_type": {
+          "AC": 1.0,
+          "AirPump": 1.0,
+          "Charger": 1.0,
+          "DesktopPC": 1.0,
+          "HIFI": 1.0,
+          "Humidifier": 1.0,
+          "JuiceMaker": 0.8,
+          "KitchenHood": 0.7,
+          "LaserPrinter": 1.0,
+          "Massage": 1.0,
+          "Monitor": 1.0,
+          "PowerSupply": 1.0,
+          "SewingMachine": 0.5,
+          "Shredder": 0.9,
+          "TV": 0.8333333333333334,
+          "Treadmill": 1.0,
+          "WaterPump": 0.0
+        },
+        "max_pickle_bytes": 852910,
+        "host_batch_us_per_row": 117.288
+      },
+      "MLP": {
+        "n": 315,
+        "answered": 311,
+        "far": 0.9873015873015873,
+        "type_far": 0.9264705882352942,
+        "by_type": {
+          "AC": 1.0,
+          "AirPump": 1.0,
+          "Charger": 1.0,
+          "DesktopPC": 1.0,
+          "HIFI": 1.0,
+          "Humidifier": 1.0,
+          "JuiceMaker": 0.9,
+          "KitchenHood": 1.0,
+          "LaserPrinter": 1.0,
+          "Massage": 0.0,
+          "Monitor": 1.0,
+          "PowerSupply": 1.0,
+          "SewingMachine": 0.9,
+          "Shredder": 0.95,
+          "TV": 1.0,
+          "Treadmill": 1.0,
+          "WaterPump": 1.0
+        },
+        "max_pickle_bytes": 20786,
+        "host_batch_us_per_row": 2.011
+      },
+      "steady": {
+        "n": 315,
+        "answered": 82,
+        "far": 0.26031746031746034,
+        "type_far": 0.21346229767074618,
+        "by_type": {
+          "AC": 0.0,
+          "AirPump": 1.0,
+          "Charger": 0.0,
+          "DesktopPC": 0.0,
+          "HIFI": 0.0,
+          "Humidifier": 0.3288590604026846,
+          "JuiceMaker": 0.1,
+          "KitchenHood": 0.0,
+          "LaserPrinter": 1.0,
+          "Massage": 0.0,
+          "Monitor": 0.2,
+          "PowerSupply": 0.0,
+          "SewingMachine": 1.0,
+          "Shredder": 0.0,
+          "TV": 0.0,
+          "Treadmill": 0.0,
+          "WaterPump": 0.0
+        },
+        "max_pickle_bytes": 2435411,
+        "host_batch_us_per_row": 21.492
+      },
+      "RMS": {
+        "n": 315,
+        "answered": 102,
+        "far": 0.3238095238095238,
+        "type_far": 0.40661490547001794,
+        "by_type": {
+          "AC": 0.5,
+          "AirPump": 0.0,
+          "Charger": 0.0,
+          "DesktopPC": 0.0,
+          "HIFI": 0.2,
+          "Humidifier": 0.20134228187919462,
+          "JuiceMaker": 0.6,
+          "KitchenHood": 0.0,
+          "LaserPrinter": 1.0,
+          "Massage": 1.0,
+          "Monitor": 0.2,
+          "PowerSupply": 0.85,
+          "SewingMachine": 0.7,
+          "Shredder": 0.05,
+          "TV": 0.9444444444444444,
+          "Treadmill": 0.6666666666666666,
+          "WaterPump": 0.0
+        },
+        "max_pickle_bytes": 2409024,
+        "host_batch_us_per_row": 24.671
+      }
+    },
+    "transfer": {
+      "ET": {
+        "n": 26,
+        "answered": 14,
+        "accuracy": 0.6923076923076923,
+        "coverage": 0.5384615384615384,
+        "answered_accuracy": 0.9285714285714286,
+        "macro_f1": 0.603988603988604,
+        "recall": {
+          "Fan": 0.8571428571428571,
+          "Heater": 0.8571428571428571,
+          "Mixer": 0.0
+        },
+        "max_pickle_bytes": 1847828,
+        "host_batch_us_per_row": 1214.415,
+        "instance_accuracy": 0.7579365079365079
+      },
+      "veto": {
+        "n": 26,
+        "answered": 14,
+        "accuracy": 0.6923076923076923,
+        "coverage": 0.5384615384615384,
+        "answered_accuracy": 0.9285714285714286,
+        "macro_f1": 0.603988603988604,
+        "recall": {
+          "Fan": 0.8571428571428571,
+          "Heater": 0.8571428571428571,
+          "Mixer": 0.0
+        },
+        "max_pickle_bytes": 1993981,
+        "host_batch_us_per_row": 371.831,
+        "instance_accuracy": 0.7579365079365079
+      }
+    },
+    "instance": {
+      "ET": {
+        "n": 26,
+        "answered": 15,
+        "accuracy": 0.6923076923076923,
+        "coverage": 0.5769230769230769,
+        "answered_accuracy": 1.0,
+        "macro_f1": 0.5934065934065934,
+        "recall": {
+          "Fan": 0.8571428571428571,
+          "Heater": 0.8571428571428571,
+          "Mixer": 0.0
+        },
+        "max_pickle_bytes": 1996830,
+        "host_batch_us_per_row": 2229.208,
+        "instance_accuracy": 0.7579365079365079
+      },
+      "veto": {
+        "n": 26,
+        "answered": 15,
+        "accuracy": 0.6923076923076923,
+        "coverage": 0.5769230769230769,
+        "answered_accuracy": 1.0,
+        "macro_f1": 0.5934065934065934,
+        "recall": {
+          "Fan": 0.8571428571428571,
+          "Heater": 0.8571428571428571,
+          "Mixer": 0.0
+        },
+        "max_pickle_bytes": 2146174,
+        "host_batch_us_per_row": 2957.612,
+        "instance_accuracy": 0.7579365079365079
+      }
+    },
+    "session": {
+      "ET": {
+        "n": 26,
+        "answered": 16,
+        "accuracy": 0.7307692307692307,
+        "coverage": 0.6153846153846154,
+        "answered_accuracy": 1.0,
+        "macro_f1": 0.6190476190476191,
+        "recall": {
+          "Fan": 1.0,
+          "Heater": 0.8571428571428571,
+          "Mixer": 0.0
+        },
+        "max_pickle_bytes": 1943237,
+        "host_batch_us_per_row": 1525.15,
+        "instance_accuracy": 0.7857142857142857
+      },
+      "veto": {
+        "n": 26,
+        "answered": 16,
+        "accuracy": 0.7307692307692307,
+        "coverage": 0.6153846153846154,
+        "answered_accuracy": 1.0,
+        "macro_f1": 0.6190476190476191,
+        "recall": {
+          "Fan": 1.0,
+          "Heater": 0.8571428571428571,
+          "Mixer": 0.0
+        },
+        "max_pickle_bytes": 2092590,
+        "host_batch_us_per_row": 983.273,
+        "instance_accuracy": 0.7857142857142857
+      }
+    },
+    "date": {
+      "ET": {
+        "n": 26,
+        "answered": 15,
+        "accuracy": 0.6923076923076923,
+        "coverage": 0.5769230769230769,
+        "answered_accuracy": 1.0,
+        "macro_f1": 0.5743589743589744,
+        "recall": {
+          "Fan": 0.8571428571428571,
+          "Heater": 0.8571428571428571,
+          "Mixer": 0.0
+        },
+        "max_pickle_bytes": 1943189,
+        "host_batch_us_per_row": 590.688,
+        "instance_accuracy": 0.7579365079365079
+      },
+      "veto": {
+        "n": 26,
+        "answered": 15,
+        "accuracy": 0.6923076923076923,
+        "coverage": 0.5769230769230769,
+        "answered_accuracy": 1.0,
+        "macro_f1": 0.5743589743589744,
+        "recall": {
+          "Fan": 0.8571428571428571,
+          "Heater": 0.8571428571428571,
+          "Mixer": 0.0
+        },
+        "max_pickle_bytes": 2091774,
+        "host_batch_us_per_row": 853.185,
+        "instance_accuracy": 0.7579365079365079
+      }
+    }
+  }
+}

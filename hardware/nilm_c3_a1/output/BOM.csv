@@ -1,0 +1,18 @@
+References,Qty,Value,Package,Selection notes,KiCad footprint
+U1,1,MCP6002-I/SN,SOIC-8,Dual rail-to-rail amplifier,Package_SO:SOIC-8_3.9x4.9mm_P1.27mm
+U2,1,MCP3202-BI/SN,SOIC-8,"12-bit ADC, B grade",Package_SO:SOIC-8_3.9x4.9mm_P1.27mm
+J1 J2,2,1x08 socket,THT,"2.54 mm pitch, vertical, female, confirm height",Connector_PinSocket_2.54mm:PinSocket_1x08_P2.54mm_Vertical
+J3,1,PH 2.00 mm,THT,"JST B2B-PH-K-S, pin 1 signal, pin 2 return",Connector_JST:JST_PH_B2B-PH-K_1x02_P2.00mm_Vertical
+R1,1,0R / 0805,0805,Removable supply link,Resistor_SMD:R_0805_2012Metric
+R2 R3 R9,3,47k,0603,"1% or better, match R2 and R3",Resistor_SMD:R_0603_1608Metric
+R4,1,2k2,0603,1% input series resistor,Resistor_SMD:R_0603_1608Metric
+R5,1,100k,0603,1% input bias,Resistor_SMD:R_0603_1608Metric
+R6,1,10k,0603,0.1% gain pair with R7,Resistor_SMD:R_0603_1608Metric
+R7,1,14k3,0603,0.1% feedback,Resistor_SMD:R_0603_1608Metric
+R8,1,100R,0603,1% ADC isolation,Resistor_SMD:R_0603_1608Metric
+C1 C2,2,100n,0603,"X7R, 16 V, local bypass",Capacitor_SMD:C_0603_1608Metric
+C3,1,1u,0603,"X7R, 16 V, reference filter",Capacitor_SMD:C_0603_1608Metric
+C4,1,1u / 16V,0805,"X7R, nonpolar, check DC bias at 1.65 V",Capacitor_SMD:C_0805_2012Metric
+C5,1,47n,0603,"16 V, 5%, verify effective value",Capacitor_SMD:C_0603_1608Metric
+C6,1,4n7,0603,"16 V, C0G preferred",Capacitor_SMD:C_0603_1608Metric
+C7,1,4u7,0805,"X7R, 10 V or higher, supply reservoir",Capacitor_SMD:C_0805_2012Metric

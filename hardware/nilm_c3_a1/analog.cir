@@ -1,0 +1,30 @@
+NILM C3 A1  /  linear front-end sanity model, bench stimulus
+* AC_IN is a zero-ohm source with a 1 V AC normalization (not a bench setting).
+* Nominal passives, ideal rails, ADC open, no CT, offset, output limit or noise.
+* Both amplifiers: 100k DC gain, single 10 Hz pole, ideal output buffer.
+* Approx. 1 MHz GBW. This is not a Microchip transistor or macro model.
+VIN AC_IN 0 DC 0 AC 1
+VRAIL VANA 0 DC 3.3
+R2 VANA BIAS 47k
+R3 BIAS 0 47k
+C3 BIAS 0 1u
+XA BIAS VMID VMID AMP
+C4 AC_IN AC_COUP 1u
+R4 AC_COUP SENSE 2.2k
+C5 SENSE 0 47n
+R5 SENSE VMID 100k
+XB SENSE FB AMP_OUT AMP
+R6 FB VMID 10k
+R7 FB AMP_OUT 14.3k
+R8 AMP_OUT ADC0 100
+C6 ADC0 0 4.7n
+.subckt AMP POS NEG OUT
+EGAIN G 0 POS NEG 100k
+RLP G P 1k
+CLP P 0 15.915494u
+EBUF OUT 0 P 0 1
+.ends AMP
+.op
+.ac lin 80 50 4000
+.print ac vm(ADC0) vp(ADC0)
+.end

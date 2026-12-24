@@ -1,11 +1,18 @@
 // Host test: background subtraction + model, exactly as the firmware runs them.
 // Input records: [u32 len][u32 search_start][u32 search_end][f32 fs][f32 x[len]]
 // Output per record: raw_status,raw_best,raw_acc,bg_applied,bg_status,bg_best,bg_acc,residual,device_a,period
+#include <cstdint>
 #include <cstdio>
+#include <cstring>
 #include <vector>
 #include "../NILM_Monitor/background.h"
 #include "../NILM_Monitor/nilm_model.h"
 int main(int argc, char **argv) {
+  if (argc != 2) return 1;
+  if (!std::strcmp(argv[1], "--labels")) {
+    for (unsigned c = 0; c < NilmModel::CLASS_COUNT; ++c) std::puts(NilmModel::label(c));
+    return 0;
+  }
   FILE *f = std::fopen(argv[1], "rb");
   if (!f) return 2;
   uint32_t h[3]; float fs;

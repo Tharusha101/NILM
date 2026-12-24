@@ -1,0 +1,11 @@
+item,qty,reference or constraint,basis,LKR_10,LKR_50,LKR_100,LKR_500,LKR_1000,risk
+controller,1,ESP32-C3 module with sufficient A/B flash,estimate,1400,1200,1100,910,850,not SuperMini in production
+converter,1,TI ADS131M02IPWR,USD listing at assumed 320 LKR rounded except conservative 50 tier,1093,1005,909,859,811,check availability and input range
+CT,1,approved 50 Hz voltage output range TBD,allowance only,4800,4000,3500,2650,2400,precision option may exceed cap
+voltage,1,qualified isolated AC transducer,allowance only,3500,2900,2450,2050,1900,phase and burden validation
+supply,1,approved isolated external supply,estimate,2100,1800,1650,1400,1300,local safety paperwork
+AFE,1,matched filtering protection reference and regulation set,estimate,1350,1100,1020,850,760,freeze after schematic
+storage,1,nonvolatile journal capacity allowance,estimate,500,380,330,260,220,wear and retention
+connectors,1,keyed ports harness labels and fasteners,estimate,940,750,680,550,500,strain and entry protection
+PCB,1,controller only no direct mains,estimate,1100,710,490,290,245,panel quote needed
+enclosure,1,documented flame and thermal properties,estimate,1850,1500,1190,890,790,tooling excluded

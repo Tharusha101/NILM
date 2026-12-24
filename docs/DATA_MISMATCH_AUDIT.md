@@ -11,7 +11,7 @@ retained as history, not the current firmware/data availability status.
 
 The workspace was fast-forwarded from `900f226` to GitHub `main` at `f5ba50d`.
 The incoming changes contain the reproducible WHITED comparison and reports.
-The local untracked `currentespcode/code` file was preserved, but it is **0 bytes**.
+The local untracked `archive/currentespcode/code` file was preserved, but it is **0 bytes**.
 No recording firmware is tracked in the fetched branch. Consequently, this
 review cannot yet identify a recording-code defect or establish that the code
 produced the supplied dataset.
@@ -107,5 +107,5 @@ documents version changes, reinforcing the need to use the pinned sources:
 
 A specific defect should be demonstrated with code and a reproducing input
 before changing measurements or final firmware. The next required input is the
-nonempty recording source in `currentespcode/code` (or its actual sketch/project
+nonempty recording source in `archive/currentespcode/code` (or its actual sketch/project
 files), followed by a local raw capture and hardware/calibration metadata.

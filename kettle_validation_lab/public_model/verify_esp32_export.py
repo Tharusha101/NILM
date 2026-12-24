@@ -5,7 +5,7 @@ import subprocess
 import numpy as np
 
 ROOT=Path(__file__).resolve().parents[2]
-project=ROOT/'firmware/c3_model_test'
+project=ROOT/'archive/firmware/c3_model_test'
 compiler=Path('C:/Program Files/LLVM/bin/clang++.exe')
 build=subprocess.run([str(compiler),'-std=c++17','-O2','tests/model_parity.cpp','-o','model_parity.exe'],
                      cwd=project,capture_output=True,text=True)
